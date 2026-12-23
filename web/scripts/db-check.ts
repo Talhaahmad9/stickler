@@ -1,5 +1,5 @@
 import { neon } from "@neondatabase/serverless";
-import { parseEnv } from "../src/lib/env-schema.ts";
+import { parseSetting } from "../src/lib/env-schema.ts";
 import { redactUrl } from "../src/lib/redact.ts";
 
 function fail(reason: string) {
@@ -19,7 +19,7 @@ async function checkDatabase(url: string) {
 }
 
 try {
-  await checkDatabase(parseEnv(process.env).DATABASE_URL);
+  await checkDatabase(parseSetting(process.env, "DATABASE_URL"));
 } catch (error) {
   fail(`${(error as Error).message}. Set it in .env.local.`);
 }

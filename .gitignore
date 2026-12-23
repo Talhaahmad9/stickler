@@ -1,24 +1,33 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
+# Rules without a leading "/" match in every folder, so in web/ and ai/ too.
+
 # dependencies
-/node_modules
-/.pnp
+node_modules/
+.pnp
 .pnp.*
 .yarn/*
 !.yarn/patches
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
+.venv/
+
+# python caches
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # testing
-/coverage
+coverage/
 
 # next.js
-/.next/
-/out/
+.next/
+/web/out/
 
 # production
-/build
+/web/build/
 
 # misc
 .DS_Store

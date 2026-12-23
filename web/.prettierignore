@@ -1,0 +1,7 @@
+# Managed by Next.js, which rewrites it.
+AGENTS.md
+next-env.d.ts
+
+# Generated. Prettier does not see the .gitignore in the folder above.
+.next/
+.vercel/

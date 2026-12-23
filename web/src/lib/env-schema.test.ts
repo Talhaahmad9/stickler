@@ -1,19 +1,24 @@
 import { describe, expect, test } from "vitest";
-import { parseEnv } from "./env-schema";
+import { parseSetting } from "./env-schema";
 
 function errorFor(value: string | undefined) {
   try {
-    parseEnv({ DATABASE_URL: value });
+    parseSetting({ DATABASE_URL: value }, "DATABASE_URL");
   } catch (error) {
     return String(error);
   }
-  throw new Error("expected parseEnv to reject the value");
+  throw new Error("expected parseSetting to reject the value");
 }
 
-describe("parseEnv", () => {
+describe("parseSetting", () => {
   test("accepts a Postgres URL", () => {
     const url = "postgresql://user:pw@example.test/db";
-    expect(parseEnv({ DATABASE_URL: url }).DATABASE_URL).toBe(url);
+    expect(parseSetting({ DATABASE_URL: url }, "DATABASE_URL")).toBe(url);
+  });
+
+  test("reads AI_URL without needing DATABASE_URL", () => {
+    const url = "http://127.0.0.1:8000";
+    expect(parseSetting({ AI_URL: url }, "AI_URL")).toBe(url);
   });
 
   test("rejects a missing DATABASE_URL", () => {
