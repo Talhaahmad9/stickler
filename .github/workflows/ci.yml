@@ -26,6 +26,19 @@ jobs:
 
   ai:
     runs-on: ubuntu-latest
+    services:
+      # The same major version as the Neon database. Thrown away with the job.
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: throwaway
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: ai
@@ -39,3 +52,5 @@ jobs:
       - run: uv run --locked ruff format --check
       - run: uv run --locked mypy
       - run: uv run --locked pytest
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:throwaway@localhost:5432/postgres
