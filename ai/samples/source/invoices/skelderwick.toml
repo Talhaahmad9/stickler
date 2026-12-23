@@ -1,0 +1,100 @@
+# Each line names a clause by its number in the contract. The build picks the
+# version in force on the date and works out the price. `as` is the description
+# as typed, where it differs from the billing name.
+
+[[invoice]]
+number = "SH-7304"
+date = 2026-03-09
+set = "tuning"
+lines = [
+  { clause = "9.1", on = 2026-02-16, qty = "5", as = "Delivery, curtain-side, full pallet, zone 1" },
+  { clause = "9.2", on = 2026-02-18, qty = "10", case = "volume_price_correct" },
+  { clause = "10.2", on = 2026-02-20, qty = "8", as = "Tail-lift collection, full plt, zone 1", case = "volume_price_correct" },
+  { clause = "9.14", on = 2026-02-24, qty = "2", case = "old_price_before_amendment" },
+  { clause = "11.3", on = 2026-02-25, qty = "1" },
+  { clause = "12.3", on = 2026-02-26, qty = "1", unit = "day", case = "conversion_correct" },
+  { clause = "14.2", on = 2026-03-02, qty = "14", as = "Floor storage, std pallet, long-term" },
+]
+
+[[invoice]]
+number = "SH-7391"
+date = 2026-05-04
+set = "tuning"
+lines = [
+  { clause = "9.1", on = 2026-03-23, qty = "3" },
+  { clause = "13.1", on = 2026-03-23, qty = "1", as = "Pre-9am supplement, zone 1" },
+  { clause = "9.2", on = 2026-03-25, qty = "4", case = "old_price_before_amendment" },
+  { clause = "9.3", on = 2026-03-25, qty = "2", case = "near_twin_clauses" },
+  { clause = "10.2", on = 2026-03-26, qty = "5", as = "Collection w/ tail-lift, full pallet, zone 1" },
+  { clause = "15.1", on = 2026-03-27, qty = "6" },
+  { clause = "15.2", on = 2026-03-27, qty = "11", case = "one_below_threshold" },
+  { clause = "9.9", on = 2026-03-30, qty = "6" },
+  { clause = "9.10", on = 2026-03-30, qty = "12", mistake = "missed_volume_price" },
+  { clause = "9.11", on = 2026-03-31, qty = "11", mistake = "wrong_rate", by = "12.00" },
+  { clause = "14.1", on = 2026-04-01, qty = "2", unit = "pallet month", as = "Floor storage, std pallet, short-term", case = "conversion_correct" },
+  { clause = "12.3", on = 2026-04-02, qty = "2.5", as = "Waiting time at loading, LWB van" },
+  { clause = "11.3", on = 2026-04-03, qty = "1", as = "Dedicated small van to zone 3" },
+  { clause = "9.42", on = 2026-04-07, qty = "6", case = "volume_reached_across_lines" },
+  { clause = "9.2", on = 2026-04-08, qty = "3", case = "new_price_after_amendment" },
+  { clause = "16.1", on = 2026-04-08, qty = "1" },
+  { clause = "9.42", on = 2026-04-09, qty = "4", case = "volume_reached_across_lines" },
+  { clause = "9.1", on = 2026-04-10, qty = "3", case = "same_service_other_date" },
+  { clause = "13.1", on = 2026-04-10, qty = "1", as = "Pre-9am supplement, zone 1" },
+  { clause = "10.3", on = 2026-04-14, qty = "2" },
+  { clause = "14.2", on = 2026-04-15, qty = "9", as = "Floor storage, std pallet, long-term" },
+  { mistake = "fee_not_in_contract", fee = "Fuel surcharge", on = 2026-04-15, qty = "1", unit = "charge", price = "18.50" },
+  { clause = "9.14", on = 2026-04-16, qty = "4", case = "new_price_after_amendment" },
+  { clause = "12.4", on = 2026-04-17, qty = "1.5", as = "Waiting time at unloading, LWB van" },
+  { clause = "15.1", on = 2026-04-20, qty = "8", under = "0.25", case = "charged_below_agreed" },
+  { clause = "9.11", on = 2026-04-21, qty = "2" },
+  { mistake = "duplicate_line", repeat = 21 },
+  { clause = "11.3", qty = "1", as = "Dedicated small van to zone 3" },
+  { clause = "9.3", on = 2026-04-24, qty = "3" },
+  { clause = "10.2", on = 2026-04-28, qty = "2", as = "Collection w/ tail-lift, full pallet, zone 1" },
+  { clause = "9.9", on = 2026-04-29, qty = "4" },
+  { clause = "13.19", on = 2026-04-29, qty = "1", as = "Pre-10.30 supplement, zone 3" },
+]
+
+[[invoice]]
+number = "SH-7480"
+date = 2026-07-20
+set = "final"
+lines = [
+  { clause = "9.6", on = 2026-07-06, qty = "6", mistake = "expired_price" },
+  { clause = "9.38", on = 2026-07-07, qty = "4", mistake = "wrong_rate", by = "5.00" },
+  { clause = "9.39", on = 2026-07-07, qty = "2", case = "near_twin_clauses" },
+  { clause = "12.11", on = 2026-07-08, qty = "3", as = "Waiting time (loading), artic" },
+  { mistake = "duplicate_line", repeat = 4 },
+  { clause = "15.5", on = 2026-07-09, qty = "4" },
+  { clause = "14.17", on = 2026-07-10, qty = "8", as = "Climate-controlled storage, long plt, short-term" },
+  { clause = "9.39", on = 2026-07-11, qty = "2", case = "same_service_other_date" },
+  { clause = "13.34", on = 2026-07-11, qty = "1", as = "Saturday supplement, zone 2" },
+]
+
+[[invoice]]
+number = "SH-7492"
+date = 2026-07-27
+set = "tuning"
+lines = [
+  { clause = "11.14", on = 2026-07-08, qty = "1", mistake = "expired_price", as = "LWB van dedicated run, zone 6" },
+  { clause = "12.3", on = 2026-07-09, qty = "1", unit = "day", price = "360.00", mistake = "wrong_unit" },
+  { clause = "9.2", on = 2026-07-10, qty = "2", case = "new_price_after_amendment" },
+  { clause = "9.14", on = 2026-07-13, qty = "3", case = "new_price_after_amendment" },
+  { clause = "12.4", on = 2026-07-13, qty = "2" },
+  { clause = "14.1", on = 2026-07-15, qty = "12", as = "Floor storage, std pallet, short-term" },
+  { clause = "15.2", on = 2026-07-17, qty = "12", case = "volume_price_correct" },
+]
+
+[[invoice]]
+number = "SH-7577"
+date = 2026-10-12
+set = "final"
+lines = [
+  { clause = "10.26", on = 2026-09-28, qty = "9", mistake = "missed_volume_price" },
+  { clause = "16.10", on = 2026-09-29, qty = "3", as = "Return after failed delivery, LWB van, zone 2", case = "volume_price_correct" },
+  { clause = "9.66", on = 2026-09-30, qty = "9", case = "one_below_threshold" },
+  { clause = "9.6", on = 2026-10-01, qty = "10", case = "new_price_after_amendment" },
+  { clause = "10.27", on = 2026-10-05, qty = "2", as = "Collection by forklift truck, half pallet, zone 1" },
+  { mistake = "fee_not_in_contract", fee = "Booking administration fee", on = 2026-10-05, qty = "1", unit = "charge", price = "12.00" },
+  { clause = "15.5", qty = "3" },
+]

@@ -106,7 +106,7 @@ LOOKS = {
 }
 
 
-def _register(look: Look) -> None:
+def register(look: Look) -> None:
     bold = f"{look.font}-Bold"
     pdfmetrics.registerFont(TTFont(look.font, FONTS / look.files[0]))
     pdfmetrics.registerFont(TTFont(bold, FONTS / look.files[1]))
@@ -263,7 +263,7 @@ def _story(
 def render(supplier: Supplier, document: Document, target: Path) -> dict[str, int]:
     """Writes the PDF and returns the page each clause number starts on."""
     look = LOOKS[supplier.slug]
-    _register(look)
+    register(look)
     pages: dict[str, int] = {}
     template = BaseDocTemplate(
         str(target),

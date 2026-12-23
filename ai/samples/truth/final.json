@@ -1,0 +1,1132 @@
+{
+ "invoices": [
+  {
+   "file": "SH-7480.pdf",
+   "contract_id": "SH-OK",
+   "total": "1439.20",
+   "note": null,
+   "invoice": {
+    "invoice_number": "SH-7480",
+    "supplier": "Skelderwick Haulage",
+    "customer": "Ostermere Kitchens",
+    "invoice_date": "2026-07-20",
+    "lines": [
+     {
+      "line_number": 1,
+      "item_code": "",
+      "description": "Tail-lift delivery, full pallet, zone 2",
+      "quantity": "6",
+      "unit": "pallet",
+      "unit_price": "58.50",
+      "printed_amount": "351.00",
+      "service_date": "2026-07-06"
+     },
+     {
+      "line_number": 2,
+      "item_code": "",
+      "description": "Tail-lift delivery, half pallet, zone 2",
+      "quantity": "4",
+      "unit": "pallet",
+      "unit_price": "54.50",
+      "printed_amount": "218.00",
+      "service_date": "2026-07-07"
+     },
+     {
+      "line_number": 3,
+      "item_code": "",
+      "description": "Forklift truck delivery, half pallet, zone 2",
+      "quantity": "2",
+      "unit": "pallet",
+      "unit_price": "68.50",
+      "printed_amount": "137.00",
+      "service_date": "2026-07-07"
+     },
+     {
+      "line_number": 4,
+      "item_code": "",
+      "description": "Waiting time (loading), artic",
+      "quantity": "3",
+      "unit": "hour",
+      "unit_price": "70.00",
+      "printed_amount": "210.00",
+      "service_date": "2026-07-08"
+     },
+     {
+      "line_number": 5,
+      "item_code": "",
+      "description": "Waiting time (loading), artic",
+      "quantity": "3",
+      "unit": "hour",
+      "unit_price": "70.00",
+      "printed_amount": "210.00",
+      "service_date": "2026-07-08"
+     },
+     {
+      "line_number": 6,
+      "item_code": "",
+      "description": "Handling in, crate",
+      "quantity": "4",
+      "unit": "pallet",
+      "unit_price": "7.35",
+      "printed_amount": "29.40",
+      "service_date": "2026-07-09"
+     },
+     {
+      "line_number": 7,
+      "item_code": "",
+      "description": "Climate-controlled storage, long plt, short-term",
+      "quantity": "8",
+      "unit": "pallet week",
+      "unit_price": "10.85",
+      "printed_amount": "86.80",
+      "service_date": "2026-07-10"
+     },
+     {
+      "line_number": 8,
+      "item_code": "",
+      "description": "Forklift truck delivery, half pallet, zone 2",
+      "quantity": "2",
+      "unit": "pallet",
+      "unit_price": "68.50",
+      "printed_amount": "137.00",
+      "service_date": "2026-07-11"
+     },
+     {
+      "line_number": 9,
+      "item_code": "",
+      "description": "Saturday supplement, zone 2",
+      "quantity": "1",
+      "unit": "delivery",
+      "unit_price": "60.00",
+      "printed_amount": "60.00",
+      "service_date": "2026-07-11"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "line_number": 1,
+     "outcome": "overcharge",
+     "reason": null,
+     "clause_id": "SH-OK/A2.2",
+     "agreed_amount": "333.00",
+     "overcharge_amount": "18.00",
+     "mistake": "expired_price",
+     "case": null
+    },
+    {
+     "line_number": 2,
+     "outcome": "overcharge",
+     "reason": null,
+     "clause_id": "SH-OK/9.38",
+     "agreed_amount": "198.00",
+     "overcharge_amount": "20.00",
+     "mistake": "wrong_rate",
+     "case": null
+    },
+    {
+     "line_number": 3,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/9.39",
+     "agreed_amount": "137.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "near_twin_clauses"
+    },
+    {
+     "line_number": 4,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/12.11",
+     "agreed_amount": "210.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 5,
+     "outcome": "needs_review",
+     "reason": "duplicate",
+     "clause_id": null,
+     "agreed_amount": null,
+     "overcharge_amount": null,
+     "mistake": "duplicate_line",
+     "case": null
+    },
+    {
+     "line_number": 6,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/15.5",
+     "agreed_amount": "29.40",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 7,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/14.17",
+     "agreed_amount": "86.80",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 8,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/9.39",
+     "agreed_amount": "137.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "same_service_other_date"
+    },
+    {
+     "line_number": 9,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/13.34",
+     "agreed_amount": "60.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    }
+   ]
+  },
+  {
+   "file": "SH-7577.pdf",
+   "contract_id": "SH-OK",
+   "total": "1742.05",
+   "note": null,
+   "invoice": {
+    "invoice_number": "SH-7577",
+    "supplier": "Skelderwick Haulage",
+    "customer": "Ostermere Kitchens",
+    "invoice_date": "2026-10-12",
+    "lines": [
+     {
+      "line_number": 1,
+      "item_code": "",
+      "description": "Tail-lift collection, half pallet, zone 1",
+      "quantity": "9",
+      "unit": "pallet",
+      "unit_price": "39.50",
+      "printed_amount": "355.50",
+      "service_date": "2026-09-28"
+     },
+     {
+      "line_number": 2,
+      "item_code": "",
+      "description": "Return after failed delivery, LWB van, zone 2",
+      "quantity": "3",
+      "unit": "attempt",
+      "unit_price": "35.50",
+      "printed_amount": "106.50",
+      "service_date": "2026-09-29"
+     },
+     {
+      "line_number": 3,
+      "item_code": "",
+      "description": "Tail-lift delivery, long pallet, zone 1",
+      "quantity": "9",
+      "unit": "pallet",
+      "unit_price": "64.00",
+      "printed_amount": "576.00",
+      "service_date": "2026-09-30"
+     },
+     {
+      "line_number": 4,
+      "item_code": "",
+      "description": "Tail-lift delivery, full pallet, zone 2",
+      "quantity": "10",
+      "unit": "pallet",
+      "unit_price": "55.50",
+      "printed_amount": "555.00",
+      "service_date": "2026-10-01"
+     },
+     {
+      "line_number": 5,
+      "item_code": "",
+      "description": "Collection by forklift truck, half pallet, zone 1",
+      "quantity": "2",
+      "unit": "pallet",
+      "unit_price": "57.50",
+      "printed_amount": "115.00",
+      "service_date": "2026-10-05"
+     },
+     {
+      "line_number": 6,
+      "item_code": "",
+      "description": "Booking administration fee",
+      "quantity": "1",
+      "unit": "charge",
+      "unit_price": "12.00",
+      "printed_amount": "12.00",
+      "service_date": "2026-10-05"
+     },
+     {
+      "line_number": 7,
+      "item_code": "",
+      "description": "Handling in, crate",
+      "quantity": "3",
+      "unit": "pallet",
+      "unit_price": "7.35",
+      "printed_amount": "22.05",
+      "service_date": null
+     }
+    ]
+   },
+   "lines": [
+    {
+     "line_number": 1,
+     "outcome": "overcharge",
+     "reason": null,
+     "clause_id": "SH-OK/10.26",
+     "agreed_amount": "337.50",
+     "overcharge_amount": "18.00",
+     "mistake": "missed_volume_price",
+     "case": null
+    },
+    {
+     "line_number": 2,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/16.10",
+     "agreed_amount": "106.50",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "volume_price_correct"
+    },
+    {
+     "line_number": 3,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/9.66",
+     "agreed_amount": "576.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "one_below_threshold"
+    },
+    {
+     "line_number": 4,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/A2.2",
+     "agreed_amount": "555.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "new_price_after_amendment"
+    },
+    {
+     "line_number": 5,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/10.27",
+     "agreed_amount": "115.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 6,
+     "outcome": "needs_review",
+     "reason": "no_clause",
+     "clause_id": null,
+     "agreed_amount": null,
+     "overcharge_amount": null,
+     "mistake": "fee_not_in_contract",
+     "case": null
+    },
+    {
+     "line_number": 7,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/15.5",
+     "agreed_amount": "22.05",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    }
+   ]
+  },
+  {
+   "file": "Q26-0467.pdf",
+   "contract_id": "QB-OK",
+   "total": "1359.45",
+   "note": null,
+   "invoice": {
+    "invoice_number": "Q26-0467",
+    "supplier": "Quarnfold Boards",
+    "customer": "Ostermere Kitchens",
+    "invoice_date": "2026-07-13",
+    "lines": [
+     {
+      "line_number": 1,
+      "item_code": "QB-CHP-09",
+      "description": "Chipboard 9mm",
+      "quantity": "25",
+      "unit": "sheet",
+      "unit_price": "17.30",
+      "printed_amount": "432.50",
+      "service_date": "2026-06-22"
+     },
+     {
+      "line_number": 2,
+      "item_code": "QB-ED-ABS-33-20",
+      "description": "ABS edging 33 x 2mm (roll)",
+      "quantity": "1",
+      "unit": "roll",
+      "unit_price": "114.75",
+      "printed_amount": "114.75",
+      "service_date": "2026-06-23"
+     },
+     {
+      "line_number": 3,
+      "item_code": "QB-MFC-PGR-25",
+      "description": "MFC light grey 25mm",
+      "quantity": "4",
+      "unit": "sheet",
+      "unit_price": "57.20",
+      "printed_amount": "228.80",
+      "service_date": "2026-06-24"
+     },
+     {
+      "line_number": 4,
+      "item_code": "QB-PLY-POP-12",
+      "description": "poplar ply 12mm",
+      "quantity": "3",
+      "unit": "sheet",
+      "unit_price": "40.80",
+      "printed_amount": "122.40",
+      "service_date": "2026-06-25"
+     },
+     {
+      "line_number": 5,
+      "item_code": "QB-CHP-09",
+      "description": "Chipboard 9mm",
+      "quantity": "25",
+      "unit": "sheet",
+      "unit_price": "17.30",
+      "printed_amount": "432.50",
+      "service_date": "2026-06-22"
+     },
+     {
+      "line_number": 6,
+      "item_code": "QB-CUT-SC-06",
+      "description": "Scoring cut 6mm",
+      "quantity": "30",
+      "unit": "cut",
+      "unit_price": "0.95",
+      "printed_amount": "28.50",
+      "service_date": "2026-06-29"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "line_number": 1,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/10-26",
+     "agreed_amount": "432.50",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "volume_price_correct"
+    },
+    {
+     "line_number": 2,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/14-09",
+     "agreed_amount": "114.75",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "conversion_correct"
+    },
+    {
+     "line_number": 3,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/11-06",
+     "agreed_amount": "228.80",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "old_price_before_amendment"
+    },
+    {
+     "line_number": 4,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/12-11",
+     "agreed_amount": "122.40",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 5,
+     "outcome": "needs_review",
+     "reason": "duplicate",
+     "clause_id": null,
+     "agreed_amount": null,
+     "overcharge_amount": null,
+     "mistake": "duplicate_line",
+     "case": null
+    },
+    {
+     "line_number": 6,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/15-09",
+     "agreed_amount": "30.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "charged_below_agreed"
+    }
+   ]
+  },
+  {
+   "file": "Q26-0744.pdf",
+   "contract_id": "QB-OK",
+   "total": "1580.40",
+   "note": null,
+   "invoice": {
+    "invoice_number": "Q26-0744",
+    "supplier": "Quarnfold Boards",
+    "customer": "Ostermere Kitchens",
+    "invoice_date": "2026-11-09",
+    "lines": [
+     {
+      "line_number": 1,
+      "item_code": "QB-MFC-PGR-25",
+      "description": "light grey MFC 25mm",
+      "quantity": "16",
+      "unit": "sheet",
+      "unit_price": "58.65",
+      "printed_amount": "938.40",
+      "service_date": "2026-10-19"
+     },
+     {
+      "line_number": 2,
+      "item_code": "QB-CHP-09",
+      "description": "chipboard 9mm",
+      "quantity": "19",
+      "unit": "sheet",
+      "unit_price": "19.20",
+      "printed_amount": "364.80",
+      "service_date": "2026-10-20"
+     },
+     {
+      "line_number": 3,
+      "item_code": "QB-ED-ABS-33-20",
+      "description": "ABS edging 33mm x 2mm",
+      "quantity": "40",
+      "unit": "metre",
+      "unit_price": "1.53",
+      "printed_amount": "61.20",
+      "service_date": "2026-10-21"
+     },
+     {
+      "line_number": 4,
+      "item_code": "QB-PLY-POP-12",
+      "description": "12mm poplar ply",
+      "quantity": "5",
+      "unit": "sheet",
+      "unit_price": "40.80",
+      "printed_amount": "204.00",
+      "service_date": null
+     },
+     {
+      "line_number": 5,
+      "item_code": "QB-CUT-SC-06",
+      "description": "Scoring cut 6mm",
+      "quantity": "12",
+      "unit": "cut",
+      "unit_price": "1.00",
+      "printed_amount": "12.00",
+      "service_date": "2026-10-23"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "line_number": 1,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/A2.2",
+     "agreed_amount": "938.40",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "new_price_after_amendment"
+    },
+    {
+     "line_number": 2,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/10-26",
+     "agreed_amount": "364.80",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "one_below_threshold"
+    },
+    {
+     "line_number": 3,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/14-09",
+     "agreed_amount": "61.20",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 4,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/12-11",
+     "agreed_amount": "204.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 5,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/15-09",
+     "agreed_amount": "12.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    }
+   ]
+  },
+  {
+   "file": "TF108610.pdf",
+   "contract_id": "TF-OK",
+   "total": "898.08",
+   "note": null,
+   "invoice": {
+    "invoice_number": "TF108610",
+    "supplier": "Tolverrick Fixings",
+    "customer": "Ostermere Kitchens",
+    "invoice_date": "2026-04-20",
+    "lines": [
+     {
+      "line_number": 1,
+      "item_code": "TF-HN-DS160-AB",
+      "description": "D handle 160mm brass",
+      "quantity": "120",
+      "unit": "handle",
+      "unit_price": "3.36",
+      "printed_amount": "403.20",
+      "service_date": "2026-04-06"
+     },
+     {
+      "line_number": 2,
+      "item_code": "TF-HG-155FP",
+      "description": "155 deg hinge full overlay standard close",
+      "quantity": "2",
+      "unit": "box",
+      "unit_price": "61.00",
+      "printed_amount": "122.00",
+      "service_date": "2026-04-07"
+     },
+     {
+      "line_number": 3,
+      "item_code": "TF-SC-PN30-13",
+      "description": "Pan head screw 3.0 x 13",
+      "quantity": "800",
+      "unit": "screw",
+      "unit_price": "0.0192",
+      "printed_amount": "15.36",
+      "service_date": "2026-04-08"
+     },
+     {
+      "line_number": 4,
+      "item_code": "TF-LG-SS-125",
+      "description": "Feature leg steel 125mm",
+      "quantity": "100",
+      "unit": "leg",
+      "unit_price": "3.27",
+      "printed_amount": "327.00",
+      "service_date": "2026-04-09"
+     },
+     {
+      "line_number": 5,
+      "item_code": "TF-HN-EP128-BS",
+      "description": "128mm edge pull, brushed steel",
+      "quantity": "14",
+      "unit": "handle",
+      "unit_price": "2.18",
+      "printed_amount": "30.52",
+      "service_date": "2026-04-10"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "line_number": 1,
+     "outcome": "overcharge",
+     "reason": null,
+     "clause_id": "TF-OK/A1.3",
+     "agreed_amount": "394.80",
+     "overcharge_amount": "8.40",
+     "mistake": "wrong_rate",
+     "case": null
+    },
+    {
+     "line_number": 2,
+     "outcome": "needs_review",
+     "reason": "unit_unclear",
+     "clause_id": "TF-OK/2.4.2",
+     "agreed_amount": null,
+     "overcharge_amount": null,
+     "mistake": "wrong_unit",
+     "case": null
+    },
+    {
+     "line_number": 3,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "TF-OK/6.2.1",
+     "agreed_amount": "15.36",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 4,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "TF-OK/7.2.2",
+     "agreed_amount": "327.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "volume_price_correct"
+    },
+    {
+     "line_number": 5,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "TF-OK/5.4.6",
+     "agreed_amount": "30.52",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "old_price_before_amendment"
+    }
+   ]
+  },
+  {
+   "file": "TF109702.pdf",
+   "contract_id": "TF-OK",
+   "total": "345.04",
+   "note": null,
+   "invoice": {
+    "invoice_number": "TF109702",
+    "supplier": "Tolverrick Fixings",
+    "customer": "Ostermere Kitchens",
+    "invoice_date": "2026-09-21",
+    "lines": [
+     {
+      "line_number": 1,
+      "item_code": "TF-HN-DS160-AB",
+      "description": "D handle 160mm brass",
+      "quantity": "20",
+      "unit": "handle",
+      "unit_price": "3.19",
+      "printed_amount": "63.80",
+      "service_date": "2026-09-07"
+     },
+     {
+      "line_number": 2,
+      "item_code": "TF-HN-EP128-BS",
+      "description": "Edge pull 128mm brushed steel",
+      "quantity": "25",
+      "unit": "handle",
+      "unit_price": "2.18",
+      "printed_amount": "54.50",
+      "service_date": "2026-09-08"
+     },
+     {
+      "line_number": 3,
+      "item_code": "",
+      "description": "Currency handling charge",
+      "quantity": "1",
+      "unit": "charge",
+      "unit_price": "4.50",
+      "printed_amount": "4.50",
+      "service_date": "2026-09-08"
+     },
+     {
+      "line_number": 4,
+      "item_code": "TF-LG-SS-125",
+      "description": "Feature leg steel 125mm",
+      "quantity": "60",
+      "unit": "leg",
+      "unit_price": "3.32",
+      "printed_amount": "199.20",
+      "service_date": "2026-09-10"
+     },
+     {
+      "line_number": 5,
+      "item_code": "TF-SC-PN30-13",
+      "description": "Pan head screws 3.0 x 13",
+      "quantity": "1200",
+      "unit": "screw",
+      "unit_price": "0.0192",
+      "printed_amount": "23.04",
+      "service_date": "2026-09-11"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "line_number": 1,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "TF-OK/A2.1",
+     "agreed_amount": "63.80",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "new_price_after_amendment"
+    },
+    {
+     "line_number": 2,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "TF-OK/5.4.6",
+     "agreed_amount": "54.50",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 3,
+     "outcome": "needs_review",
+     "reason": "no_clause",
+     "clause_id": null,
+     "agreed_amount": null,
+     "overcharge_amount": null,
+     "mistake": "fee_not_in_contract",
+     "case": null
+    },
+    {
+     "line_number": 4,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "TF-OK/7.2.2",
+     "agreed_amount": "199.20",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 5,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "TF-OK/6.2.1",
+     "agreed_amount": "23.04",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    }
+   ]
+  },
+  {
+   "file": "RW-2605-09.pdf",
+   "contract_id": "RW-OK",
+   "total": "1391.90",
+   "note": null,
+   "invoice": {
+    "invoice_number": "RW-2605-09",
+    "supplier": "Ravelstrand Waste",
+    "customer": "Ostermere Kitchens",
+    "invoice_date": "2026-05-25",
+    "lines": [
+     {
+      "line_number": 1,
+      "item_code": "",
+      "description": "240L plastic wrap bin (fortnightly)",
+      "quantity": "4",
+      "unit": "lift",
+      "unit_price": "13.15",
+      "printed_amount": "52.60",
+      "service_date": "2026-05-11"
+     },
+     {
+      "line_number": 2,
+      "item_code": "",
+      "description": "Sorting wood, light contamination",
+      "quantity": "1.5",
+      "unit": "tonne",
+      "unit_price": "86.50",
+      "printed_amount": "129.75",
+      "service_date": "2026-05-12"
+     },
+     {
+      "line_number": 3,
+      "item_code": "",
+      "description": "Clearance 1 man + tipper van, bank holiday",
+      "quantity": "4",
+      "unit": "hour",
+      "unit_price": "103.00",
+      "printed_amount": "412.00",
+      "service_date": "2026-05-14"
+     },
+     {
+      "line_number": 4,
+      "item_code": "",
+      "description": "240L plastic wrap bin, ad hoc",
+      "quantity": "3",
+      "unit": "lift",
+      "unit_price": "17.85",
+      "printed_amount": "53.55",
+      "service_date": "2026-05-15"
+     },
+     {
+      "line_number": 5,
+      "item_code": "",
+      "description": "2yd MDF/chip skip, outer area",
+      "quantity": "4",
+      "unit": "skip",
+      "unit_price": "186.00",
+      "printed_amount": "744.00",
+      "service_date": "2026-05-18"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "line_number": 1,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "RW-OK/K47",
+     "agreed_amount": "52.60",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "old_price_before_amendment"
+    },
+    {
+     "line_number": 2,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "RW-OK/A1.4",
+     "agreed_amount": "129.75",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "new_price_after_amendment"
+    },
+    {
+     "line_number": 3,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "RW-OK/A1.5",
+     "agreed_amount": "412.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "new_price_after_amendment"
+    },
+    {
+     "line_number": 4,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "RW-OK/K48",
+     "agreed_amount": "53.55",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 5,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "RW-OK/J30",
+     "agreed_amount": "744.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "volume_price_correct"
+    }
+   ]
+  },
+  {
+   "file": "RW-2609-04.pdf",
+   "contract_id": "RW-OK",
+   "total": "3245.30",
+   "note": null,
+   "invoice": {
+    "invoice_number": "RW-2609-04",
+    "supplier": "Ravelstrand Waste",
+    "customer": "Ostermere Kitchens",
+    "invoice_date": "2026-09-07",
+    "lines": [
+     {
+      "line_number": 1,
+      "item_code": "",
+      "description": "Sorting cardboard, clean",
+      "quantity": "6",
+      "unit": "tonne",
+      "unit_price": "46.00",
+      "printed_amount": "276.00",
+      "service_date": "2026-08-17"
+     },
+     {
+      "line_number": 2,
+      "item_code": "",
+      "description": "16yd enclosed skip, mixed (outer area)",
+      "quantity": "2",
+      "unit": "skip",
+      "unit_price": "523.00",
+      "printed_amount": "1046.00",
+      "service_date": "2026-08-18"
+     },
+     {
+      "line_number": 3,
+      "item_code": "",
+      "description": "Clearance 2 man + grab lorry, out of hours",
+      "quantity": "1",
+      "unit": "day",
+      "unit_price": "1300.00",
+      "printed_amount": "1300.00",
+      "service_date": "2026-08-22"
+     },
+     {
+      "line_number": 4,
+      "item_code": "",
+      "description": "240L cardboard bin, weekly",
+      "quantity": "14",
+      "unit": "lift",
+      "unit_price": "12.45",
+      "printed_amount": "174.30",
+      "service_date": "2026-08-24"
+     },
+     {
+      "line_number": 5,
+      "item_code": "",
+      "description": "240L plastic wrap bin (fortnightly)",
+      "quantity": "4",
+      "unit": "lift",
+      "unit_price": "11.75",
+      "printed_amount": "47.00",
+      "service_date": "2026-08-25"
+     },
+     {
+      "line_number": 6,
+      "item_code": "",
+      "description": "3yd skip rental, outer area",
+      "quantity": "2",
+      "unit": "container week",
+      "unit_price": "23.00",
+      "printed_amount": "46.00",
+      "service_date": "2026-08-26"
+     },
+     {
+      "line_number": 7,
+      "item_code": "",
+      "description": "2yd MDF/chip skip, local",
+      "quantity": "1",
+      "unit": "skip",
+      "unit_price": "161.00",
+      "printed_amount": "161.00",
+      "service_date": "2026-08-27"
+     },
+     {
+      "line_number": 8,
+      "item_code": "",
+      "description": "2yd MDF/chip skip, outer area",
+      "quantity": "1",
+      "unit": "skip",
+      "unit_price": "195.00",
+      "printed_amount": "195.00",
+      "service_date": "2026-08-27"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "line_number": 1,
+     "outcome": "overcharge",
+     "reason": null,
+     "clause_id": "RW-OK/L10",
+     "agreed_amount": "249.00",
+     "overcharge_amount": "27.00",
+     "mistake": "missed_volume_price",
+     "case": null
+    },
+    {
+     "line_number": 2,
+     "outcome": "overcharge",
+     "reason": null,
+     "clause_id": "RW-OK/A2.1",
+     "agreed_amount": "1034.00",
+     "overcharge_amount": "12.00",
+     "mistake": "expired_price",
+     "case": null
+    },
+    {
+     "line_number": 3,
+     "outcome": "overcharge",
+     "reason": null,
+     "clause_id": "RW-OK/M14",
+     "agreed_amount": "1239.00",
+     "overcharge_amount": "61.00",
+     "mistake": "wrong_unit",
+     "case": null
+    },
+    {
+     "line_number": 4,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "RW-OK/A2.2",
+     "agreed_amount": "174.30",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "new_price_after_amendment"
+    },
+    {
+     "line_number": 5,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "RW-OK/A2.3",
+     "agreed_amount": "47.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "new_price_after_amendment"
+    },
+    {
+     "line_number": 6,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "RW-OK/A2.4",
+     "agreed_amount": "46.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 7,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "RW-OK/J29",
+     "agreed_amount": "161.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "near_twin_clauses"
+    },
+    {
+     "line_number": 8,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "RW-OK/J30",
+     "agreed_amount": "195.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": "near_twin_clauses"
+    }
+   ]
+  }
+ ]
+}

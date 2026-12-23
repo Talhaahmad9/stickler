@@ -1,9 +1,11 @@
-"""Writes the sample PDFs and the answer file: uv run python -m samples.build"""
+"""Writes the sample PDFs and the answer files: uv run python -m samples.build"""
 
 import json
 from pathlib import Path
 from typing import Any
 
+from samples.billing import bills, record
+from samples.invoice_pdf import render_invoice
 from samples.model import (
     CUSTOMER,
     SUPPLIERS,
@@ -57,12 +59,13 @@ def _record(
     }
 
 
-def build(out: Path) -> None:
+def _contracts(out: Path) -> list[Supplier]:
     (out / "contracts").mkdir(parents=True, exist_ok=True)
     (out / "truth").mkdir(exist_ok=True)
-    contracts, clauses = [], []
+    suppliers, contracts, clauses = [], [], []
     for slug in SUPPLIERS:
         supplier = load(HERE / "source" / f"{slug}.toml")
+        suppliers.append(supplier)
         amendments = [document for _, document in supplier.amendments]
         for document in (supplier.contract, *amendments):
             pages = render(supplier, document, out / "contracts" / document.file)
@@ -85,10 +88,29 @@ def build(out: Path) -> None:
                 ],
             }
         )
-    truth = json.dumps({"contracts": contracts, "clauses": clauses}, indent=1)
-    (out / "truth" / "clauses.json").write_text(
-        truth + "\n", encoding="utf-8", newline="\n"
-    )
+    _write(out / "truth" / "clauses.json", {"contracts": contracts, "clauses": clauses})
+    return suppliers
+
+
+def _write(path: Path, content: dict[str, Any]) -> None:
+    text = json.dumps(content, indent=1) + "\n"
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def _invoices(out: Path, suppliers: list[Supplier]) -> None:
+    (out / "invoices").mkdir(exist_ok=True)
+    keys: dict[str, list[dict[str, Any]]] = {"tuning": [], "final": []}
+    for supplier in suppliers:
+        source = HERE / "source" / "invoices" / f"{supplier.slug}.toml"
+        for bill in bills(supplier, source):
+            render_invoice(supplier, bill, out / "invoices" / f"{bill.number}.pdf")
+            keys[bill.set].append(record(supplier, bill))
+    for name, invoices in keys.items():
+        _write(out / "truth" / f"{name}.json", {"invoices": invoices})
+
+
+def build(out: Path) -> None:
+    _invoices(out, _contracts(out))
 
 
 if __name__ == "__main__":

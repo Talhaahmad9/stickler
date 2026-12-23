@@ -132,14 +132,17 @@ def test_the_amendments_include_the_hard_cases() -> None:
     )
 
 
-def test_the_committed_files_match_a_fresh_build(tmp_path: Path) -> None:
-    build(tmp_path)
+def test_the_committed_files_match_two_fresh_builds(tmp_path: Path) -> None:
+    builds = [tmp_path / "first", tmp_path / "second"]
+    for out in builds:
+        build(out)
 
-    for folder in ("contracts", "truth"):
-        fresh = {f.name: f.read_bytes() for f in (tmp_path / folder).iterdir()}
+    for folder in ("contracts", "invoices", "truth"):
         committed = {f.name: f.read_bytes() for f in (SAMPLES / folder).iterdir()}
-        assert sorted(fresh) == sorted(committed)
-        assert [name for name in fresh if fresh[name] != committed[name]] == []
+        for out in builds:
+            fresh = {f.name: f.read_bytes() for f in (out / folder).iterdir()}
+            assert sorted(fresh) == sorted(committed)
+            assert [name for name in fresh if fresh[name] != committed[name]] == []
 
 
 def test_the_checking_code_never_sees_the_answers() -> None:
