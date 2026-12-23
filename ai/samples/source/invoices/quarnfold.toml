@@ -43,6 +43,11 @@ lines = [
   { clause = "12-11", on = 2026-06-25, qty = "3" },
   { mistake = "duplicate_line", repeat = 1 },
   { clause = "15-09", on = 2026-06-29, qty = "30", under = "0.05", case = "charged_below_agreed" },
+  { clause = "10-34", on = 2026-06-29, qty = "24", mistake = "missed_volume_price" },
+  { clause = "15-02", on = 2026-06-30, qty = "40" },
+  { clause = "17-05", on = 2026-07-01, qty = "64" },
+  { clause = "13-05", on = 2026-07-02, qty = "2" },
+  { clause = "16-21", on = 2026-07-03, qty = "36" },
 ]
 
 [[invoice]]
@@ -56,7 +61,7 @@ lines = [
   { clause = "15-10", on = 2026-08-28, qty = "99", case = "one_below_threshold" },
   { clause = "16-05", on = 2026-09-01, qty = "64", as = "Edge banding 0.4mm, 18mm board" },
   { clause = "18-09", on = 2026-09-08, qty = "18", case = "new_price_after_amendment" },
-  { mistake = "fee_not_in_contract", fee = "Energy surcharge", on = 2026-09-08, qty = "1", unit = "charge", price = "27.40" },
+  { mistake = "fee_not_in_contract", fee = "Energy surcharge", on = 2026-09-08, qty = "1", unit = "delivery", price = "27.40" },
   { clause = "17-09", on = 2026-09-09, qty = "120" },
 ]
 
@@ -70,4 +75,9 @@ lines = [
   { clause = "14-09", on = 2026-10-21, qty = "40" },
   { clause = "12-11", qty = "5", as = "12mm poplar ply" },
   { clause = "15-09", on = 2026-10-23, qty = "12" },
+  { clause = "10-23", on = 2026-10-26, qty = "4" },
+  { clause = "12-05", on = 2026-10-27, qty = "6" },
+  { clause = "11-06", on = 2026-10-28, qty = "4" },
+  { clause = "18-18", on = 2026-10-29, qty = "14" },
+  { clause = "17-14", on = 2026-10-30, qty = "96" },
 ]

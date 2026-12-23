@@ -382,7 +382,7 @@
       "item_code": "",
       "description": "Fuel surcharge",
       "quantity": "1",
-      "unit": "charge",
+      "unit": "delivery",
       "unit_price": "18.50",
       "printed_amount": "18.50",
       "service_date": "2026-04-15"
@@ -1376,7 +1376,7 @@
       "item_code": "",
       "description": "Energy surcharge",
       "quantity": "1",
-      "unit": "charge",
+      "unit": "delivery",
       "unit_price": "27.40",
       "printed_amount": "27.40",
       "service_date": "2026-09-08"
@@ -1844,7 +1844,7 @@
       "item_code": "",
       "description": "Small order handling fee",
       "quantity": "1",
-      "unit": "charge",
+      "unit": "order",
       "unit_price": "6.00",
       "printed_amount": "6.00",
       "service_date": "2026-09-22"

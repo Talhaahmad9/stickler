@@ -3,7 +3,7 @@
   {
    "file": "SH-7480.pdf",
    "contract_id": "SH-OK",
-   "total": "1439.20",
+   "total": "4484.00",
    "note": null,
    "invoice": {
     "invoice_number": "SH-7480",
@@ -14,6 +14,106 @@
      {
       "line_number": 1,
       "item_code": "",
+      "description": "Curtain-side delivery, full pallet, zone 2",
+      "quantity": "4",
+      "unit": "pallet",
+      "unit_price": "46.50",
+      "printed_amount": "186.00",
+      "service_date": "2026-06-29"
+     },
+     {
+      "line_number": 2,
+      "item_code": "",
+      "description": "Curtain-side delivery, full pallet, zone 4",
+      "quantity": "7",
+      "unit": "pallet",
+      "unit_price": "62.50",
+      "printed_amount": "437.50",
+      "service_date": "2026-06-29"
+     },
+     {
+      "line_number": 3,
+      "item_code": "",
+      "description": "Curtain-side collection, full pallet, zone 2",
+      "quantity": "3",
+      "unit": "pallet",
+      "unit_price": "44.00",
+      "printed_amount": "132.00",
+      "service_date": "2026-06-30"
+     },
+     {
+      "line_number": 4,
+      "item_code": "",
+      "description": "Handling in, long pallet",
+      "quantity": "6",
+      "unit": "pallet",
+      "unit_price": "8.25",
+      "printed_amount": "49.50",
+      "service_date": "2026-06-30"
+     },
+     {
+      "line_number": 5,
+      "item_code": "",
+      "description": "Dedicated LWB van, zone 1",
+      "quantity": "1",
+      "unit": "journey",
+      "unit_price": "129.00",
+      "printed_amount": "129.00",
+      "service_date": "2026-07-01"
+     },
+     {
+      "line_number": 6,
+      "item_code": "",
+      "description": "Tail-lift delivery, long pallet, zone 1",
+      "quantity": "5",
+      "unit": "pallet",
+      "unit_price": "64.00",
+      "printed_amount": "320.00",
+      "service_date": "2026-07-01"
+     },
+     {
+      "line_number": 7,
+      "item_code": "",
+      "description": "Pre-9am delivery supplement, zone 2",
+      "quantity": "2",
+      "unit": "delivery",
+      "unit_price": "28.00",
+      "printed_amount": "56.00",
+      "service_date": "2026-07-02"
+     },
+     {
+      "line_number": 8,
+      "item_code": "",
+      "description": "Failed delivery return, LWB van, zone 1",
+      "quantity": "1",
+      "unit": "attempt",
+      "unit_price": "33.00",
+      "printed_amount": "33.00",
+      "service_date": "2026-07-02"
+     },
+     {
+      "line_number": 9,
+      "item_code": "",
+      "description": "Forklift truck collection, full pallet, zone 2",
+      "quantity": "5",
+      "unit": "pallet",
+      "unit_price": "74.50",
+      "printed_amount": "372.50",
+      "service_date": "2026-07-03"
+     },
+     {
+      "line_number": 10,
+      "item_code": "",
+      "description": "Climate-controlled storage, standard pallet, short-term",
+      "quantity": "12",
+      "unit": "pallet week",
+      "unit_price": "8.10",
+      "printed_amount": "97.20",
+      "service_date": "2026-07-03"
+     },
+     {
+      "line_number": 11,
+      "item_code": "",
       "description": "Tail-lift delivery, full pallet, zone 2",
       "quantity": "6",
       "unit": "pallet",
@@ -22,7 +122,17 @@
       "service_date": "2026-07-06"
      },
      {
-      "line_number": 2,
+      "line_number": 12,
+      "item_code": "",
+      "description": "Handling out, tall pallet",
+      "quantity": "8",
+      "unit": "pallet",
+      "unit_price": "6.75",
+      "printed_amount": "54.00",
+      "service_date": "2026-07-06"
+     },
+     {
+      "line_number": 13,
       "item_code": "",
       "description": "Tail-lift delivery, half pallet, zone 2",
       "quantity": "4",
@@ -32,7 +142,7 @@
       "service_date": "2026-07-07"
      },
      {
-      "line_number": 3,
+      "line_number": 14,
       "item_code": "",
       "description": "Forklift truck delivery, half pallet, zone 2",
       "quantity": "2",
@@ -42,7 +152,17 @@
       "service_date": "2026-07-07"
      },
      {
-      "line_number": 4,
+      "line_number": 15,
+      "item_code": "",
+      "description": "Curtain-side delivery, full pallet, zone 2",
+      "quantity": "6",
+      "unit": "pallet",
+      "unit_price": "46.50",
+      "printed_amount": "279.00",
+      "service_date": "2026-07-08"
+     },
+     {
+      "line_number": 16,
       "item_code": "",
       "description": "Waiting time (loading), artic",
       "quantity": "3",
@@ -52,7 +172,7 @@
       "service_date": "2026-07-08"
      },
      {
-      "line_number": 5,
+      "line_number": 17,
       "item_code": "",
       "description": "Waiting time (loading), artic",
       "quantity": "3",
@@ -62,7 +182,7 @@
       "service_date": "2026-07-08"
      },
      {
-      "line_number": 6,
+      "line_number": 18,
       "item_code": "",
       "description": "Handling in, crate",
       "quantity": "4",
@@ -72,7 +192,27 @@
       "service_date": "2026-07-09"
      },
      {
-      "line_number": 7,
+      "line_number": 19,
+      "item_code": "",
+      "description": "Waiting time, 7.5t, loading",
+      "quantity": "1.5",
+      "unit": "hour",
+      "unit_price": "46.00",
+      "printed_amount": "69.00",
+      "service_date": "2026-07-09"
+     },
+     {
+      "line_number": 20,
+      "item_code": "",
+      "description": "Tail-lift collection, half pallet, zone 2",
+      "quantity": "2",
+      "unit": "pallet",
+      "unit_price": "46.00",
+      "printed_amount": "92.00",
+      "service_date": "2026-07-09"
+     },
+     {
+      "line_number": 21,
       "item_code": "",
       "description": "Climate-controlled storage, long plt, short-term",
       "quantity": "8",
@@ -82,7 +222,7 @@
       "service_date": "2026-07-10"
      },
      {
-      "line_number": 8,
+      "line_number": 22,
       "item_code": "",
       "description": "Forklift truck delivery, half pallet, zone 2",
       "quantity": "2",
@@ -92,7 +232,7 @@
       "service_date": "2026-07-11"
      },
      {
-      "line_number": 9,
+      "line_number": 23,
       "item_code": "",
       "description": "Saturday supplement, zone 2",
       "quantity": "1",
@@ -100,12 +240,182 @@
       "unit_price": "60.00",
       "printed_amount": "60.00",
       "service_date": "2026-07-11"
+     },
+     {
+      "line_number": 24,
+      "item_code": "",
+      "description": "Dedicated small van, zone 2",
+      "quantity": "2",
+      "unit": "journey",
+      "unit_price": "102.50",
+      "printed_amount": "205.00",
+      "service_date": "2026-07-13"
+     },
+     {
+      "line_number": 25,
+      "item_code": "",
+      "description": "Rewrap, standard pallet",
+      "quantity": "4",
+      "unit": "pallet",
+      "unit_price": "6.65",
+      "printed_amount": "26.60",
+      "service_date": "2026-07-13"
+     },
+     {
+      "line_number": 26,
+      "item_code": "",
+      "description": "Tail-lift delivery, half pallet, zone 1",
+      "quantity": "3",
+      "unit": "pallet",
+      "unit_price": "43.00",
+      "printed_amount": "129.00",
+      "service_date": "2026-07-14"
+     },
+     {
+      "line_number": 27,
+      "item_code": "",
+      "description": "AM delivery supplement, zone 2",
+      "quantity": "1",
+      "unit": "delivery",
+      "unit_price": "16.00",
+      "printed_amount": "16.00",
+      "service_date": "2026-07-15"
+     },
+     {
+      "line_number": 28,
+      "item_code": "",
+      "description": "Curtain-side collection, full pallet, zone 2",
+      "quantity": "2",
+      "unit": "pallet",
+      "unit_price": "44.00",
+      "printed_amount": "88.00",
+      "service_date": "2026-07-15"
+     },
+     {
+      "line_number": 29,
+      "item_code": "",
+      "description": "Curtain-side delivery, full pallet, zone 5",
+      "quantity": "3",
+      "unit": "pallet",
+      "unit_price": "74.00",
+      "printed_amount": "222.00",
+      "service_date": "2026-07-16"
+     },
+     {
+      "line_number": 30,
+      "item_code": "",
+      "description": "Failed delivery return, 7.5t, zone 2",
+      "quantity": "1",
+      "unit": "attempt",
+      "unit_price": "51.50",
+      "printed_amount": "51.50",
+      "service_date": "2026-07-17"
      }
     ]
    },
    "lines": [
     {
      "line_number": 1,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/9.5",
+     "agreed_amount": "186.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 2,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/9.13",
+     "agreed_amount": "437.50",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 3,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/10.4",
+     "agreed_amount": "132.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 4,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/A1.6",
+     "agreed_amount": "49.50",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 5,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/A1.4",
+     "agreed_amount": "129.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 6,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/9.66",
+     "agreed_amount": "320.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 7,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/13.2",
+     "agreed_amount": "56.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 8,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/16.9",
+     "agreed_amount": "33.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 9,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/A1.3",
+     "agreed_amount": "372.50",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 10,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/A1.5",
+     "agreed_amount": "97.20",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 11,
      "outcome": "overcharge",
      "reason": null,
      "clause_id": "SH-OK/A2.2",
@@ -115,7 +425,17 @@
      "case": null
     },
     {
-     "line_number": 2,
+     "line_number": 12,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/15.7",
+     "agreed_amount": "54.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 13,
      "outcome": "overcharge",
      "reason": null,
      "clause_id": "SH-OK/9.38",
@@ -125,7 +445,7 @@
      "case": null
     },
     {
-     "line_number": 3,
+     "line_number": 14,
      "outcome": "matches",
      "reason": null,
      "clause_id": "SH-OK/9.39",
@@ -135,7 +455,17 @@
      "case": "near_twin_clauses"
     },
     {
-     "line_number": 4,
+     "line_number": 15,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/9.5",
+     "agreed_amount": "279.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 16,
      "outcome": "matches",
      "reason": null,
      "clause_id": "SH-OK/12.11",
@@ -145,7 +475,7 @@
      "case": null
     },
     {
-     "line_number": 5,
+     "line_number": 17,
      "outcome": "needs_review",
      "reason": "duplicate",
      "clause_id": null,
@@ -155,7 +485,7 @@
      "case": null
     },
     {
-     "line_number": 6,
+     "line_number": 18,
      "outcome": "matches",
      "reason": null,
      "clause_id": "SH-OK/15.5",
@@ -165,7 +495,27 @@
      "case": null
     },
     {
-     "line_number": 7,
+     "line_number": 19,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/12.5",
+     "agreed_amount": "69.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 20,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/10.29",
+     "agreed_amount": "92.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 21,
      "outcome": "matches",
      "reason": null,
      "clause_id": "SH-OK/14.17",
@@ -175,7 +525,7 @@
      "case": null
     },
     {
-     "line_number": 8,
+     "line_number": 22,
      "outcome": "matches",
      "reason": null,
      "clause_id": "SH-OK/9.39",
@@ -185,11 +535,81 @@
      "case": "same_service_other_date"
     },
     {
-     "line_number": 9,
+     "line_number": 23,
      "outcome": "matches",
      "reason": null,
      "clause_id": "SH-OK/13.34",
      "agreed_amount": "60.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 24,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/11.2",
+     "agreed_amount": "205.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 25,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/15.11",
+     "agreed_amount": "26.60",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 26,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/9.34",
+     "agreed_amount": "129.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 27,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/13.10",
+     "agreed_amount": "16.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 28,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/10.4",
+     "agreed_amount": "88.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 29,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/9.17",
+     "agreed_amount": "222.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 30,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/16.18",
+     "agreed_amount": "51.50",
      "overcharge_amount": null,
      "mistake": null,
      "case": null
@@ -199,7 +619,7 @@
   {
    "file": "SH-7577.pdf",
    "contract_id": "SH-OK",
-   "total": "1742.05",
+   "total": "2116.55",
    "note": null,
    "invoice": {
     "invoice_number": "SH-7577",
@@ -210,6 +630,16 @@
      {
       "line_number": 1,
       "item_code": "",
+      "description": "Curtain-side delivery, long pallet, zone 1",
+      "quantity": "4",
+      "unit": "pallet",
+      "unit_price": "52.00",
+      "printed_amount": "208.00",
+      "service_date": "2026-09-28"
+     },
+     {
+      "line_number": 2,
+      "item_code": "",
       "description": "Tail-lift collection, half pallet, zone 1",
       "quantity": "9",
       "unit": "pallet",
@@ -218,7 +648,7 @@
       "service_date": "2026-09-28"
      },
      {
-      "line_number": 2,
+      "line_number": 3,
       "item_code": "",
       "description": "Return after failed delivery, LWB van, zone 2",
       "quantity": "3",
@@ -228,7 +658,7 @@
       "service_date": "2026-09-29"
      },
      {
-      "line_number": 3,
+      "line_number": 4,
       "item_code": "",
       "description": "Tail-lift delivery, long pallet, zone 1",
       "quantity": "9",
@@ -238,7 +668,7 @@
       "service_date": "2026-09-30"
      },
      {
-      "line_number": 4,
+      "line_number": 5,
       "item_code": "",
       "description": "Tail-lift delivery, full pallet, zone 2",
       "quantity": "10",
@@ -248,7 +678,17 @@
       "service_date": "2026-10-01"
      },
      {
-      "line_number": 5,
+      "line_number": 6,
+      "item_code": "",
+      "description": "Pre-9am delivery supplement, zone 7",
+      "quantity": "1",
+      "unit": "delivery",
+      "unit_price": "44.00",
+      "printed_amount": "44.00",
+      "service_date": "2026-10-02"
+     },
+     {
+      "line_number": 7,
       "item_code": "",
       "description": "Collection by forklift truck, half pallet, zone 1",
       "quantity": "2",
@@ -258,17 +698,37 @@
       "service_date": "2026-10-05"
      },
      {
-      "line_number": 6,
+      "line_number": 8,
+      "item_code": "",
+      "description": "Racked storage, tall pallet, short-term",
+      "quantity": "2",
+      "unit": "pallet month",
+      "unit_price": "36.50",
+      "printed_amount": "73.00",
+      "service_date": "2026-10-05"
+     },
+     {
+      "line_number": 9,
       "item_code": "",
       "description": "Booking administration fee",
       "quantity": "1",
-      "unit": "charge",
+      "unit": "delivery",
       "unit_price": "12.00",
       "printed_amount": "12.00",
       "service_date": "2026-10-05"
      },
      {
-      "line_number": 7,
+      "line_number": 10,
+      "item_code": "",
+      "description": "Failed delivery return, LWB van, zone 3",
+      "quantity": "1",
+      "unit": "attempt",
+      "unit_price": "49.50",
+      "printed_amount": "49.50",
+      "service_date": "2026-10-06"
+     },
+     {
+      "line_number": 11,
       "item_code": "",
       "description": "Handling in, crate",
       "quantity": "3",
@@ -282,6 +742,16 @@
    "lines": [
     {
      "line_number": 1,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/9.65",
+     "agreed_amount": "208.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 2,
      "outcome": "overcharge",
      "reason": null,
      "clause_id": "SH-OK/10.26",
@@ -291,7 +761,7 @@
      "case": null
     },
     {
-     "line_number": 2,
+     "line_number": 3,
      "outcome": "matches",
      "reason": null,
      "clause_id": "SH-OK/16.10",
@@ -301,7 +771,7 @@
      "case": "volume_price_correct"
     },
     {
-     "line_number": 3,
+     "line_number": 4,
      "outcome": "matches",
      "reason": null,
      "clause_id": "SH-OK/9.66",
@@ -311,7 +781,7 @@
      "case": "one_below_threshold"
     },
     {
-     "line_number": 4,
+     "line_number": 5,
      "outcome": "matches",
      "reason": null,
      "clause_id": "SH-OK/A2.2",
@@ -321,7 +791,17 @@
      "case": "new_price_after_amendment"
     },
     {
-     "line_number": 5,
+     "line_number": 6,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/A3.1",
+     "agreed_amount": "44.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 7,
      "outcome": "matches",
      "reason": null,
      "clause_id": "SH-OK/10.27",
@@ -331,7 +811,17 @@
      "case": null
     },
     {
-     "line_number": 6,
+     "line_number": 8,
+     "outcome": "overcharge",
+     "reason": null,
+     "clause_id": "SH-OK/14.9",
+     "agreed_amount": "58.40",
+     "overcharge_amount": "14.60",
+     "mistake": "wrong_unit",
+     "case": null
+    },
+    {
+     "line_number": 9,
      "outcome": "needs_review",
      "reason": "no_clause",
      "clause_id": null,
@@ -341,7 +831,17 @@
      "case": null
     },
     {
-     "line_number": 7,
+     "line_number": 10,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "SH-OK/A3.2",
+     "agreed_amount": "49.50",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 11,
      "outcome": "matches",
      "reason": null,
      "clause_id": "SH-OK/15.5",
@@ -355,7 +855,7 @@
   {
    "file": "Q26-0467.pdf",
    "contract_id": "QB-OK",
-   "total": "1359.45",
+   "total": "2369.37",
    "note": null,
    "invoice": {
     "invoice_number": "Q26-0467",
@@ -422,6 +922,56 @@
       "unit_price": "0.95",
       "printed_amount": "28.50",
       "service_date": "2026-06-29"
+     },
+     {
+      "line_number": 7,
+      "item_code": "QB-MRC-09",
+      "description": "MR chipboard 9mm",
+      "quantity": "24",
+      "unit": "sheet",
+      "unit_price": "24.70",
+      "printed_amount": "592.80",
+      "service_date": "2026-06-29"
+     },
+     {
+      "line_number": 8,
+      "item_code": "QB-CUT-PS-09",
+      "description": "Panel saw cut 9mm",
+      "quantity": "40",
+      "unit": "cut",
+      "unit_price": "0.70",
+      "printed_amount": "28.00",
+      "service_date": "2026-06-30"
+     },
+     {
+      "line_number": 9,
+      "item_code": "QB-DR-HC-18",
+      "description": "Hinge hole drilling 18mm",
+      "quantity": "64",
+      "unit": "hole",
+      "unit_price": "0.97",
+      "printed_amount": "62.08",
+      "service_date": "2026-07-01"
+     },
+     {
+      "line_number": 10,
+      "item_code": "QB-WT-LC-650-30",
+      "description": "Laminate worktop 650 x 3m",
+      "quantity": "2",
+      "unit": "worktop",
+      "unit_price": "134.00",
+      "printed_amount": "268.00",
+      "service_date": "2026-07-02"
+     },
+     {
+      "line_number": 11,
+      "item_code": "QB-EB-20-18",
+      "description": "Edgebanding 2mm on 18mm",
+      "quantity": "36",
+      "unit": "metre",
+      "unit_price": "1.64",
+      "printed_amount": "59.04",
+      "service_date": "2026-07-03"
      }
     ]
    },
@@ -485,13 +1035,63 @@
      "overcharge_amount": null,
      "mistake": null,
      "case": "charged_below_agreed"
+    },
+    {
+     "line_number": 7,
+     "outcome": "overcharge",
+     "reason": null,
+     "clause_id": "QB-OK/10-34",
+     "agreed_amount": "547.20",
+     "overcharge_amount": "45.60",
+     "mistake": "missed_volume_price",
+     "case": null
+    },
+    {
+     "line_number": 8,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/15-02",
+     "agreed_amount": "28.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 9,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/17-05",
+     "agreed_amount": "62.08",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 10,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/13-05",
+     "agreed_amount": "268.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 11,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/16-21",
+     "agreed_amount": "59.04",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
     }
    ]
   },
   {
    "file": "Q26-0744.pdf",
    "contract_id": "QB-OK",
-   "total": "1580.40",
+   "total": "2634.30",
    "note": null,
    "invoice": {
     "invoice_number": "Q26-0744",
@@ -548,6 +1148,56 @@
       "unit_price": "1.00",
       "printed_amount": "12.00",
       "service_date": "2026-10-23"
+     },
+     {
+      "line_number": 6,
+      "item_code": "QB-FRF-25",
+      "description": "FR MDF 25mm",
+      "quantity": "4",
+      "unit": "sheet",
+      "unit_price": "69.10",
+      "printed_amount": "276.40",
+      "service_date": "2026-10-26"
+     },
+     {
+      "line_number": 7,
+      "item_code": "QB-PLY-BIR-18",
+      "description": "birch ply 18mm",
+      "quantity": "6",
+      "unit": "sheet",
+      "unit_price": "70.00",
+      "printed_amount": "420.00",
+      "service_date": "2026-10-27"
+     },
+     {
+      "line_number": 8,
+      "item_code": "QB-MFC-PGR-25",
+      "description": "light grey MFC 25mm",
+      "quantity": "4",
+      "unit": "sheet",
+      "unit_price": "58.65",
+      "printed_amount": "234.60",
+      "service_date": "2026-10-28"
+     },
+     {
+      "line_number": 9,
+      "item_code": "QB-CNC-HR-09",
+      "description": "CNC Handle groove 9mm",
+      "quantity": "14",
+      "unit": "metre",
+      "unit_price": "5.35",
+      "printed_amount": "74.90",
+      "service_date": "2026-10-29"
+     },
+     {
+      "line_number": 10,
+      "item_code": "QB-DR-SS-22",
+      "description": "Shelf pin hole 22mm",
+      "quantity": "96",
+      "unit": "hole",
+      "unit_price": "0.50",
+      "printed_amount": "48.00",
+      "service_date": "2026-10-30"
      }
     ]
    },
@@ -601,13 +1251,63 @@
      "overcharge_amount": null,
      "mistake": null,
      "case": null
+    },
+    {
+     "line_number": 6,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/A2.3",
+     "agreed_amount": "276.40",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 7,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/12-05",
+     "agreed_amount": "420.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 8,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/A2.2",
+     "agreed_amount": "234.60",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 9,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/18-18",
+     "agreed_amount": "74.90",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 10,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "QB-OK/17-14",
+     "agreed_amount": "48.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
     }
    ]
   },
   {
    "file": "TF108610.pdf",
    "contract_id": "TF-OK",
-   "total": "898.08",
+   "total": "1155.76",
    "note": null,
    "invoice": {
     "invoice_number": "TF108610",
@@ -647,6 +1347,16 @@
      },
      {
       "line_number": 4,
+      "item_code": "TF-SC-PN30-13",
+      "description": "Pan head screw 3.0 x 13",
+      "quantity": "800",
+      "unit": "screw",
+      "unit_price": "0.0192",
+      "printed_amount": "15.36",
+      "service_date": "2026-04-08"
+     },
+     {
+      "line_number": 5,
       "item_code": "TF-LG-SS-125",
       "description": "Feature leg steel 125mm",
       "quantity": "100",
@@ -656,7 +1366,7 @@
       "service_date": "2026-04-09"
      },
      {
-      "line_number": 5,
+      "line_number": 6,
       "item_code": "TF-HN-EP128-BS",
       "description": "128mm edge pull, brushed steel",
       "quantity": "14",
@@ -664,6 +1374,36 @@
       "unit_price": "2.18",
       "printed_amount": "30.52",
       "service_date": "2026-04-10"
+     },
+     {
+      "line_number": 7,
+      "item_code": "TF-MP-S4",
+      "description": "Hinge screw-on plate 4mm",
+      "quantity": "200",
+      "unit": "plate",
+      "unit_price": "0.26",
+      "printed_amount": "52.00",
+      "service_date": "2026-04-13"
+     },
+     {
+      "line_number": 8,
+      "item_code": "TF-DR-P30-500",
+      "description": "Part-ext runners 500mm 30kg",
+      "quantity": "12",
+      "unit": "pair",
+      "unit_price": "9.90",
+      "printed_amount": "118.80",
+      "service_date": "2026-04-14"
+     },
+     {
+      "line_number": 9,
+      "item_code": "TF-LG-HD-150",
+      "description": "HD leg 150mm",
+      "quantity": "48",
+      "unit": "leg",
+      "unit_price": "1.49",
+      "printed_amount": "71.52",
+      "service_date": "2026-04-15"
      }
     ]
    },
@@ -700,6 +1440,16 @@
     },
     {
      "line_number": 4,
+     "outcome": "needs_review",
+     "reason": "duplicate",
+     "clause_id": null,
+     "agreed_amount": null,
+     "overcharge_amount": null,
+     "mistake": "duplicate_line",
+     "case": null
+    },
+    {
+     "line_number": 5,
      "outcome": "matches",
      "reason": null,
      "clause_id": "TF-OK/7.2.2",
@@ -709,7 +1459,7 @@
      "case": "volume_price_correct"
     },
     {
-     "line_number": 5,
+     "line_number": 6,
      "outcome": "matches",
      "reason": null,
      "clause_id": "TF-OK/5.4.6",
@@ -717,13 +1467,43 @@
      "overcharge_amount": null,
      "mistake": null,
      "case": "old_price_before_amendment"
+    },
+    {
+     "line_number": 7,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "TF-OK/3.1.3",
+     "agreed_amount": "52.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 8,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "TF-OK/4.2.6",
+     "agreed_amount": "118.80",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 9,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "TF-OK/7.3.3",
+     "agreed_amount": "71.52",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
     }
    ]
   },
   {
    "file": "TF109702.pdf",
    "contract_id": "TF-OK",
-   "total": "345.04",
+   "total": "587.24",
    "note": null,
    "invoice": {
     "invoice_number": "TF109702",
@@ -756,7 +1536,7 @@
       "item_code": "",
       "description": "Currency handling charge",
       "quantity": "1",
-      "unit": "charge",
+      "unit": "invoice",
       "unit_price": "4.50",
       "printed_amount": "4.50",
       "service_date": "2026-09-08"
@@ -780,6 +1560,46 @@
       "unit_price": "0.0192",
       "printed_amount": "23.04",
       "service_date": "2026-09-11"
+     },
+     {
+      "line_number": 6,
+      "item_code": "TF-SC-FL40-25",
+      "description": "Flange screw 4.0 x 25",
+      "quantity": "1000",
+      "unit": "screw",
+      "unit_price": "0.0360",
+      "printed_amount": "36.00",
+      "service_date": "2026-09-14"
+     },
+     {
+      "line_number": 7,
+      "item_code": "TF-HG-045FS",
+      "description": "45 deg hinge full overlay soft close",
+      "quantity": "30",
+      "unit": "hinge",
+      "unit_price": "2.83",
+      "printed_amount": "84.90",
+      "service_date": "2026-09-15"
+     },
+     {
+      "line_number": 8,
+      "item_code": "TF-HN-EP128-BS",
+      "description": "Edge pull 128mm brushed steel",
+      "quantity": "10",
+      "unit": "handle",
+      "unit_price": "2.18",
+      "printed_amount": "21.80",
+      "service_date": "2026-09-16"
+     },
+     {
+      "line_number": 9,
+      "item_code": "TF-DR-F30-300",
+      "description": "Full-ext runners 300mm 30kg",
+      "quantity": "10",
+      "unit": "pair",
+      "unit_price": "9.95",
+      "printed_amount": "99.50",
+      "service_date": "2026-09-17"
      }
     ]
    },
@@ -833,13 +1653,53 @@
      "overcharge_amount": null,
      "mistake": null,
      "case": null
+    },
+    {
+     "line_number": 6,
+     "outcome": "overcharge",
+     "reason": null,
+     "clause_id": "TF-OK/6.3.20",
+     "agreed_amount": "34.80",
+     "overcharge_amount": "1.20",
+     "mistake": "wrong_rate",
+     "case": null
+    },
+    {
+     "line_number": 7,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "TF-OK/A1.1",
+     "agreed_amount": "84.90",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 8,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "TF-OK/5.4.6",
+     "agreed_amount": "21.80",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 9,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "TF-OK/4.1.2",
+     "agreed_amount": "99.50",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
     }
    ]
   },
   {
    "file": "RW-2605-09.pdf",
    "contract_id": "RW-OK",
-   "total": "1391.90",
+   "total": "2160.20",
    "note": null,
    "invoice": {
     "invoice_number": "RW-2605-09",
@@ -850,6 +1710,16 @@
      {
       "line_number": 1,
       "item_code": "",
+      "description": "6yd skip mixed, local",
+      "quantity": "2",
+      "unit": "skip",
+      "unit_price": "267.00",
+      "printed_amount": "534.00",
+      "service_date": "2026-05-05"
+     },
+     {
+      "line_number": 2,
+      "item_code": "",
       "description": "240L plastic wrap bin (fortnightly)",
       "quantity": "4",
       "unit": "lift",
@@ -858,7 +1728,7 @@
       "service_date": "2026-05-11"
      },
      {
-      "line_number": 2,
+      "line_number": 3,
       "item_code": "",
       "description": "Sorting wood, light contamination",
       "quantity": "1.5",
@@ -868,7 +1738,17 @@
       "service_date": "2026-05-12"
      },
      {
-      "line_number": 3,
+      "line_number": 4,
+      "item_code": "",
+      "description": "Sorting scrap metal, clean",
+      "quantity": "2.2",
+      "unit": "tonne",
+      "unit_price": "48.50",
+      "printed_amount": "106.70",
+      "service_date": "2026-05-13"
+     },
+     {
+      "line_number": 5,
       "item_code": "",
       "description": "Clearance 1 man + tipper van, bank holiday",
       "quantity": "4",
@@ -878,7 +1758,7 @@
       "service_date": "2026-05-14"
      },
      {
-      "line_number": 4,
+      "line_number": 6,
       "item_code": "",
       "description": "240L plastic wrap bin, ad hoc",
       "quantity": "3",
@@ -888,7 +1768,7 @@
       "service_date": "2026-05-15"
      },
      {
-      "line_number": 5,
+      "line_number": 7,
       "item_code": "",
       "description": "2yd MDF/chip skip, outer area",
       "quantity": "4",
@@ -896,12 +1776,42 @@
       "unit_price": "186.00",
       "printed_amount": "744.00",
       "service_date": "2026-05-18"
+     },
+     {
+      "line_number": 8,
+      "item_code": "",
+      "description": "6yd skip rental, local",
+      "quantity": "3",
+      "unit": "container week",
+      "unit_price": "25.00",
+      "printed_amount": "75.00",
+      "service_date": "2026-05-20"
+     },
+     {
+      "line_number": 9,
+      "item_code": "",
+      "description": "240L plastic wrap bin (fortnightly)",
+      "quantity": "4",
+      "unit": "lift",
+      "unit_price": "13.15",
+      "printed_amount": "52.60",
+      "service_date": "2026-05-22"
      }
     ]
    },
    "lines": [
     {
      "line_number": 1,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "RW-OK/J7",
+     "agreed_amount": "534.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 2,
      "outcome": "matches",
      "reason": null,
      "clause_id": "RW-OK/K47",
@@ -911,7 +1821,7 @@
      "case": "old_price_before_amendment"
     },
     {
-     "line_number": 2,
+     "line_number": 3,
      "outcome": "matches",
      "reason": null,
      "clause_id": "RW-OK/A1.4",
@@ -921,7 +1831,17 @@
      "case": "new_price_after_amendment"
     },
     {
-     "line_number": 3,
+     "line_number": 4,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "RW-OK/L13",
+     "agreed_amount": "106.70",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 5,
      "outcome": "matches",
      "reason": null,
      "clause_id": "RW-OK/A1.5",
@@ -931,7 +1851,7 @@
      "case": "new_price_after_amendment"
     },
     {
-     "line_number": 4,
+     "line_number": 6,
      "outcome": "matches",
      "reason": null,
      "clause_id": "RW-OK/K48",
@@ -941,7 +1861,7 @@
      "case": null
     },
     {
-     "line_number": 5,
+     "line_number": 7,
      "outcome": "matches",
      "reason": null,
      "clause_id": "RW-OK/J30",
@@ -949,13 +1869,33 @@
      "overcharge_amount": null,
      "mistake": null,
      "case": "volume_price_correct"
+    },
+    {
+     "line_number": 8,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "RW-OK/N7",
+     "agreed_amount": "75.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 9,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "RW-OK/K47",
+     "agreed_amount": "52.60",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
     }
    ]
   },
   {
    "file": "RW-2609-04.pdf",
    "contract_id": "RW-OK",
-   "total": "3245.30",
+   "total": "3618.65",
    "note": null,
    "invoice": {
     "invoice_number": "RW-2609-04",
@@ -966,6 +1906,16 @@
      {
       "line_number": 1,
       "item_code": "",
+      "description": "240L plastic wrap bin (fortnightly)",
+      "quantity": "4",
+      "unit": "lift",
+      "unit_price": "13.15",
+      "printed_amount": "52.60",
+      "service_date": "2026-08-11"
+     },
+     {
+      "line_number": 2,
+      "item_code": "",
       "description": "Sorting cardboard, clean",
       "quantity": "6",
       "unit": "tonne",
@@ -974,7 +1924,7 @@
       "service_date": "2026-08-17"
      },
      {
-      "line_number": 2,
+      "line_number": 3,
       "item_code": "",
       "description": "16yd enclosed skip, mixed (outer area)",
       "quantity": "2",
@@ -984,7 +1934,7 @@
       "service_date": "2026-08-18"
      },
      {
-      "line_number": 3,
+      "line_number": 4,
       "item_code": "",
       "description": "Clearance 2 man + grab lorry, out of hours",
       "quantity": "1",
@@ -994,7 +1944,7 @@
       "service_date": "2026-08-22"
      },
      {
-      "line_number": 4,
+      "line_number": 5,
       "item_code": "",
       "description": "240L cardboard bin, weekly",
       "quantity": "14",
@@ -1004,7 +1954,7 @@
       "service_date": "2026-08-24"
      },
      {
-      "line_number": 5,
+      "line_number": 6,
       "item_code": "",
       "description": "240L plastic wrap bin (fortnightly)",
       "quantity": "4",
@@ -1014,7 +1964,7 @@
       "service_date": "2026-08-25"
      },
      {
-      "line_number": 6,
+      "line_number": 7,
       "item_code": "",
       "description": "3yd skip rental, outer area",
       "quantity": "2",
@@ -1024,7 +1974,7 @@
       "service_date": "2026-08-26"
      },
      {
-      "line_number": 7,
+      "line_number": 8,
       "item_code": "",
       "description": "2yd MDF/chip skip, local",
       "quantity": "1",
@@ -1034,7 +1984,7 @@
       "service_date": "2026-08-27"
      },
      {
-      "line_number": 8,
+      "line_number": 9,
       "item_code": "",
       "description": "2yd MDF/chip skip, outer area",
       "quantity": "1",
@@ -1042,12 +1992,42 @@
       "unit_price": "195.00",
       "printed_amount": "195.00",
       "service_date": "2026-08-27"
+     },
+     {
+      "line_number": 10,
+      "item_code": "",
+      "description": "8yd skip mixed, local",
+      "quantity": "1",
+      "unit": "skip",
+      "unit_price": "311.00",
+      "printed_amount": "311.00",
+      "service_date": "2026-08-28"
+     },
+     {
+      "line_number": 11,
+      "item_code": "",
+      "description": "Environmental compliance levy",
+      "quantity": "1",
+      "unit": "invoice",
+      "unit_price": "9.75",
+      "printed_amount": "9.75",
+      "service_date": "2026-08-28"
      }
     ]
    },
    "lines": [
     {
      "line_number": 1,
+     "outcome": "overcharge",
+     "reason": null,
+     "clause_id": "RW-OK/A2.3",
+     "agreed_amount": "47.00",
+     "overcharge_amount": "5.60",
+     "mistake": "expired_price",
+     "case": null
+    },
+    {
+     "line_number": 2,
      "outcome": "overcharge",
      "reason": null,
      "clause_id": "RW-OK/L10",
@@ -1057,7 +2037,7 @@
      "case": null
     },
     {
-     "line_number": 2,
+     "line_number": 3,
      "outcome": "overcharge",
      "reason": null,
      "clause_id": "RW-OK/A2.1",
@@ -1067,7 +2047,7 @@
      "case": null
     },
     {
-     "line_number": 3,
+     "line_number": 4,
      "outcome": "overcharge",
      "reason": null,
      "clause_id": "RW-OK/M14",
@@ -1077,7 +2057,7 @@
      "case": null
     },
     {
-     "line_number": 4,
+     "line_number": 5,
      "outcome": "matches",
      "reason": null,
      "clause_id": "RW-OK/A2.2",
@@ -1087,7 +2067,7 @@
      "case": "new_price_after_amendment"
     },
     {
-     "line_number": 5,
+     "line_number": 6,
      "outcome": "matches",
      "reason": null,
      "clause_id": "RW-OK/A2.3",
@@ -1097,7 +2077,7 @@
      "case": "new_price_after_amendment"
     },
     {
-     "line_number": 6,
+     "line_number": 7,
      "outcome": "matches",
      "reason": null,
      "clause_id": "RW-OK/A2.4",
@@ -1107,7 +2087,7 @@
      "case": null
     },
     {
-     "line_number": 7,
+     "line_number": 8,
      "outcome": "matches",
      "reason": null,
      "clause_id": "RW-OK/J29",
@@ -1117,7 +2097,7 @@
      "case": "near_twin_clauses"
     },
     {
-     "line_number": 8,
+     "line_number": 9,
      "outcome": "matches",
      "reason": null,
      "clause_id": "RW-OK/J30",
@@ -1125,6 +2105,26 @@
      "overcharge_amount": null,
      "mistake": null,
      "case": "near_twin_clauses"
+    },
+    {
+     "line_number": 10,
+     "outcome": "matches",
+     "reason": null,
+     "clause_id": "RW-OK/J9",
+     "agreed_amount": "311.00",
+     "overcharge_amount": null,
+     "mistake": null,
+     "case": null
+    },
+    {
+     "line_number": 11,
+     "outcome": "needs_review",
+     "reason": "no_clause",
+     "clause_id": null,
+     "agreed_amount": null,
+     "overcharge_amount": null,
+     "mistake": "fee_not_in_contract",
+     "case": null
     }
    ]
   }

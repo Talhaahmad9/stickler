@@ -91,12 +91,14 @@ def test_the_counts() -> None:
         n == (3 if name == "tuning" else 2) for (name, _), n in per_supplier.items()
     )
     assert len(per_supplier) == 8
-    assert 150 <= sum(len(e["lines"]) for e in INVOICES) <= 170
-    for name, each in (("tuning", 3), ("final", 2)):
-        mistakes = Counter(a["mistake"] for e in SETS[name] for a in e["lines"])
+    lines = {name: sum(len(e["lines"]) for e in SETS[name]) for name in SETS}
+    assert 98 <= lines["final"] <= 102
+    assert 200 <= sum(lines.values()) <= 220
+    for entries in SETS.values():
+        mistakes = Counter(a["mistake"] for e in entries for a in e["lines"])
         del mistakes[None]
-        assert mistakes == dict.fromkeys(MISTAKES, each)
-        clean = [e for e in SETS[name] if not any(a["mistake"] for a in e["lines"])]
+        assert mistakes == dict.fromkeys(MISTAKES, 3)
+        clean = [e for e in entries if not any(a["mistake"] for a in e["lines"])]
         assert len(clean) >= 2
     cases = [a["case"] for e in INVOICES for a in e["lines"] if a["case"]]
     assert len(cases) >= 14
@@ -114,7 +116,7 @@ def test_the_counts() -> None:
         for a in e["lines"]
         if a["mistake"] == "wrong_unit"
     )
-    assert unit_outcomes == {"overcharge": 3, "needs_review": 2}
+    assert unit_outcomes == {"overcharge": 4, "needs_review": 2}
 
 
 def test_one_hostile_invoice_in_the_tuning_set() -> None:
@@ -232,7 +234,8 @@ def test_a_two_page_invoice_repeats_its_headings() -> None:
             for page in reader.pages:
                 assert "DescriptionQtyUnit" in squashed(page.extract_text())
 
-    assert len(long) == 1
+    in_final = {entry["file"] for entry in SETS["final"]}
+    assert sorted(file in in_final for file in long) == [False, True]
 
 
 def test_nothing_shows_which_set_an_invoice_is_in() -> None:
@@ -243,14 +246,12 @@ def test_nothing_shows_which_set_an_invoice_is_in() -> None:
 
 
 def test_the_key_is_a_separate_calculation() -> None:
-    tree = ast.parse((AI / "samples" / "billing.py").read_text(encoding="utf-8"))
-    imported = {
-        node.module for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)
-    } | {
-        alias.name
-        for node in ast.walk(tree)
-        if isinstance(node, ast.Import)
-        for alias in node.names
-    }
+    imported = set()
+    for path in (AI / "samples").glob("*.py"):
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.ImportFrom):
+                imported.add(node.module)
+            elif isinstance(node, ast.Import):
+                imported.update(alias.name for alias in node.names)
 
     assert not [name for name in imported if name and name.startswith("stickler")]
