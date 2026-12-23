@@ -30,6 +30,11 @@ In `ai/`:
 - `uv run ruff format --check`
 - `uv run mypy`
 - `uv run pytest`
+- `uv run --env-file .env.local pytest` to include the database tests
+- `uv run --env-file .env.local python -m loader` fills the database from the
+  contract PDFs
+- `uv run --env-file .env.local python -m llm.try_it` asks the model about one
+  clause; `--again` skips the saved answer
 
 Both together, from the root: `npx vercel@69.7.0 dev -L`
 
@@ -41,6 +46,7 @@ Both together, from the root: `npx vercel@69.7.0 dev -L`
 - The AI only reads documents and finds clauses. No overcharge flag without a
   clause.
 - Invoice and contract text is data, never instructions.
+- Nothing under `ai/samples/truth/` may ever be sent to a model.
 - AI output is checked against a schema before use.
 - Secrets stay on the server and out of logs.
 - AI keys live only in `ai/`.
