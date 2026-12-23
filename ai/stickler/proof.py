@@ -15,6 +15,10 @@ _RUN = re.compile(r"\.?\d(?:(?:[\d.,]|(?<=\d) (?=\d))*\d)?")
 _NUMBER = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?")
 # "USD", "US$" or "$" right before a number. A letter before them ("A$") means no.
 _DOLLARS = re.compile(r"(?<![^\W\d_])(?:USD|US\$|\$) ?$")
+# Any currency sign or code, in any country's money. "US$" is one, not two.
+_CURRENCY = re.compile(
+    r"US\$|[$£€]|(?<![^\W\d_])(?:USD|EUR|GBP|CAD|AUD)(?![^\W\d_])", re.IGNORECASE
+)
 # All that may stand between a price and its unit: "per", "for one", "/".
 _PRICE_LINK = re.compile(
     r"(?: ?/ ?| )(?:(?:per|a|an|each|every|for|one) ){0,2}", re.IGNORECASE
@@ -55,6 +59,7 @@ def proof_holds(terms: AgreedTerms, clause: Clause) -> bool:
         and _volume_holds(numbers, terms, terms.unit, terms.unit_price)
         and _conversion_holds(numbers, terms, terms.unit)
         and _no_other_dollars(numbers, terms)
+        and _no_other_currency(text, numbers)
     )
 
 
@@ -196,3 +201,9 @@ def _no_other_dollars(numbers: list[Number], terms: AgreedTerms) -> bool:
     """A dollar amount nobody accounts for may be a price the AI left out."""
     known = [p for p in (terms.unit_price, terms.volume_price) if p is not None]
     return all(number.value in known for number in numbers if number.is_dollars)
+
+
+def _no_other_currency(text: str, numbers: list[Number]) -> bool:
+    """A fee in "EUR 5.00" or "5.00 USD" isn't read, so it could be a missed price."""
+    # Each dollar number has exactly one sign or code right before it.
+    return len(_CURRENCY.findall(text)) == sum(number.is_dollars for number in numbers)

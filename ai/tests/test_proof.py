@@ -350,3 +350,44 @@ def test_another_countrys_dollar(written: str) -> None:
 )
 def test_a_percentage(rest: str) -> None:
     assert not holds(f"{PRICE}. {rest}")
+
+
+# 10. Every currency sign or code belongs to a US dollar price
+
+
+@pytest.mark.parametrize(
+    "fee",
+    [
+        "EUR 5.00",
+        "5.00 EUR",
+        "5.00 USD",
+        "A$5.00",
+        "AUS$5.00",
+        "£5",
+        "€ 5",
+        "5 GBP",
+        "CAD 5.00",
+        "AUD5.00",
+        "eur 5.00",
+        "5.00 $",
+    ],
+)
+def test_a_fee_in_another_form(fee: str) -> None:
+    assert not holds(f"{PRICE}. A fee of {fee} applies.")
+
+
+def test_a_volume_price_with_the_code_after_it() -> None:
+    assert not holds(f"{PRICE}. From 10 pallets 29.50 USD per pallet.")
+
+
+def test_a_code_with_no_price() -> None:
+    assert not holds(f"{PRICE}. All prices are in USD.")
+
+
+@pytest.mark.parametrize("written", ["US$32.00", "USD32.00", "$32.00"])
+def test_a_currency_written_once_counts_once(written: str) -> None:
+    assert holds(f"{PRICE}. The rate of {written} is fixed.")
+
+
+def test_a_code_inside_a_word_is_not_a_code() -> None:
+    assert holds(f"{PRICE}. Arranged by the EUROPEAN CADET office.")

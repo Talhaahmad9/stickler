@@ -65,6 +65,10 @@ holds only if all of these are true:
   a day is 8 hours" does not prove that a week is 8 hours.
 - Every dollar amount in the clause is either the unit price or the volume price.
   A dollar amount that can't be read, such as "USD 32,00", counts as another one.
+- Every currency sign or code in the clause belongs to one of those dollar
+  amounts. This covers $, £, € and the whole words USD, EUR, GBP, CAD and AUD, in
+  capitals or not. "US$" counts once. "EUR 5.00", "A$5.00", "5.00 USD" and "all
+  prices are in USD" go to a person.
 
 ### Prices
 
