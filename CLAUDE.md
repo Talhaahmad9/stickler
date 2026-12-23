@@ -35,6 +35,8 @@ Both together, from the root: `npx vercel@69.7.0 dev -L`
 
 ## Rules
 
+- The checking rules are in [docs/rules.md](docs/rules.md). Follow them, and ask
+  about its open questions instead of guessing.
 - Normal code does all price maths, in Python with `Decimal`, never `float`.
 - The AI only reads documents and finds clauses. No overcharge flag without a
   clause.
