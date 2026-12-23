@@ -6,6 +6,7 @@ are the real ones. No request leaves the machine.
 
 import json
 import logging
+import time
 from collections.abc import Iterator
 from decimal import Decimal
 from typing import Any
@@ -92,6 +93,7 @@ class Google:
         data: str = "a fire engine",
         schema: type[BaseModel] = Colour,
         again: bool = False,
+        tries: int = llm_model.TRIES,
     ) -> Any:
         return ask(
             prompt,
@@ -99,6 +101,7 @@ class Google:
             schema,
             conn,
             again=again,
+            tries=tries,
             model=self.model,
             sleep=self.waits.append,
         )
@@ -108,6 +111,7 @@ class Google:
 def google(monkeypatch: pytest.MonkeyPatch) -> Google:
     monkeypatch.setenv("STICKLER_GEMINI_API_KEY", KEY)
     monkeypatch.setattr(llm_model, "LIMITER", NoWait())
+    monkeypatch.setattr(llm_model, "BUDGET", llm_model.TokenBudget())
     return Google()
 
 
@@ -146,7 +150,7 @@ def test_the_request_has_the_settings_and_no_temperature(
     config = json.loads(request.content)["generationConfig"]
     assert "gemini-3.5-flash-lite:generateContent" in str(request.url)
     assert config["thinkingConfig"] == {"thinking_level": "LOW"}
-    assert config["maxOutputTokens"] == 4096
+    assert config["maxOutputTokens"] == 8192
     assert config["responseJsonSchema"]["properties"].keys() == {"colour"}
     assert "temperature" not in config
     assert google.model.max_retries == 1
@@ -202,6 +206,7 @@ def test_asking_again_on_purpose_saves_a_second_row(
         # LangChain's parser would accept this one by closing the brace.
         (reply('{"colour": "red"'), Result.DOES_NOT_FIT),
         (reply('{"colour": "re', "MAX_TOKENS"), Result.CUT_SHORT),
+        (reply('{"colour": "r\0d"}'), Result.DOES_NOT_FIT),
         (reply("", "SAFETY"), Result.REFUSED_OR_EMPTY),
         (reply(""), Result.REFUSED_OR_EMPTY),
         (reply(candidates=[]), Result.REFUSED_OR_EMPTY),
@@ -247,17 +252,66 @@ def test_a_saved_answer_that_no_longer_fits_is_asked_again(
         ),
     ],
 )
-def test_one_retry_and_no_more(
+def test_a_failure_that_passes_is_sent_again(
     google: Google, db: Connection, first: httpx.Response | Exception, wait: float
 ) -> None:
     google.replies = [first]
+
     assert google.ask(db).value == Colour(colour="red")
     assert (len(google.requests), google.waits, len(rows(db))) == (2, [wait], 1)
 
-    google.replies = [first, first]
-    with pytest.raises(ModelCallError, match="failed twice"):
-        google.ask(db, again=True)
-    assert len(google.requests) == 4
+
+@pytest.mark.parametrize("busy", [httpx.ReadTimeout("slow"), failure(503)])
+@pytest.mark.parametrize(("tries", "waits"), [(4, [5, 20, 60]), (2, [5]), (1, [])])
+def test_a_busy_google_is_tried_as_often_as_the_caller_allows(
+    google: Google,
+    db: Connection,
+    busy: httpx.Response | Exception,
+    tries: int,
+    waits: list[float],
+) -> None:
+    google.replies = [busy] * 5
+
+    with pytest.raises(ModelCallError, match="failed"):
+        google.ask(db, tries=tries)
+
+    assert (len(google.requests), google.waits, rows(db)) == (tries, waits, [])
+
+
+def test_a_rate_limit_is_sent_again_only_once(google: Google, db: Connection) -> None:
+    limited = failure(429, quota("RequestsPerMinute-FreeTier"), {"retryDelay": "17s"})
+    google.replies = [failure(500), limited, failure(500), limited]
+
+    with pytest.raises(ModelCallError, match="failed 4 times"):
+        google.ask(db)
+
+    assert google.waits == [5, 17, 20]
+
+
+def test_a_request_waits_for_room_under_the_token_limit(
+    google: Google, db: Connection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    clock = [1000.0]
+    monkeypatch.setattr(time, "monotonic", lambda: clock[0])
+    big = "x" * 360_000  # about 120,000 tokens
+
+    google.ask(db, data=big)
+    clock[0] += 10
+    google.ask(db, data=big)  # reused, so it does not wait
+    google.ask(db)  # small enough to fit beside the first
+    assert google.waits == []
+    google.ask(db, data=big, again=True)
+
+    assert google.waits == [50]  # until the first is 60 seconds old
+
+
+def test_a_request_over_the_token_limit_is_never_sent(
+    google: Google, db: Connection
+) -> None:
+    with pytest.raises(ModelCallError, match="too large"):
+        google.ask(db, data="x" * 600_000)
+
+    assert google.requests == []
 
 
 @pytest.mark.parametrize(

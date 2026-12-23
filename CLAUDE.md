@@ -35,6 +35,9 @@ In `ai/`:
   contract PDFs
 - `uv run --env-file .env.local python -m llm.try_it` asks the model about one
   clause; `--again` skips the saved answer
+- `uv run --env-file .env.local python -m reading.score` reads the 12 tuning
+  invoices and compares them with their answer key; `--again` skips the saved
+  answers, and invoice numbers limit the run. The final invoices are refused
 
 Both together, from the root: `npx vercel@69.7.0 dev -L`
 

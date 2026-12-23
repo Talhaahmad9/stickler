@@ -2,6 +2,7 @@
 
 import os
 import time
+from collections import deque
 from collections.abc import Callable
 from typing import Any
 
@@ -18,15 +19,18 @@ KEY_SETTING = "STICKLER_GEMINI_API_KEY"
 MODEL = "gemini-3.5-flash-lite"
 # Everything here can change an answer, so it is part of the saved answer's key.
 # No temperature: Google advises keeping the default for Gemini 3.
-SETTINGS: dict[str, str | int] = {"thinking_level": "low", "max_output_tokens": 4096}
+SETTINGS: dict[str, str | int] = {"thinking_level": "low", "max_output_tokens": 8192}
 TIMEOUT_SECONDS = 60
 MAX_WAIT_SECONDS = 60.0
-# For a timeout or a server error, where the reply asks for no particular wait.
-SHORT_WAIT_SECONDS = 5.0
+# The waits after a timeout or a server error, so there is one more try than waits.
+BUSY_WAITS = (5.0, 20.0, 60.0)
+TRIES = len(BUSY_WAITS) + 1
 # shortcut: a guess under the free tier's limit, counted per process only. Set it
 # from the AI Studio rate limit page, and share it if two processes ever run.
 REQUESTS_PER_MINUTE = 10
 LIMITER = InMemoryRateLimiter(requests_per_second=REQUESTS_PER_MINUTE / 60)
+# Under the free tier's 250,000 input tokens a minute, as sizes are estimates.
+TOKENS_PER_MINUTE = 200_000
 
 
 class ModelCallError(Exception):
@@ -48,35 +52,75 @@ def gemini(**extra: Any) -> ChatGoogleGenerativeAI:
     )
 
 
+class TokenBudget:
+    """The estimated input tokens sent in the last 60 seconds."""
+
+    # shortcut: counted per process only, like LIMITER.
+    def __init__(self) -> None:
+        self.sent: deque[tuple[float, int]] = deque()
+
+    def spend(self, tokens: int, sleep: Callable[[float], None]) -> None:
+        """Waits until the request fits under the limit, then counts it."""
+        if tokens >= TOKENS_PER_MINUTE:
+            raise ModelCallError(f"about {tokens} tokens is too large to send")
+        now = time.monotonic()
+        while self.sent and self.sent[0][0] <= now - 60:
+            self.sent.popleft()
+        total = tokens + sum(spent for _, spent in self.sent)
+        wait = 0.0
+        for stamp, spent in self.sent:
+            if total < TOKENS_PER_MINUTE:
+                break
+            total -= spent
+            wait = stamp + 60 - now
+        if wait:
+            sleep(wait)
+        self.sent.append((time.monotonic(), tokens))
+
+
+BUDGET = TokenBudget()
+
+
 def send(
-    request: Callable[[], dict[str, Any]], sleep: Callable[[float], None]
+    request: Callable[[], dict[str, Any]],
+    sleep: Callable[[float], None],
+    *,
+    tokens: int,
+    tries: int = TRIES,
 ) -> tuple[dict[str, Any], int]:
-    """The reply and its time in ms. Retries once, only where that can help."""
-    retried = False
+    """The reply and its time in ms. Sends again only where that can help: up to
+    `tries` requests in all, and only once more for a rate limit."""
+    busy_waits = iter(BUSY_WAITS)
+    rate_limited = False
+    attempt = 0
     while True:
+        attempt += 1
         LIMITER.acquire()
+        BUDGET.spend(tokens, sleep)
         started = time.monotonic()
         try:
             reply = request()
         except Exception as error:  # noqa: BLE001 - classified, never swallowed
-            wait = _wait_before_retry(error)
-            if retried:
-                raise ModelCallError(f"failed twice: {_describe(error)}") from None
-            retried = True
+            if isinstance(error, GoogleRateLimitError):
+                asked = _wait_for_rate_limit(error)
+                wait, rate_limited = None if rate_limited else asked, True
+            else:
+                _check_busy(error)
+                wait = next(busy_waits, None)
+            if wait is None or attempt >= tries:
+                times = "once" if attempt == 1 else f"{attempt} times"
+                raise ModelCallError(f"failed {times}: {_describe(error)}") from None
             sleep(wait)
         else:
             return reply, round((time.monotonic() - started) * 1000)
 
 
-def _wait_before_retry(error: Exception) -> float:
-    """Raises ModelCallError if trying again is wrong."""
-    if isinstance(error, GoogleRateLimitError):
-        return _wait_for_rate_limit(error)
+def _check_busy(error: Exception) -> None:
+    """Raises ModelCallError unless it is a timeout or a server error."""
     # The library lets httpx's (or httpx2's) own timeout through unwrapped.
     timed_out = any(c.__name__ == "TimeoutException" for c in type(error).__mro__)
-    if timed_out or isinstance(error, GoogleAPIError | GoogleTimeoutError):
-        return SHORT_WAIT_SECONDS
-    raise ModelCallError(_describe(error)) from None
+    if not (timed_out or isinstance(error, GoogleAPIError | GoogleTimeoutError)):
+        raise ModelCallError(_describe(error)) from None
 
 
 def _wait_for_rate_limit(error: GoogleRateLimitError) -> float:

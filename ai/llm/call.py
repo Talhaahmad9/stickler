@@ -17,7 +17,7 @@ from psycopg import Connection
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ValidationError
 
-from llm.model import MODEL, SETTINGS, ModelCallError, gemini, send
+from llm.model import MODEL, SETTINGS, TRIES, ModelCallError, gemini, send
 
 
 @dataclass(frozen=True)
@@ -78,6 +78,7 @@ def ask[T: BaseModel](
     conn: Connection,
     *,
     again: bool = False,
+    tries: int = TRIES,
     model: BaseChatModel | None = None,
     sleep: Callable[[float], None] = time.sleep,
 ) -> Answer[T]:
@@ -102,14 +103,22 @@ def ask[T: BaseModel](
         schema, method="json_schema", include_raw=True
     )
     messages = [SystemMessage(system), HumanMessage(user)]
+    # About 3 characters a token: on the high side for invoices and contracts.
+    size = len(system) + len(user) + len(json.dumps(json_schema))
     reply, time_ms = send(
-        lambda: cast("dict[str, Any]", structured.invoke(messages)), sleep
+        lambda: cast("dict[str, Any]", structured.invoke(messages)),
+        sleep,
+        tokens=size // 3,
+        tries=tries,
     )
 
     # reply["parsed"] is not used: LangChain's parser closes unfinished JSON.
     raw = reply["raw"]
     text = str(raw.text)
     result, value = _check(text, raw.response_metadata, schema)
+    if "\0" in text:  # Postgres can't store it, and the save would fail
+        result, value = Result.DOES_NOT_FIT, None
+        text = text.replace("\0", "\ufffd")
     usage: dict[str, Any] = dict(raw.usage_metadata or {})
     thinking = usage.get("output_token_details", {}).get("reasoning", 0)
     record = CallRecord(
