@@ -6,8 +6,9 @@ from stickler.contracts import AgreedTerms, Clause
 from stickler.proof import proof_holds
 
 PRICE = "USD 32.00 per pallet"
-VOLUME = f"{PRICE}. Where 10 or more pallets are invoiced, USD 29.50 applies."
-HOURLY = "USD 40.00 per hour. One day is 8 hours."
+VOLUME = (
+    f"{PRICE}. Where 10 or more pallets are invoiced, USD 29.50 per pallet applies."
+)
 TIERED = {"volume_threshold": "10", "volume_price": "29.50"}
 BY_DAY = {
     "quote": "USD 40.00 per hour",
@@ -136,7 +137,7 @@ def test_a_threshold_with_its_unit() -> None:
     "words", ["10 boxes", "USD 10 pallets", "ten pallets", "10. Pallets"]
 )
 def test_a_threshold_without_proof(words: str) -> None:
-    text = f"{PRICE}. From {words} it is USD 29.50, or USD 10."
+    text = f"{PRICE}. From {words} it is USD 29.50 per pallet, or USD 10."
 
     assert not holds(text, **TIERED)
 
@@ -167,14 +168,16 @@ def test_a_conversion_without_proof(rest: str) -> None:
 
 def test_swapped_prices() -> None:
     swapped = {"unit_price": "29.50", "volume_price": "32.00"}
-    text = "USD 29.50 per pallet for 10 pallets, else USD 32.00 per pallet"
+    text = "USD 29.50 per pallet from 10 pallets, else USD 32.00 per pallet"
 
     assert not holds(
         text, quote="USD 29.50 per pallet", volume_threshold="10", **swapped
     )
 
 
-@pytest.mark.parametrize("volume", ["29.50 applies", "USD 32.00 applies"])
+@pytest.mark.parametrize(
+    "volume", ["29.50 per pallet applies", "USD 32.00 per pallet applies"]
+)
 def test_a_volume_price_that_is_no_lower_dollar_amount(volume: str) -> None:
     text = f"{PRICE}. From 10 pallets {volume}."
     price = "32.00" if "32.00" in volume else "29.50"
@@ -210,7 +213,7 @@ def test_a_number_that_proves_nothing(written: str) -> None:
 
 
 def test_a_threshold_split_by_a_space_proves_nothing() -> None:
-    text = f"{PRICE}. From 1 000 pallets USD 29.50."
+    text = f"{PRICE}. From 1 000 pallets USD 29.50 per pallet."
 
     assert not holds(text, volume_threshold="1", volume_price="29.50")
 
@@ -219,3 +222,131 @@ def test_a_thousands_comma_is_read() -> None:
     text = "USD 1,250.00 per pallet"
 
     assert holds(text, quote=text, unit_price="1250")
+
+
+# Only the listed wordings are accepted; everything else goes to a person
+
+
+def holds_tiered(wording: str) -> bool:
+    return holds(f"{PRICE}. {wording}, USD 29.50 per pallet applies.", **TIERED)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "USD 32.00 a pallet",
+        "USD 32.00 an pallet",
+        "USD 32.00 each pallet",
+        "USD 32.00 every pallet",
+        "USD 32.00 for one pallet",
+        "USD 32.00 / pallet",
+        "USD 32.00 Per pallet",
+    ],
+)
+def test_a_listed_word_between_price_and_unit(text: str) -> None:
+    assert holds(text, quote=text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "USD 32.00 per half pallet",
+        "USD 32.00 per empty pallet",
+        "USD 32.00 pallet-wise per pallet",
+        "USD 32.00-pallet",
+    ],
+)
+def test_another_word_between_price_and_unit(text: str) -> None:
+    assert not holds(text, quote=text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "USD 32.00 per pallet per day",
+        "USD 32.00 per pallet or per day",
+        "USD 32.00 per pallet (per day)",
+    ],
+)
+def test_a_second_unit(text: str) -> None:
+    assert not holds(text, quote=text)
+    # The AI can stop its quote before "per day".
+    assert not holds(text)
+
+
+def test_a_second_unit_on_the_volume_price() -> None:
+    text = f"{PRICE}. From 10 pallets USD 29.50 per pallet per day."
+
+    assert not holds(text, **TIERED)
+
+
+def test_per_in_the_next_sentence_is_fine() -> None:
+    assert holds(f"{PRICE}. Per day rates do not apply.")
+
+
+@pytest.mark.parametrize("volume", ["USD 29.50 per box", "USD 29.50 applies"])
+def test_a_volume_price_without_its_unit(volume: str) -> None:
+    assert not holds(f"{PRICE}. From 10 pallets {volume}.", **TIERED)
+
+
+@pytest.mark.parametrize(
+    "wording",
+    [
+        "Where 10 or more pallets are invoiced",
+        "For 10 pallets or more",
+        "Orders from 10 pallets",
+        "From 10 pallets",
+        "With at least 10 pallets",
+    ],
+)
+def test_a_listed_threshold(wording: str) -> None:
+    assert holds_tiered(wording)
+
+
+@pytest.mark.parametrize(
+    "wording",
+    [
+        "For more than 10 pallets",
+        "For up to 10 pallets",
+        "For 10 pallets",
+        "For 10 or more full pallets",
+    ],
+)
+def test_another_threshold(wording: str) -> None:
+    assert not holds_tiered(wording)
+
+
+@pytest.mark.parametrize(
+    ("rest", "other_unit"),
+    [
+        ("A week is 5 days and a day is 8 hours.", "week"),
+        ("8 hours make one day.", "day"),
+    ],
+)
+def test_the_other_unit_is_not_just_before_the_factor(
+    rest: str, other_unit: str
+) -> None:
+    conversion = {"other_unit": other_unit, "factor": "8"}
+    terms = {**BY_DAY, "conversion": conversion}
+
+    assert not holds(f"USD 40.00 per hour. {rest}", **terms)
+
+
+def test_the_right_unit_in_the_same_sentence_still_converts() -> None:
+    text = "USD 40.00 per hour. A week is 5 days and a day is 8 hours."
+
+    assert holds(text, **BY_DAY)
+
+
+@pytest.mark.parametrize("written", ["A$32.00", "C$32.00", "AUS$32.00"])
+def test_another_countrys_dollar(written: str) -> None:
+    text = f"{written} per pallet"
+
+    assert not holds(text, quote=text)
+
+
+@pytest.mark.parametrize(
+    "rest", ["A 5% discount applies.", "A surcharge of 2.5 % applies."]
+)
+def test_a_percentage(rest: str) -> None:
+    assert not holds(f"{PRICE}. {rest}")

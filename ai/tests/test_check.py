@@ -1,196 +1,27 @@
 from datetime import date
 from decimal import Decimal
-from typing import Any
 
 import pytest
+from skelderwick import (
+    A1,
+    C31,
+    CLAUSES,
+    T31,
+    T41,
+    TA1,
+    TEXT_31,
+    Result,
+    check,
+    clause,
+    findings_for,
+    line,
+    matches,
+    over,
+    review,
+)
 
-from stickler.check import check_invoice
-from stickler.contracts import AgreedTerms, Clause, Contract
-from stickler.findings import Finding
-from stickler.invoices import Invoice, InvoiceLine
+from stickler.contracts import AgreedTerms
 from stickler.prices import agreed_amount
-
-TEXT_31 = (
-    "Pallet delivery is charged at USD 32.00 per pallet. Where 10 or more pallets "
-    "are invoiced, all pallets are charged at USD 29.50 per pallet."
-)
-TEXT_41 = "Waiting time is charged at USD 40.00 per hour. One day is 8 hours."
-TEXT_A1 = (
-    "Clause 3.1 is replaced by: Pallet delivery is charged at USD 30.00 per pallet."
-)
-
-
-def clause(clause_id: str, text: str, **fields: Any) -> Clause:
-    return Clause.model_validate(
-        {
-            "id": clause_id,
-            "contract_id": "SH-OK",
-            "number": clause_id,
-            "page": 1,
-            "text": text,
-            "valid_from": date(2026, 1, 1),
-            **fields,
-        }
-    )
-
-
-C31 = clause("3.1", TEXT_31)
-C41 = clause("4.1", TEXT_41)
-A1 = clause("A1", TEXT_A1, valid_from=date(2026, 7, 1), replaces="3.1")
-CLAUSES = (C31, C41, A1)
-
-T31 = AgreedTerms(
-    clause_id="3.1",
-    quote="USD 32.00 per pallet",
-    unit="pallet",
-    unit_price="32.00",
-    volume_threshold="10",
-    volume_price="29.50",
-)
-T41 = AgreedTerms.model_validate(
-    {
-        "clause_id": "4.1",
-        "quote": "USD 40.00 per hour",
-        "unit": "hour",
-        "unit_price": "40.00",
-        "conversion": {"other_unit": "day", "factor": "8"},
-    }
-)
-TA1 = AgreedTerms(
-    clause_id="A1", quote="USD 30.00 per pallet", unit="pallet", unit_price="30.00"
-)
-NONE = AgreedTerms()
-
-Result = tuple[str, str | None, str | None, Decimal | None]
-
-
-def matches(clause_id: str) -> Result:
-    return ("matches", None, clause_id, None)
-
-
-def over(clause_id: str, amount: str) -> Result:
-    return ("overcharge", None, clause_id, Decimal(amount))
-
-
-def review(reason: str, clause_id: str | None = None) -> Result:
-    return ("needs_review", reason, clause_id, None)
-
-
-def line(number: int = 1, **fields: Any) -> InvoiceLine:
-    return InvoiceLine.model_validate(
-        {
-            "line_number": number,
-            "item_code": "PAL",
-            "description": "Pallet delivery",
-            "quantity": "4",
-            "unit": "pallet",
-            "unit_price": "32.00",
-            "printed_amount": "128.00",
-            "service_date": date(2026, 3, 10),
-            **fields,
-        }
-    )
-
-
-def findings_for(
-    lines: list[InvoiceLine],
-    terms: dict[int, AgreedTerms],
-    clauses: tuple[Clause, ...] = CLAUSES,
-    valid_to: date | None = None,
-    names: dict[str, str] | None = None,
-) -> tuple[Finding, ...]:
-    invoice = Invoice.model_validate(
-        {
-            "invoice_number": "INV-1",
-            "supplier": "Skelderwick Haulage",
-            "customer": "Ostermere Kitchens",
-            "invoice_date": date(2026, 8, 20),
-            "lines": tuple(lines),
-            **(names or {}),
-        }
-    )
-    contract = Contract(
-        id="SH-OK",
-        supplier="Skelderwick Haulage",
-        customer="Ostermere Kitchens",
-        valid_from=date(2026, 1, 1),
-        valid_to=valid_to,
-    )
-    return check_invoice(invoice, contract, clauses, terms)
-
-
-def check(
-    lines: list[InvoiceLine],
-    terms: dict[int, AgreedTerms],
-    clauses: tuple[Clause, ...] = CLAUSES,
-    valid_to: date | None = None,
-    names: dict[str, str] | None = None,
-) -> list[Result]:
-    findings = findings_for(lines, terms, clauses, valid_to, names)
-    assert [f.line_number for f in findings] == sorted(x.line_number for x in lines)
-    return [(f.outcome, f.reason, f.clause_id, f.amount) for f in findings]
-
-
-def waiting(**fields: Any) -> InvoiceLine:
-    return line(
-        item_code="WAIT",
-        description="Waiting time",
-        quantity="1",
-        unit="day",
-        unit_price="360.00",
-        printed_amount="360.00",
-        **fields,
-    )
-
-
-# Worked examples from docs/rules.md
-
-
-def test_wrong_rate() -> None:
-    billed = line(unit_price="35.00", printed_amount="140.00")
-
-    assert check([billed], {1: T31}) == [over("3.1", "12.00")]
-
-
-def test_missed_volume_price() -> None:
-    billed = line(quantity="12", printed_amount="384.00")
-
-    assert check([billed], {1: T31}) == [over("3.1", "30.00")]
-
-
-def test_expired_price() -> None:
-    billed = line(service_date=date(2026, 8, 15))
-
-    assert check([billed], {1: TA1}) == [over("A1", "8.00")]
-
-
-def test_wrong_unit_with_a_conversion() -> None:
-    assert check([waiting()], {1: T41}) == [over("4.1", "40.00")]
-
-
-def test_wrong_unit_without_a_conversion() -> None:
-    short = clause("4.1", "Waiting time is charged at USD 40.00 per hour.")
-    terms = T41.model_copy(update={"conversion": None})
-
-    assert check([waiting()], {1: terms}, (short,)) == [review("unit_unclear", "4.1")]
-
-
-def test_fee_not_in_contract() -> None:
-    fee = line(
-        item_code="",
-        description="Fuel surcharge",
-        quantity="1",
-        unit="each",
-        unit_price="18.50",
-        printed_amount="18.50",
-    )
-
-    assert check([fee], {1: NONE}) == [review("no_clause")]
-
-
-def test_duplicate_line() -> None:
-    assert check([line(1), line(2)], {1: T31}) == [matches("3.1"), review("duplicate")]
-
 
 # Amounts
 
@@ -220,7 +51,7 @@ def test_volume_threshold(quantity: str, printed: str, expected: Result) -> None
 def test_more_than_28_digits_stays_exact() -> None:
     # 999999999999 days x 999999999999 x 99999999.9999 has 36 digits.
     price = "99999999.9999"
-    text = f"999999999999 hours a day at USD {price} per hour."
+    text = f"One day is 999999999999 hours at USD {price} per hour."
     terms = AgreedTerms.model_validate(
         {
             "clause_id": "4.1",
@@ -423,7 +254,7 @@ def test_proof_failed_wins_over_unit_unclear() -> None:
 
 
 def test_a_volume_price_of_zero_is_used() -> None:
-    free = clause("3.1", "USD 32.00 per pallet. From 10 pallets USD 0.00 each.")
+    free = clause("3.1", "USD 32.00 per pallet. From 10 pallets USD 0.00 per pallet.")
     terms = T31.model_copy(update={"volume_price": "0.00"})
     billed = line(quantity="10", printed_amount="320.00")
 
@@ -449,7 +280,7 @@ def test_names_ignore_case_and_spaces() -> None:
 
 
 def test_volume_total_uses_the_checked_lines_conversion() -> None:
-    text = "USD 32.00 per pallet. From 10 pallets USD 29.50. A stack is 6 pallets."
+    text = "USD 32.00 per pallet. From 10 pallets USD 29.50 per pallet. A stack is 6 pallets."
     stacked = AgreedTerms.model_validate(
         {**dict(T31), "conversion": {"other_unit": "stack", "factor": "6"}}
     )

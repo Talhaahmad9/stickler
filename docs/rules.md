@@ -39,35 +39,52 @@ The first one that applies decides.
 
 ## Proof
 
-The proof catches a number the AI made up, swapped or left out. It holds only if
-all of these are true:
+The proof catches a number the AI made up, swapped or left out. Only the
+wordings listed here are accepted. Anything else goes to a person. The proof
+holds only if all of these are true:
 
 - The AI names a clause it was shown.
+- The clause has no "%" in it: a discount or surcharge could change the amount.
 - The quote is in the clause and starts and ends on whole words and whole
-  numbers: "2.00 per pallet" is not a quote from "USD 32.00 per pallet".
-  Differences in spacing and line breaks don't count. Any other difference does.
-- A price only counts when written in US dollars, with "USD" or "$" directly
-  before the number. The 1 in "1 July" never proves a price.
-- The quote itself has the unit price with the agreed unit next to it, as in
-  "USD 32.00 per pallet".
-- The volume threshold is a number in the clause that is not a dollar amount,
-  with the agreed unit next to it, as in "10 or more pallets".
+  numbers: "2.00 per pallet" is not a quote from "USD 32.00 per pallet". A hyphen
+  or slash joins a word, so "USD 32.00 per pallet" is not a quote from "per
+  pallet-day". Differences in spacing and line breaks don't count. Any other
+  difference does.
+- The quote itself has the unit price with its unit (see "Prices").
+- No price's unit has "per" as one of the two words right after it: "USD 32.00
+  per pallet per day" and "per pallet or per day" go to a person. The whole clause
+  is checked, because the quote can stop before "per day".
+- The volume threshold is worded in one of these ways, with the agreed unit:
+  "10 or more pallets", "10 pallets or more", "from 10 pallets" or "at least 10
+  pallets". "More than 10 pallets" and "up to 10 pallets" go to a person.
+- The volume price has its unit (see "Prices") and is lower than the unit price.
+  "USD 29.50 per box" and "USD 29.50 applies" don't prove a price per pallet.
 - The conversion factor is a number that is not a dollar amount, with the agreed
-  unit next to it, and the other unit is a whole word in the same sentence, as in
-  "One day is 8 hours".
-- The volume price is a dollar amount in the clause and is lower than the unit
-  price.
+  unit next to it. The other unit comes before it in the same sentence, with at
+  most two words between them, as in "One day is 8 hours". "A week is 5 days and
+  a day is 8 hours" does not prove that a week is 8 hours.
 - Every dollar amount in the clause is either the unit price or the volume price.
-  A clause with other dollar amounts goes to a person.
+  A dollar amount that can't be read, such as "USD 32,00", counts as another one.
 
-**Next to** means: in the same sentence, the unit follows the number with at most
-two other words between them, and none of those words contains a digit. So "USD
-32.00 per 100 pallets" does not prove a price per pallet. Units are compared as
-under "Items and units". A full stop inside a number does not end a sentence.
+### Prices
 
-Only numbers written in digits count: "ten pallets" doesn't prove 10. Numbers are
-compared by value, so "USD 1,250.00" proves 1250. "32 000", "32,00" and ".50"
-prove nothing.
+A price only counts when written in US dollars, with "USD", "US$" or "$" directly
+before the number. "$" directly after any other letter is not US dollars: "A$32.00"
+and "C$32.00" don't count. The 1 in "1 July" never proves a price.
+
+A price's unit follows it, after a slash ("USD 32.00/pallet") or after at most
+two of these words: per, a, an, each, every, for, one. So "USD 32.00 per half
+pallet" goes to a person.
+
+### Next to
+
+For a conversion factor, **next to** means: in the same sentence, the unit follows
+the number with at most two other words between them, and none of those words
+contains a digit. A full stop inside a number does not end a sentence.
+
+Units are compared as under "Items and units". Only numbers written in digits
+count: "ten pallets" doesn't prove 10. Numbers are compared by value, so "USD
+1,250.00" proves 1250. "32 000", "32,00" and ".50" prove nothing.
 
 ## What a needs_review result shows
 

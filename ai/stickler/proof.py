@@ -13,8 +13,14 @@ _SENTENCE_END = re.compile(r"[.!?](?= |$)")
 _RUN = re.compile(r"\.?\d(?:(?:[\d.,]|(?<=\d) (?=\d))*\d)?")
 # The forms that are read: 1250, 1250.00 and 1,250.00.
 _NUMBER = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?")
-# "USD" or "$" right before a number.
-_DOLLARS = re.compile(r"(?:(?<![A-Za-z])USD|\$) ?$")
+# "USD", "US$" or "$" right before a number. A letter before them ("A$") means no.
+_DOLLARS = re.compile(r"(?<![^\W\d_])(?:USD|US\$|\$) ?$")
+# All that may stand between a price and its unit: "per", "for one", "/".
+_PRICE_LINK = re.compile(
+    r"(?: ?/ ?| )(?:(?:per|a|an|each|every|for|one) ){0,2}", re.IGNORECASE
+)
+# The wordings that may come right before a volume threshold.
+_FROM = re.compile(r"\b(?:from|at least) $", re.IGNORECASE)
 # A place inside a word ("pallet-day") or a number ("32.00"), where no quote may
 # start or end.
 _INSIDE = re.compile(
@@ -31,17 +37,21 @@ class Number:
 
     value: Decimal | None  # None if it is written in a way that proves nothing
     is_dollars: bool
+    before: str  # its sentence up to the number
     after: str  # the rest of its sentence
-    sentence: str
 
 
 def proof_holds(terms: AgreedTerms, clause: Clause) -> bool:
     if terms.quote is None or terms.unit is None or terms.unit_price is None:
         return False
     text = _one_spaced(clause.text)
+    # A discount or surcharge could change the amount.
+    if "%" in text:
+        return False
     numbers = _numbers(text)
     return (
         _quote_holds(_one_spaced(terms.quote), text, terms.unit, terms.unit_price)
+        and _no_second_unit(numbers, terms.unit)
         and _volume_holds(numbers, terms, terms.unit, terms.unit_price)
         and _conversion_holds(numbers, terms, terms.unit)
         and _no_other_dollars(numbers, terms)
@@ -57,8 +67,8 @@ def _numbers(text: str) -> list[Number]:
         Number(
             value=_value(run.group()),
             is_dollars=bool(_DOLLARS.search(sentence[: run.start()])),
+            before=sentence[: run.start()],
             after=sentence[run.end() :],
-            sentence=sentence,
         )
         for sentence in _SENTENCE_END.split(text)
         for run in _RUN.finditer(sentence)
@@ -90,9 +100,54 @@ def _unit_follows(number: Number, unit: str) -> bool:
     )
 
 
-def _mentions(sentence: str, unit: str) -> bool:
-    words = _words(sentence)
-    return any(_is_unit_at(words, start, unit) for start in range(len(words)))
+def _after_price_unit(number: Number, unit: str) -> list[str] | None:
+    """The words after a price's unit, or None if the unit isn't next to it."""
+    link = _PRICE_LINK.match(number.after)
+    if link is None:
+        return None
+    words = _words(number.after[link.end() :])
+    return words[len(unit.split()) :] if _is_unit_at(words, 0, unit) else None
+
+
+def _is_price(number: Number, unit: str, price: Decimal) -> bool:
+    return (
+        number.is_dollars
+        and number.value == price
+        and _after_price_unit(number, unit) is not None
+    )
+
+
+def _no_second_unit(numbers: list[Number], unit: str) -> bool:
+    """No "per pallet per day" or "per pallet or per day"."""
+    return not any(
+        word.casefold() == "per"
+        for number in numbers
+        if number.is_dollars
+        for word in (_after_price_unit(number, unit) or [])[:2]
+    )
+
+
+def _is_threshold(number: Number, unit: str) -> bool:
+    """ "10 or more pallets", "10 pallets or more", "from" or "at least 10 pallets"."""
+    if number.is_dollars or not number.after.startswith(" "):
+        return False
+    words = [word.casefold() for word in _words(number.after)]
+    size = len(unit.split())
+    if words[:2] == ["or", "more"]:
+        return _is_unit_at(words, 2, unit)
+    if not _is_unit_at(words, 0, unit):
+        return False
+    return words[size : size + 2] == ["or", "more"] or bool(_FROM.search(number.before))
+
+
+def _comes_just_before(number: Number, unit: str) -> bool:
+    """At most two words between the unit and the number: "One day is 8"."""
+    words = _words(number.before)
+    last_start = len(words) - len(unit.split())
+    return any(
+        start >= 0 and _is_unit_at(words, start, unit)
+        for start in range(last_start - 2, last_start + 1)
+    )
 
 
 def _is_whole(quote: str, text: str) -> bool:
@@ -106,8 +161,7 @@ def _is_whole(quote: str, text: str) -> bool:
 
 def _quote_holds(quote: str, text: str, unit: str, price: Decimal) -> bool:
     return _is_whole(quote, text) and any(
-        number.is_dollars and number.value == price and _unit_follows(number, unit)
-        for number in _numbers(quote)
+        _is_price(number, unit, price) for number in _numbers(quote)
     )
 
 
@@ -118,12 +172,9 @@ def _volume_holds(
     if threshold is None or price is None:
         return True
     threshold_written = any(
-        not number.is_dollars
-        and number.value == threshold
-        and _unit_follows(number, unit)
-        for number in numbers
+        number.value == threshold and _is_threshold(number, unit) for number in numbers
     )
-    price_written = any(n.is_dollars and n.value == price for n in numbers)
+    price_written = any(_is_price(number, unit, price) for number in numbers)
     # A volume price that is not lower means the two prices were swapped.
     return threshold_written and price_written and price < unit_price
 
@@ -136,7 +187,7 @@ def _conversion_holds(numbers: list[Number], terms: AgreedTerms, unit: str) -> b
         not number.is_dollars
         and number.value == conversion.factor
         and _unit_follows(number, unit)
-        and _mentions(number.sentence, conversion.other_unit)
+        and _comes_just_before(number, conversion.other_unit)
         for number in numbers
     )
 
