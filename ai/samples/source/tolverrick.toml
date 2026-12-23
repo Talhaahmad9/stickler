@@ -1,0 +1,682 @@
+id = "TF-OK"
+slug = "tolverrick"
+supplier = "Tolverrick Fixings"
+title = "Terms of Supply for Hardware and Fixings"
+money = "US${}"
+general_number = "1.{section}.{n}"
+price_number = "{part}.{sub}.{n}"
+preamble = "These Terms of Supply are agreed between Tolverrick Fixings (the Vendor) and Ostermere Kitchens (the Purchaser) and govern every order for furniture hardware and fixings placed from 1 January 2026 until 31 December 2026. Part 1 contains the general terms. The later parts contain the price of each article, one article to a clause, with the Vendor's item code and a price in United States dollars."
+
+patterns = [
+  "The Vendor sells {service}, code {code}, at [{price} per {unit}].",
+  "Code {code} covers {service}; the Purchaser pays [{price} for every {unit}].",
+  "For each order of {service} (code {code}) the price is [{price} a {unit}].",
+  "{Service}, bearing code {code}, is priced at [{price}/{unit}].",
+  "The price under code {code}, for {service}, is [{price} for one {unit}].",
+]
+volume_patterns = [
+  "Where one invoice bears {t} {units} or more of this code, the price is {price} a {unit}.",
+  "From {t} {units} upwards on a single invoice, the Vendor charges {price} per {unit}.",
+  "Once at least {t} {units} are invoiced together, the price becomes {price} for every {unit}.",
+  "If {t} or more {units} of this code appear on one invoice, all are priced at {price} per {unit}.",
+]
+
+# ---------------------------------------------------------------- general terms
+
+[[general]]
+heading = "Interpretation"
+clauses = [
+  { h = "Articles", t = "An article is a product listed by item code in Parts 2 onwards. A hinge, a mounting plate, a handle, a screw and a leg are each counted singly. A pair of drawer runners means one left hand and one right hand runner with their rear fixings, and is never billed as two units." },
+  { h = "Boxes", t = "Screws are packed in sealed boxes. Where a clause states how many screws a box holds, an invoice line expressed in boxes is converted into screws at that number before the price is applied." },
+  { h = "Code prevails", t = "An article is identified by its item code. A description on an order or invoice is for convenience and does not change which article is meant." },
+  { h = "Purchase order", t = "A purchase order is an order bearing the Purchaser's number. The Vendor shall quote that number on the delivery note and the invoice." },
+  { h = "Writing", t = "A requirement for something to be in writing is met by a message through the agreed ordering system, except for an amendment or a notice to end these terms." },
+  { h = "Headings", t = "Headings help the reader find an article and do not limit the wording of the clause beneath." },
+]
+
+[[general]]
+heading = "Orders"
+clauses = [
+  { h = "Acceptance", t = "The Vendor accepts an order by confirming it or by despatching the articles, whichever happens first. It may refuse an order for a discontinued article but must say so within one working day." },
+  { h = "Cut off", t = "Orders received before 15:00 on a working day for stock articles are despatched the same day. Later orders are despatched the following working day." },
+  { h = "Full packs", t = "The Vendor may round a quantity of screws to the nearest full box only if the Purchaser agrees. Other articles are supplied in the exact quantity ordered." },
+  { h = "Call off", t = "The Purchaser may place a call off order for up to three months' requirements. The Vendor holds the stock and despatches and invoices each release separately." },
+  { h = "Cancellation", t = "An order for stock articles may be cancelled before despatch without charge. Articles cut to a special length or finished to order may not be cancelled once production starts." },
+  { h = "Discontinued articles", t = "The Vendor shall give four months' notice before withdrawing a listed article and shall offer a replacement of equal or better rating, which is supplied only with the Purchaser's written agreement." },
+  { h = "Stock reservation", t = "Against the Purchaser's forecast the Vendor shall keep at least four weeks' average usage of each article ordered in the previous quarter." },
+  { h = "Minimum notice for large orders", t = "An order for more than three times the Purchaser's average monthly quantity of an article requires ten working days' notice, and the Vendor may despatch it in two parts." },
+]
+
+[[general]]
+heading = "Delivery"
+clauses = [
+  { h = "Carriage", t = "Carriage by the Vendor's standard parcel or pallet service is included for orders of US$250.00 or more. Smaller orders bear carriage at cost, shown as a separate line." },
+  { h = "Express carriage", t = "Where the Purchaser asks for a faster service, the Vendor shall quote the extra cost before despatch. No express cost is payable for making up the Vendor's own delay." },
+  { h = "Packaging", t = "Articles are packed to prevent scratching. Handles with a visible finish are wrapped individually. Each carton is marked with the item codes and quantities it contains." },
+  { h = "Delivery note", t = "Every consignment carries a delivery note. The Purchaser's signature for a number of cartons does not confirm the contents of each carton." },
+  { h = "Risk and property", t = "Risk passes on delivery to the Purchaser's premises. Property passes on payment." },
+  { h = "Shortages", t = "A shortage or wrong article must be reported within five working days of delivery. The Vendor shall send the missing or correct articles by its fastest ordinary service at no charge." },
+  { h = "Delivery hours", t = "Deliveries are made between 07:30 and 16:30 on working days. The Purchaser shall tell the Vendor of any closure at least two working days ahead." },
+  { h = "Batch identification", t = "Each carton bears a batch number. The Vendor shall be able to trace a batch to its date of manufacture and to every other consignment drawn from it." },
+  { h = "Waiting at delivery", t = "The Vendor makes no charge to the Purchaser for time its carriers spend waiting at the Purchaser's premises." },
+]
+
+[[general]]
+heading = "Price and payment"
+clauses = [
+  { h = "Price basis", t = "Each price is for the article named, packed, and excludes taxes. No handling, small order or currency charge is added unless a clause provides for it." },
+  { h = "Volume price", t = "A lower price stated in a clause applies when the quantity of that item code on one invoice, counting boxes converted into single screws where relevant, reaches the stated number. It applies to the whole quantity of that code." },
+  { h = "Amendment of prices", t = "Prices change only by a written amendment replacing the clause concerned. The new price applies to articles despatched on or after the date stated in the amendment." },
+  { h = "Statement and terms", t = "The Vendor invoices on despatch and sends a statement monthly. Payment is due within 45 days of the invoice date." },
+  { h = "Set off", t = "The Purchaser may deduct from a payment the amount of any credit note issued by the Vendor. It may withhold a genuinely disputed amount after giving its reasons." },
+  { h = "Disputed lines", t = "The Purchaser shall raise a dispute within 90 days of the invoice date. The Vendor shall respond within seven working days with proof of despatch and the clause relied upon." },
+  { h = "Credit limit", t = "The Purchaser's credit limit is US$60,000.00. The Vendor may hold despatch while the limit is exceeded." },
+  { h = "Interest", t = "Overdue undisputed sums bear interest at 4% a year above the base rate of the Vendor's bank." },
+  { h = "Credits", t = "A credit note states the invoice and line it corrects, the quantity, the item code and the reason. It is issued in United States dollars at the price originally invoiced." },
+  { h = "Annual review", t = "The parties shall meet in October 2026 to review usage, service and any proposed prices for the following year. Nothing discussed changes a price until it is written into a new agreement." },
+]
+
+[[general]]
+heading = "Quality and warranty"
+clauses = [
+  { h = "Conformity", t = "Articles shall match their listed rating, finish and dimensions and any sample approved in writing. Load ratings for runners assume even loading and correct fixing with all screws." },
+  { h = "Cycle testing", t = "Hinges and runners are of a grade tested to at least 80,000 operating cycles. The Vendor shall supply the test summary on request." },
+  { h = "Warranty period", t = "Hinges and runners are warranted for ten years from delivery against mechanical failure in domestic use, handles and legs for two years against defects in finish, and screws for one year." },
+  { h = "Exclusions", t = "The warranty excludes damage from overloading, incorrect fitting, abrasive cleaners, standing water or alteration of the article." },
+  { h = "Remedy", t = "For a valid claim the Vendor shall supply a replacement free of charge and, where at least 3% of a delivery batch is defective, reimburse reasonable fitting costs up to US$90.00 for each affected kitchen." },
+  { h = "Returns", t = "Unused articles in sealed packs may be returned within 30 days for credit less 10% handling. Articles made or finished to order may not be returned unless defective." },
+  { h = "Recall", t = "If the Vendor learns that a supplied article may be unsafe, it shall notify the Purchaser the same day with the batch numbers affected." },
+  { h = "Samples before change", t = "Before supplying an article from a new factory or in a new material, the Vendor shall send samples for approval and allow fifteen working days for a fitting trial." },
+  { h = "Finish matching", t = "Handles of one finish ordered for one kitchen should be ordered together. Variation in shade between batches is a defect only if it is visible at one metre in normal light." },
+  { h = "Records of claims", t = "The Vendor shall keep a register of warranty claims by item code and batch and discuss any repeated fault with the Purchaser each quarter." },
+]
+
+[[general]]
+heading = "Liability"
+clauses = [
+  { h = "Extent", t = "Nothing in these terms limits liability for death or personal injury caused by negligence, for fraud or for any matter which by law cannot be limited." },
+  { h = "Indirect loss", t = "Subject to that, neither party is liable for loss of profit, business or reputation, or for indirect loss." },
+  { h = "Ceiling", t = "Subject to that, the Vendor's liability in a calendar year is limited to 125% of the sums paid by the Purchaser in that year, with a minimum ceiling of US$50,000.00." },
+  { h = "Insurance", t = "The Vendor shall keep product liability cover of at least US$1,500,000.00 for any one claim." },
+  { h = "Mitigation", t = "A party claiming loss shall take reasonable steps to reduce it, including separating suspect stock and stopping its use." },
+]
+
+[[general]]
+heading = "Information and intellectual property"
+clauses = [
+  { h = "Technical data", t = "The Vendor shall provide drilling patterns, installation sheets and drawing files for listed articles. The Purchaser may copy them for its own design and fitting work." },
+  { h = "Changes to design", t = "The Vendor shall not change an article in a way that alters its drilling pattern or fit without sixty days' written notice." },
+  { h = "Confidential matters", t = "Prices, forecasts and sales volumes are confidential. Neither party shall disclose them except to its advisers or where the law requires." },
+  { h = "Rights", t = "Each party keeps the rights in its own names, designs and documents. These terms grant no licence beyond what supply and fitting require." },
+  { h = "Data accuracy", t = "If a drawing file or drilling pattern supplied by the Vendor is wrong and the Purchaser relies on it, the Vendor shall replace the articles affected and pay the documented cost of the spoiled panels, up to US$2,500.00 for each error." },
+]
+
+[[general]]
+heading = "Term and termination"
+clauses = [
+  { h = "Notice", t = "Either party may bring these terms to an end by ninety days' written notice given at any time." },
+  { h = "Default", t = "Either party may end them immediately if the other fails to pay an undisputed sum within 15 days of a final demand, commits a serious breach which it does not put right within 30 days, or ceases to trade." },
+  { h = "Run off", t = "On ending, confirmed orders are completed unless the party not at fault cancels them. The Purchaser shall take any finished to order articles already made." },
+  { h = "Delay outside control", t = "Neither party is liable for delay caused by events it could not reasonably prevent, including port closures and shortage of raw metal across the trade. The affected party shall tell the other within two working days." },
+  { h = "Whole agreement", t = "These terms and their amendments are the whole agreement about the listed articles. A waiver given once does not apply a second time unless it says so." },
+]
+
+# ---------------------------------------------------------------- option lists
+
+[[axes.angle]]
+h = "95 degree"
+f = "a concealed cup hinge opening to 95 degrees, for thick doors"
+b = "95 deg hinge"
+add = "0.35"
+c = "095"
+[[axes.angle]]
+h = "45 degree"
+f = "a concealed cup hinge opening to 45 degrees, for angled corner doors"
+b = "45 deg hinge"
+add = "1.20"
+c = "045"
+[[axes.angle]]
+h = "110 degree"
+f = "a concealed cup hinge opening to 110 degrees"
+b = "110 deg hinge"
+add = "0.00"
+c = "110"
+[[axes.angle]]
+h = "155 degree"
+f = "a concealed cup hinge opening to 155 degrees, clear of internal drawers"
+b = "155 deg hinge"
+add = "1.45"
+c = "155"
+[[axes.angle]]
+h = "170 degree"
+f = "a concealed cup hinge opening to 170 degrees, for corner units"
+b = "170 deg hinge"
+add = "1.85"
+c = "170"
+
+[[axes.crank]]
+h = "full overlay"
+f = "arranged so that the door covers the whole edge of the side panel"
+b = "full overlay"
+add = "0.00"
+c = "F"
+[[axes.crank]]
+h = "half overlay"
+f = "arranged so that two doors share one central panel"
+b = "half overlay"
+add = "0.06"
+c = "H"
+[[axes.crank]]
+h = "inset"
+f = "arranged so that the door sits within the cabinet opening"
+b = "inset"
+add = "0.11"
+c = "N"
+
+[[axes.closing]]
+h = "soft closing"
+f = "with a damper built into the cup that draws the door shut quietly"
+b = "soft close"
+add = "0.62"
+c = "S"
+[[axes.closing]]
+h = "sprung"
+f = "with a closing spring and no damper"
+b = "standard close"
+add = "0.00"
+c = "P"
+
+[[axes.pheight]]
+h = "0 mm"
+f = "with no spacing"
+b = "0mm"
+add = "0.00"
+c = "0"
+[[axes.pheight]]
+h = "2 mm"
+f = "with 2 millimetres of spacing"
+b = "2mm"
+add = "0.03"
+c = "2"
+[[axes.pheight]]
+h = "4 mm"
+f = "with 4 millimetres of spacing"
+b = "4mm"
+add = "0.05"
+c = "4"
+[[axes.pheight]]
+h = "6 mm"
+f = "with 6 millimetres of spacing"
+b = "6mm"
+add = "0.07"
+c = "6"
+
+[[axes.plate]]
+h = "screw on"
+f = "a cruciform mounting plate fixed with chipboard screws"
+b = "screw-on plate"
+add = "0.00"
+c = "S"
+[[axes.plate]]
+h = "pre-fitted dowel"
+f = "a cruciform mounting plate with dowels already fitted"
+b = "euro screw plate"
+add = "0.14"
+c = "E"
+[[axes.plate]]
+h = "cam adjustable"
+f = "a mounting plate with a cam giving height adjustment after fixing"
+b = "cam plate"
+add = "0.38"
+c = "C"
+
+[[axes.length]]
+h = "270 mm"
+f = "270 millimetres long"
+b = "270mm"
+add = "0.00"
+c = "270"
+[[axes.length]]
+h = "300 mm"
+f = "300 millimetres long"
+b = "300mm"
+add = "0.40"
+c = "300"
+[[axes.length]]
+h = "350 mm"
+f = "350 millimetres long"
+b = "350mm"
+add = "0.95"
+c = "350"
+[[axes.length]]
+h = "400 mm"
+f = "400 millimetres long"
+b = "400mm"
+add = "1.50"
+c = "400"
+[[axes.length]]
+h = "450 mm"
+f = "450 millimetres long"
+b = "450mm"
+add = "2.10"
+c = "450"
+[[axes.length]]
+h = "500 mm"
+f = "500 millimetres long"
+b = "500mm"
+add = "2.75"
+c = "500"
+[[axes.length]]
+h = "550 mm"
+f = "550 millimetres long"
+b = "550mm"
+add = "3.45"
+c = "550"
+[[axes.length]]
+h = "600 mm"
+f = "600 millimetres long"
+b = "600mm"
+add = "4.20"
+c = "600"
+
+[[axes.load]]
+h = "30 kg"
+f = "rated to carry 30 kilograms"
+b = "30kg"
+add = "0.00"
+c = "30"
+[[axes.load]]
+h = "45 kg"
+f = "rated to carry 45 kilograms"
+b = "45kg"
+add = "3.60"
+c = "45"
+[[axes.load]]
+h = "70 kg"
+f = "rated to carry 70 kilograms, for larder pull-outs"
+b = "70kg"
+add = "9.20"
+c = "70"
+
+[[axes.ext]]
+h = "full extension"
+f = "concealed drawer runners that draw the whole drawer clear of the cabinet"
+b = "Full-ext runners"
+add = "2.40"
+c = "F"
+[[axes.ext]]
+h = "partial extension"
+f = "concealed drawer runners that draw about three quarters of the drawer clear of the cabinet"
+b = "Part-ext runners"
+add = "0.00"
+c = "P"
+
+[[axes.style]]
+h = "bar"
+f = "a round bar pull on two posts"
+b = "Bar handle"
+add = "0.00"
+c = "BR"
+[[axes.style]]
+h = "D shaped"
+f = "a D shaped pull with a flattened grip"
+b = "D handle"
+add = "0.30"
+c = "DS"
+[[axes.style]]
+h = "cup"
+f = "a hooded cup pull for drawer fronts"
+b = "Cup handle"
+add = "0.85"
+c = "CU"
+[[axes.style]]
+h = "edge profile"
+f = "a slim profile pull fixed to the top edge of a door"
+b = "Edge pull"
+add = "0.55"
+c = "EP"
+[[axes.style]]
+h = "recessed"
+f = "a recessed flush pull let into the face of a door"
+b = "Flush handle"
+add = "1.10"
+c = "RF"
+
+[[axes.centres]]
+h = "96 mm centres"
+f = "with fixing centres 96 millimetres apart"
+b = "96mm"
+add = "0.00"
+c = "096"
+[[axes.centres]]
+h = "128 mm centres"
+f = "with fixing centres 128 millimetres apart"
+b = "128mm"
+add = "0.28"
+c = "128"
+[[axes.centres]]
+h = "160 mm centres"
+f = "with fixing centres 160 millimetres apart"
+b = "160mm"
+add = "0.57"
+c = "160"
+[[axes.centres]]
+h = "320 mm centres"
+f = "with fixing centres 320 millimetres apart"
+b = "320mm"
+add = "1.76"
+c = "320"
+[[axes.centres]]
+h = "192 mm centres"
+f = "with fixing centres 192 millimetres apart"
+b = "192mm"
+add = "0.84"
+c = "192"
+[[axes.centres]]
+h = "224 mm centres"
+f = "with fixing centres 224 millimetres apart"
+b = "224mm"
+add = "1.09"
+c = "224"
+
+[[axes.finish]]
+h = "brushed steel"
+f = "in a brushed stainless steel effect"
+b = "brushed steel"
+add = "0.00"
+c = "BS"
+[[axes.finish]]
+h = "polished chrome"
+f = "in polished chrome plate"
+b = "chrome"
+add = "0.22"
+c = "PC"
+[[axes.finish]]
+h = "matt black"
+f = "in a matt black powder coat"
+b = "black"
+add = "0.34"
+c = "MB"
+[[axes.finish]]
+h = "antique brass"
+f = "in a lacquered antique brass finish"
+b = "brass"
+add = "0.91"
+c = "AB"
+[[axes.finish]]
+h = "brushed brass"
+f = "in a brushed brass finish"
+b = "satin brass"
+add = "1.12"
+c = "BB"
+
+[[axes.gauge]]
+h = "3.0 mm"
+f = "3.0 millimetres in diameter"
+b = "3.0"
+add = "0.0000"
+c = "30"
+[[axes.gauge]]
+h = "3.5 mm"
+f = "3.5 millimetres in diameter"
+b = "3.5"
+add = "0.0035"
+c = "35"
+[[axes.gauge]]
+h = "4.0 mm"
+f = "4.0 millimetres in diameter"
+b = "4.0"
+add = "0.0072"
+c = "40"
+[[axes.gauge]]
+h = "5.0 mm"
+f = "5.0 millimetres in diameter"
+b = "5.0"
+add = "0.0150"
+c = "50"
+
+[[axes.slen]]
+h = "13 mm"
+f = "13 millimetres long"
+b = "x 13"
+add = "0.0000"
+c = "13"
+[[axes.slen]]
+h = "16 mm"
+f = "16 millimetres long"
+b = "x 16"
+add = "0.0018"
+c = "16"
+[[axes.slen]]
+h = "20 mm"
+f = "20 millimetres long"
+b = "x 20"
+add = "0.0040"
+c = "20"
+[[axes.slen]]
+h = "25 mm"
+f = "25 millimetres long"
+b = "x 25"
+add = "0.0065"
+c = "25"
+[[axes.slen]]
+h = "30 mm"
+f = "30 millimetres long"
+b = "x 30"
+add = "0.0093"
+c = "30"
+[[axes.slen]]
+h = "40 mm"
+f = "40 millimetres long"
+b = "x 40"
+add = "0.0140"
+c = "40"
+[[axes.slen]]
+h = "50 mm"
+f = "50 millimetres long"
+b = "x 50"
+add = "0.0195"
+c = "50"
+[[axes.slen]]
+h = "60 mm"
+f = "60 millimetres long"
+b = "x 60"
+add = "0.0260"
+c = "60"
+
+[[axes.head]]
+h = "countersunk"
+f = "a countersunk head chipboard screw, zinc plated"
+b = "CSK screw"
+add = "0.0000"
+c = "CS"
+[[axes.head]]
+h = "pan head"
+f = "a pan head chipboard screw, zinc plated"
+b = "Pan head screw"
+add = "0.0012"
+c = "PN"
+[[axes.head]]
+h = "flange head"
+f = "a wide flange head screw for fixing cabinet backs and runners"
+b = "Flange screw"
+add = "0.0031"
+c = "FL"
+
+[[axes.legh]]
+h = "100 mm"
+f = "100 millimetres high"
+b = "100mm"
+add = "0.00"
+c = "100"
+[[axes.legh]]
+h = "125 mm"
+f = "125 millimetres high"
+b = "125mm"
+add = "0.09"
+c = "125"
+[[axes.legh]]
+h = "150 mm"
+f = "150 millimetres high"
+b = "150mm"
+add = "0.17"
+c = "150"
+[[axes.legh]]
+h = "180 mm"
+f = "180 millimetres high"
+b = "180mm"
+add = "0.31"
+c = "180"
+
+[[axes.legf]]
+h = "black plastic"
+f = "a black plastic cabinet leg that takes a clip-on plinth"
+b = "Plinth leg black"
+add = "0.00"
+c = "BK"
+[[axes.legf]]
+h = "stainless effect"
+f = "an exposed cabinet leg with a stainless steel effect sleeve"
+b = "Feature leg steel"
+add = "2.65"
+c = "SS"
+[[axes.legf]]
+h = "heavy duty"
+f = "a reinforced cabinet leg for units carrying stone worktops"
+b = "HD leg"
+add = "0.74"
+c = "HD"
+
+# ---------------------------------------------------------------- price families
+
+[[family]]
+title = "Concealed hinges"
+axes = ["angle", "crank", "closing"]
+heading = "Hinge, {angle[h]}, {crank[h]}, {closing[h]}"
+service = "{angle[f]}, {crank[f]}, {closing[f]}"
+billing = "{angle[b]} {crank[b]} {closing[b]}"
+code = "TF-HG-{angle[c]}{crank[c]}{closing[c]}"
+unit = "hinge"
+base = "0.94"
+notes = [
+  "The mounting plate is a separate article.",
+  "Side and depth adjustment are provided on the hinge arm.",
+  "Cup fixing screws are supplied in the carton.",
+  "The arm clips to the plate without tools.",
+]
+volume = { threshold = "200", off = "0.08" }
+
+[[family]]
+title = "Mounting plates"
+axes = ["plate", "pheight"]
+heading = "Mounting plate, {plate[h]}, {pheight[h]}"
+service = "{plate[f]}, {pheight[f]}"
+billing = "Hinge {plate[b]} {pheight[b]}"
+code = "TF-MP-{plate[c]}{pheight[c]}"
+unit = "plate"
+base = "0.21"
+notes = [
+  "The plate suits every concealed hinge listed in Part 2.",
+  "Height is set by the slotted fixing holes.",
+  "The plate is zinc alloy with a nickel finish.",
+]
+volume = { threshold = "200", off = "0.02" }
+
+[[family]]
+title = "Drawer runners"
+axes = ["ext", "load", "length"]
+heading = "Runners, {ext[h]}, {load[h]}, {length[h]}"
+service = "a pair of {ext[f]}, {length[f]} and {load[f]}"
+billing = "{ext[b]} {length[b]} {load[b]}"
+code = "TF-DR-{ext[c]}{load[c]}-{length[c]}"
+unit = "pair"
+base = "7.15"
+notes = [
+  "Front locking devices and rear brackets are included.",
+  "A soft closing action is built into the runner.",
+  "Height and tilt may be adjusted from below the drawer.",
+  "The runner is hidden beneath the drawer box when open.",
+  "Fixing screws are ordered separately.",
+]
+volume = { threshold = "25", off = "0.65" }
+
+[[family]]
+title = "Handles"
+axes = ["style", "centres", "finish"]
+heading = "Handle, {style[h]}, {centres[h]}, {finish[h]}"
+service = "{style[f]}, {finish[f]}, {centres[f]}"
+billing = "{style[b]} {centres[b]} {finish[b]}"
+code = "TF-HN-{style[c]}{centres[c]}-{finish[c]}"
+unit = "handle"
+base = "1.35"
+notes = [
+  "Two fixing screws suited to 18 millimetre fronts are supplied.",
+  "Each handle is sleeved individually.",
+  "A drilling template is available on request.",
+  "The finish should be cleaned with a soft damp cloth only.",
+]
+volume = { threshold = "50", off = "0.12" }
+
+[[family]]
+title = "Screws"
+axes = ["head", "gauge", "slen"]
+heading = "Screw, {head[h]}, {gauge[h]} by {slen[h]}"
+service = "{head[f]}, {gauge[f]} and {slen[f]}"
+billing = "{head[b]} {gauge[b]} {slen[b]}"
+code = "TF-SC-{head[c]}{gauge[c]}-{slen[c]}"
+unit = "screw"
+base = "0.0180"
+notes = [
+  "The thread runs the full length and has a cutting point.",
+  "The drive is a cross recess of the common size for cabinet work.",
+  "Boxes carry the code and batch number on the end label.",
+  "Loose or part boxes are not supplied.",
+]
+volume = { threshold = "2000", off = "0.0025", every = 6 }
+conversion = { other = "box", factor = "200", every = 3 }
+
+[[family]]
+title = "Cabinet legs"
+axes = ["legf", "legh"]
+heading = "Leg, {legf[h]}, {legh[h]}"
+service = "{legf[f]}, {legh[f]}"
+billing = "{legf[b]} {legh[b]}"
+code = "TF-LG-{legf[c]}-{legh[c]}"
+unit = "leg"
+base = "0.58"
+notes = [
+  "The base is threaded and adjusts after the cabinet is placed.",
+  "The socket is supplied with each leg.",
+  "Each leg is rated to carry 125 kilograms.",
+]
+volume = { threshold = "100", off = "0.05" }
+
+# ---------------------------------------------------------------- amendments
+
+[[amendment]]
+from = 2026-03-01
+intro = "First Amendment to the Terms of Supply for Hardware and Fixings between Tolverrick Fixings and Ostermere Kitchens. The changes take effect on 1 March 2026 and apply to articles despatched on or after that day. Each clause identified below is deleted and replaced by the wording given."
+changes = [
+  { clause = "2.2.1", by = "0.07" },
+  { clause = "4.1.9", by = "0.55" },
+  { clause = "5.2.14", by = "0.16" },
+  { clause = "6.1.3", by = "0.0011" },
+]
+
+[[amendment]]
+from = 2026-06-15
+intro = "Second Amendment to the Terms of Supply for Hardware and Fixings between Tolverrick Fixings and Ostermere Kitchens. The changes take effect on 15 June 2026 and apply to articles despatched on or after that day. Each clause identified below is deleted and replaced by the wording given."
+changes = [
+  { clause = "5.2.14", by = "-0.10" },
+  { clause = "4.2.12", by = "-0.70" },
+  { clause = "2.3.2", by = "0.09", drop_volume = true },
+  { clause = "6.2.8", by = "0.0014" },
+]
+
+[[amendment]]
+from = 2026-11-01
+intro = "Third Amendment to the Terms of Supply for Hardware and Fixings between Tolverrick Fixings and Ostermere Kitchens. The changes take effect on 1 November 2026 and apply to articles despatched on or after that day. Each clause identified below is deleted and replaced by the wording given."
+changes = [
+  { clause = "7.1.3", by = "0.05" },
+  { clause = "5.4.6", by = "0.19" },
+]

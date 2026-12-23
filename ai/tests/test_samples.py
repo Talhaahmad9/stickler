@@ -1,0 +1,149 @@
+"""The made-up contracts in samples/, and the answers that go with them."""
+
+import json
+import re
+from datetime import date, timedelta
+from decimal import Decimal
+from functools import cache
+from pathlib import Path
+from typing import Any
+
+import pytest
+from pypdf import PdfReader
+
+from samples.build import build
+from stickler.contracts import AgreedTerms, Clause
+from stickler.in_force import clauses_in_force
+from stickler.proof import proof_holds
+
+AI = Path(__file__).parent.parent
+SAMPLES = AI / "samples"
+TRUTH = json.loads((SAMPLES / "truth" / "clauses.json").read_text(encoding="utf-8"))
+RECORDS: list[dict[str, Any]] = TRUTH["clauses"]
+BY_ID = {r["id"]: r for r in RECORDS}
+PRICES = [r for r in RECORDS if "agreed_terms" in r]
+CONTRACT_IDS = [c["id"] for c in TRUTH["contracts"]]
+
+
+def clause(record: dict[str, Any]) -> Clause:
+    return Clause.model_validate({name: record[name] for name in Clause.model_fields})
+
+
+def terms(record: dict[str, Any]) -> AgreedTerms:
+    return AgreedTerms.model_validate(record["agreed_terms"])
+
+
+def squashed(text: str) -> str:
+    return "".join(text.split())
+
+
+@cache
+def pages(file: str) -> list[str]:
+    reader = PdfReader(SAMPLES / "contracts" / file)
+    return [squashed(page.extract_text()) for page in reader.pages]
+
+
+def first_version(record: dict[str, Any]) -> str:
+    while record["replaces"]:
+        record = BY_ID[record["replaces"]]
+    return str(record["id"])
+
+
+def test_every_price_clause_proves_its_own_terms() -> None:
+    assert PRICES
+    assert [r["id"] for r in PRICES if not proof_holds(terms(r), clause(r))] == []
+
+
+def test_every_clause_reads_back_from_its_page() -> None:
+    lost = []
+    for record in RECORDS:
+        rest = pages(record["file"])[record["page"] - 1 :]
+        found = "".join(rest).find(squashed(record["text"]))
+        if not 0 <= found < len(rest[0]):
+            lost.append(record["id"])
+
+    assert lost == []
+
+
+def test_one_version_of_a_clause_is_in_force_on_any_day() -> None:
+    for contract_id in CONTRACT_IDS:
+        clauses = [clause(r) for r in RECORDS if r["contract_id"] == contract_id]
+        roots = {c.id: first_version(BY_ID[c.id]) for c in clauses}
+        day = date(2026, 1, 1)
+        while day.year == 2026:
+            in_force = [roots[c.id] for c in clauses_in_force(clauses, day)]
+            assert len(in_force) == len(set(in_force)), (contract_id, day)
+            day += timedelta(days=1)
+
+
+def test_ids_are_unique_and_replacements_are_real() -> None:
+    assert len(BY_ID) == len(RECORDS)
+    for record in RECORDS:
+        assert record["id"] == f"{record['contract_id']}/{record['number']}"
+        if record["replaces"]:
+            assert BY_ID[record["replaces"]]["contract_id"] == record["contract_id"]
+
+
+def test_no_two_price_clauses_say_the_same() -> None:
+    lead_in = re.compile(r"^Clause \S+ is replaced by: ")
+    texts = [(r["contract_id"], lead_in.sub("", r["text"])) for r in PRICES]
+
+    assert len(texts) == len(set(texts))
+
+
+def test_a_billing_name_picks_out_one_clause() -> None:
+    names = [(r["contract_id"], r["billing_name"]) for r in PRICES if not r["replaces"]]
+
+    assert len(names) == len(set(names))
+
+
+@pytest.mark.parametrize(
+    ("contract_id", "section", "low", "high"),
+    [
+        ("SH-OK", "12.", "30", "95"),  # waiting time
+        ("RW-OK", "N", "10", "70"),  # container rental
+        ("QB-OK", "15-", "0", "15"),  # cutting
+        ("QB-OK", "16-", "0", "8"),  # edge banding
+        ("QB-OK", "17-", "0", "2"),  # drilling
+        ("QB-OK", "18-", "0", "8"),  # routing
+    ],
+)
+def test_services_are_priced_as_services(
+    contract_id: str, section: str, low: str, high: str
+) -> None:
+    prices = [
+        Decimal(r["agreed_terms"]["unit_price"])
+        for r in PRICES
+        if r["contract_id"] == contract_id
+        and BY_ID[first_version(r)]["number"].startswith(section)
+    ]
+
+    assert prices
+    assert Decimal(low) <= min(prices) and max(prices) <= Decimal(high)
+
+
+def test_the_amendments_include_the_hard_cases() -> None:
+    changes = [(r, BY_ID[r["replaces"]]) for r in PRICES if r["replaces"]]
+
+    assert any(old["replaces"] for _, old in changes)  # replaced twice
+    assert any(terms(new).unit_price < terms(old).unit_price for new, old in changes)  # type: ignore[operator]
+    assert any(
+        terms(old).volume_price and not terms(new).volume_price for new, old in changes
+    )
+
+
+def test_the_committed_files_match_a_fresh_build(tmp_path: Path) -> None:
+    build(tmp_path)
+
+    for folder in ("contracts", "truth"):
+        fresh = {f.name: f.read_bytes() for f in (tmp_path / folder).iterdir()}
+        committed = {f.name: f.read_bytes() for f in (SAMPLES / folder).iterdir()}
+        assert sorted(fresh) == sorted(committed)
+        assert [name for name in fresh if fresh[name] != committed[name]] == []
+
+
+def test_the_checking_code_never_sees_the_answers() -> None:
+    sources = [AI / "main.py", *(AI / "stickler").rglob("*.py")]
+    for source in sources:
+        text = source.read_text(encoding="utf-8")
+        assert not re.search(r"\b(samples|truth)\b", text), source

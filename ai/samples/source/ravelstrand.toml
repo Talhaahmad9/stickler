@@ -1,0 +1,533 @@
+id = "RW-OK"
+slug = "ravelstrand"
+supplier = "Ravelstrand Waste"
+title = "Waste Collection and Clearance Agreement"
+money = "USD {}"
+general_number = "{letter}{n}"
+price_number = "{letter}{n}"
+preamble = "Ravelstrand Waste (the Contractor) agrees to collect, sort and dispose of waste for Ostermere Kitchens (the Client) from 1 January 2026 to 31 December 2026. Sections A to H set out how the service is run. The sections from J onwards set out what each service costs, one charge to a clause, in United States dollars."
+
+patterns = [
+  "[{price} per {unit}] is payable for {service}.",
+  "In respect of {service}, the Contractor charges [{price} for each {unit}].",
+  "For {service}, the Client pays [{price} a {unit}].",
+  "{Service}: the charge is [{price} per {unit}].",
+  "When the Contractor provides {service}, it invoices [{price} for every {unit}].",
+]
+volume_patterns = [
+  "With {t} or more {units} on the same invoice, the charge is {price} per {unit} for all of them.",
+  "An invoice showing at least {t} {units} is charged at {price} a {unit}.",
+  "The charge drops to {price} for each {unit} from {t} {units} on one invoice.",
+  "For {t} {units} or more billed together, each is charged at {price} per {unit}.",
+]
+
+# ---------------------------------------------------------------- general terms
+
+[[general]]
+heading = "What the words mean"
+clauses = [
+  { h = "Skip", t = "A skip is an open or enclosed container delivered to a site, filled by the Client and removed by the Contractor. The charge for a skip covers delivery, one removal, transport and disposal of its contents up to the fill line." },
+  { h = "Bin lift", t = "A lift is one emptying of one wheeled bin. A bin presented but empty still counts as a lift. A bin that cannot be reached does not." },
+  { h = "Waste stream", t = "The waste stream is the kind of material a container is booked for. Each stream has its own charge because the cost of treatment differs." },
+  { h = "Contamination", t = "A load is contaminated where material outside the booked stream makes up enough of it to prevent treatment as that stream." },
+  { h = "Service areas", t = "The inner area is any site within 20 road miles of the Contractor's transfer station. The outer area is any site beyond that distance. The area of each Client site is recorded before first service." },
+  { h = "Labour time", t = "Time for clearance crews runs from arrival on site until the vehicle is loaded and ready to leave, excluding breaks. A day, where a clause mentions it, means the number of hours that clause states." },
+]
+
+[[general]]
+heading = "Booking and running the service"
+clauses = [
+  { h = "Booking a skip", t = "Skips booked before 12:00 are delivered on the next working day where vehicles allow, and otherwise within two working days. The Client names the position where the skip is to stand." },
+  { h = "Permits", t = "A skip placed on a public road needs a permit. The Contractor applies for it and recharges the fee charged by the authority, without any addition, on production of the authority's receipt." },
+  { h = "Hire period", t = "A skip charge includes 14 days on site. A skip kept longer is charged under the rental clauses for each further container week or part of one." },
+  { h = "Scheduled lifts", t = "Bins on a schedule are emptied on the agreed days between 06:00 and 18:00. The Contractor shall make up a missed lift by the end of the next working day at no extra charge." },
+  { h = "Changing the schedule", t = "The Client may change bin sizes, numbers or frequency on seven days' notice. The charge then follows the clause for the new arrangement." },
+  { h = "Clearances", t = "A clearance is booked with a description of the material and photographs where possible. The Contractor shall say before attending how many crew and what vehicle it proposes." },
+  { h = "Extra lifts", t = "An extra lift of a scheduled bin may be requested up to 12:00 on the day before. It is charged under the clause for the same bin and waste stream emptied on request." },
+  { h = "Site register", t = "The Contractor shall keep a register of the containers standing at each Client site, giving their size, stream, date of delivery and agreed lift days, and send it to the Client each month." },
+]
+
+[[general]]
+heading = "Filling, access and safety"
+clauses = [
+  { h = "Fill line", t = "A container must not be filled above its sides. The Contractor may require material above the line to be removed before it will lift the container." },
+  { h = "Weight", t = "Heavy inert waste may be placed only in containers of 8 cubic yards or smaller, so that the loaded weight stays within lawful limits." },
+  { h = "Prohibited items", t = "No asbestos, compressed gas cylinders, batteries, refrigerators, tyres, solvents or liquids may be placed in any container. If any is found, the Contractor may refuse the load or remove the item and recharge its actual disposal cost with evidence." },
+  { h = "Access", t = "The Client shall keep a clear approach to containers. Where a vehicle attends and cannot lift because of an obstruction under the Client's control, the Contractor may charge the visit as if the lift had been made." },
+  { h = "Fire", t = "The Client shall not burn waste in a container and shall keep containers of wood dust away from sources of ignition." },
+  { h = "Conduct on site", t = "The Contractor's crews shall wear protective clothing, follow site rules and stop work where they consider it unsafe, reporting the reason at once." },
+  { h = "Rejected loads", t = "Where a disposal site rejects a load because of its contents, the Contractor shall tell the Client the same day, keep the load apart where it can and agree how it is to be treated before incurring further cost." },
+]
+
+[[general]]
+heading = "Legal duties and records"
+clauses = [
+  { h = "Registration", t = "The Contractor shall remain registered to carry waste and shall take it only to sites permitted to receive it." },
+  { h = "Transfer notes", t = "Each movement of waste is recorded on a transfer note describing the material, its quantity and its destination. An annual note may cover regular bin lifts of the same stream." },
+  { h = "Weighbridge tickets", t = "Loads charged by the tonne are weighed on a certified weighbridge and the ticket number is shown on the invoice." },
+  { h = "Recycling report", t = "By the tenth working day of each quarter the Contractor shall report the weight collected from each site and the percentage recycled, recovered and sent to landfill. It aims to divert at least 90% from landfill." },
+  { h = "Keeping records", t = "Notes and tickets are kept for at least three years and made available to the Client or a regulator on request." },
+]
+
+[[general]]
+heading = "Money"
+clauses = [
+  { h = "Charges", t = "The Client pays the charge in the clause that matches the service actually provided. Disposal taxes in force on 1 January 2026 are included. No environmental, fuel or administration levy is added unless a clause provides for it." },
+  { h = "Changes in disposal tax", t = "If a government disposal tax changes by more than 5%, the parties shall agree an amendment. Until it is agreed the existing charge applies." },
+  { h = "Quantity prices", t = "Where a clause gives a lower charge from a stated quantity, the quantity is the total of that service shown on one invoice, and the lower charge then covers all of it." },
+  { h = "Invoicing", t = "Invoices are raised monthly and list each visit with its date, site, service, quantity, unit and charge, supported by transfer note or ticket numbers." },
+  { h = "Paying", t = "Payment is due 21 days after the invoice date by electronic transfer." },
+  { h = "Challenging an invoice", t = "The Client may challenge a line within 35 days, giving the reason. The rest of the invoice is paid when due. The Contractor shall reply within ten working days." },
+  { h = "Late sums", t = "A late undisputed sum carries interest at 2% a month and, after two written reminders, a collection charge of USD 25.00." },
+  { h = "Suspension", t = "The Contractor may suspend collections after five working days' written warning if undisputed sums are more than 30 days overdue. It shall not leave food or other perishable waste uncollected for that reason." },
+  { h = "Credits for missed work", t = "A visit that was booked and not made is not charged. Any sum already invoiced for it is credited on the next invoice without the Client having to ask." },
+]
+
+[[general]]
+heading = "Containers and property"
+clauses = [
+  { h = "Ownership", t = "Containers remain the Contractor's property. The Client shall not move, repaint or lend them, except that wheeled bins may be moved within a site." },
+  { h = "Damage", t = "The Client pays the reasonable cost of repairing a container damaged through misuse, fire or overloading while in its care. Ordinary wear is the Contractor's risk." },
+  { h = "Surfaces", t = "The Contractor shall place skips on boards where the surface may be marked. It is not liable for damage to a surface that the Client directed it to use after being warned of the risk." },
+  { h = "Ownership of waste", t = "Responsibility for waste passes to the Contractor when it is collected. Items of value found in waste are returned to the Client where they can be identified." },
+  { h = "Removal at the end", t = "When the agreement ends the Contractor shall remove its containers within ten working days at no charge beyond any final emptying." },
+]
+
+[[general]]
+heading = "Liability and insurance"
+clauses = [
+  { h = "Damage caused", t = "The Contractor shall make good physical damage that it or its crews cause to the Client's property through negligence." },
+  { h = "Limits", t = "The Contractor's liability for damage to property is limited to USD 1,000,000.00 for each incident, and all other liability in a contract year to USD 75,000.00. Liability for death or personal injury is not limited." },
+  { h = "Excluded loss", t = "Neither party is liable for lost profits or production, however caused." },
+  { h = "Missed service", t = "If the Contractor misses the same scheduled lift twice in a month, the Client may deduct 25% of that month's charges for the affected bin." },
+  { h = "Insurance", t = "The Contractor shall hold public liability cover of at least USD 5,000,000.00, employer's liability cover as required by law and motor cover for every vehicle used." },
+  { h = "Indemnity", t = "Each party shall indemnify the other against fines arising from its own breach of waste law." },
+]
+
+[[general]]
+heading = "Changes and ending"
+clauses = [
+  { h = "Amendment", t = "A charge is changed only by a written amendment naming the clause and giving the new wording in full. It applies to services provided on or after its stated date." },
+  { h = "Ending early", t = "Either party may end the agreement on three months' written notice, without paying compensation." },
+  { h = "Ending for fault", t = "Either party may end it at once if the other seriously breaks it and does not correct the breach within 20 days of written complaint, if the Contractor loses its registration, or if either becomes insolvent." },
+  { h = "Events outside control", t = "Flood, snow, road closure, disposal site closure or industrial action excuses delay while it lasts. The Contractor shall offer the best interim arrangement it reasonably can." },
+  { h = "Confidential information", t = "Each party keeps the other's charges and site information confidential." },
+]
+
+# ---------------------------------------------------------------- option lists
+
+[[axes.size]]
+h = "2 cubic yard"
+f = "a skip holding 2 cubic yards"
+b = "2yd skip"
+add = "0.00"
+[[axes.size]]
+h = "3 cubic yard"
+f = "a skip holding 3 cubic yards"
+b = "3yd skip"
+add = "26.00"
+[[axes.size]]
+h = "4 cubic yard"
+f = "a skip holding 4 cubic yards"
+b = "4yd skip"
+add = "48.00"
+[[axes.size]]
+h = "6 cubic yard"
+f = "a skip holding 6 cubic yards"
+b = "6yd skip"
+add = "87.00"
+[[axes.size]]
+h = "8 cubic yard"
+f = "a skip holding 8 cubic yards"
+b = "8yd skip"
+add = "131.00"
+[[axes.size]]
+h = "12 cubic yard"
+f = "a large skip holding 12 cubic yards"
+b = "12yd skip"
+add = "209.00"
+[[axes.size]]
+h = "16 cubic yard enclosed"
+f = "an enclosed lockable skip holding 16 cubic yards"
+b = "16yd enclosed skip"
+add = "298.00"
+
+[[axes.waste]]
+h = "mixed waste"
+f = "mixed workshop and fitting waste"
+b = "mixed"
+add = "38.00"
+note = "Plasterboard and food must be kept out."
+[[axes.waste]]
+h = "clean wood"
+f = "untreated and clean timber offcuts"
+b = "wood"
+add = "6.00"
+note = "Painted or laminated boards belong in the board waste stream."
+[[axes.waste]]
+h = "board waste"
+f = "chipboard, MDF and laminated panel waste"
+b = "MDF/chipboard"
+add = "19.00"
+note = "Sinks, taps and appliances must be removed from old units."
+[[axes.waste]]
+h = "cardboard"
+f = "dry cardboard and paper packaging"
+b = "cardboard"
+add = "0.00"
+note = "Material should be flattened and kept under cover."
+[[axes.waste]]
+h = "metal"
+f = "scrap metal from hinges, runners, rails and appliance carcasses"
+b = "scrap metal"
+add = "2.50"
+note = "Appliances that contain refrigerant are not accepted."
+[[axes.waste]]
+h = "rubble"
+f = "hardcore, tiles and stone worktop offcuts"
+b = "rubble"
+add = "27.00"
+note = "Soil and green waste are excluded."
+[[axes.waste]]
+h = "plasterboard"
+f = "clean plasterboard and gypsum offcuts"
+b = "plasterboard"
+add = "54.00"
+note = "The material must be dry and free of insulation."
+[[axes.waste]]
+h = "plastic film"
+f = "clean plastic film and strapping from deliveries"
+b = "plastic wrap"
+add = "1.50"
+note = "Film contaminated with adhesive is not accepted."
+
+[[axes.area]]
+h = "inner area"
+f = "in the inner service area"
+b = "local"
+add = "0.00"
+[[axes.area]]
+h = "outer area"
+f = "in the outer service area"
+b = "outer area"
+add = "34.00"
+
+[[axes.bin]]
+h = "140 litre"
+f = "a two wheeled bin of 140 litres"
+b = "140L"
+add = "-1.90"
+[[axes.bin]]
+h = "240 litre"
+f = "a two wheeled bin of 240 litres"
+b = "240L"
+add = "0.00"
+[[axes.bin]]
+h = "360 litre"
+f = "a two wheeled bin of 360 litres"
+b = "360L"
+add = "2.40"
+[[axes.bin]]
+h = "660 litre"
+f = "a four wheeled bin of 660 litres"
+b = "660L"
+add = "7.10"
+[[axes.bin]]
+h = "770 litre"
+f = "a four wheeled bin of 770 litres"
+b = "770L"
+add = "8.90"
+[[axes.bin]]
+h = "1,100 litre"
+f = "a four wheeled bin of 1,100 litres"
+b = "1100L"
+add = "13.30"
+
+[[axes.freq]]
+h = "weekly"
+f = "emptied on a fixed day every week"
+b = "weekly"
+add = "0.00"
+[[axes.freq]]
+h = "fortnightly"
+f = "emptied on a fixed day every second week"
+b = "fortnightly"
+add = "1.80"
+[[axes.freq]]
+h = "on request"
+f = "emptied only when the Client asks"
+b = "ad hoc"
+add = "6.50"
+
+[[axes.contam]]
+h = "clean"
+f = "arriving free of other material"
+b = "clean"
+add = "0.00"
+[[axes.contam]]
+h = "lightly mixed"
+f = "arriving with no more than one tenth of other material, which must be picked out by hand"
+b = "light contamination"
+add = "31.00"
+[[axes.contam]]
+h = "heavily mixed"
+f = "arriving with more than one tenth of other material, so that the whole load must be sorted again"
+b = "heavy contamination"
+add = "74.00"
+
+[[axes.crew]]
+h = "one person"
+f = "one operative"
+b = "1 man"
+add = "0.00"
+[[axes.crew]]
+h = "two people"
+f = "a crew of two operatives"
+b = "2 man"
+add = "29.00"
+[[axes.crew]]
+h = "three people"
+f = "a crew of three operatives"
+b = "3 man"
+add = "57.00"
+[[axes.crew]]
+h = "four people"
+f = "a crew of four operatives"
+b = "4 man"
+add = "84.00"
+
+[[axes.cvan]]
+h = "caged van"
+f = "a caged tipping van of 3.5 tonnes"
+b = "tipper van"
+add = "0.00"
+[[axes.cvan]]
+h = "grab lorry"
+f = "a lorry fitted with a loading grab"
+b = "grab lorry"
+add = "66.00"
+[[axes.cvan]]
+h = "box lorry"
+f = "an enclosed lorry of 7.5 tonnes"
+b = "box lorry"
+add = "43.00"
+
+[[axes.when]]
+h = "weekday"
+f = "between 07:00 and 17:00 on a weekday"
+b = "weekday"
+add = "0.00"
+[[axes.when]]
+h = "weekend or evening"
+f = "after 17:00 or at a weekend"
+b = "out of hours"
+add = "24.00"
+[[axes.when]]
+h = "public holiday"
+f = "on a public holiday"
+b = "bank holiday"
+add = "41.00"
+
+[[axes.binwaste]]
+h = "mixed waste"
+f = "mixed workshop and fitting waste"
+b = "mixed"
+add = "3.80"
+note = "Plasterboard and food must be kept out."
+[[axes.binwaste]]
+h = "clean wood"
+f = "untreated and clean timber offcuts"
+b = "wood"
+add = "0.60"
+note = "Painted or laminated boards belong in the board waste stream."
+[[axes.binwaste]]
+h = "board waste"
+f = "chipboard, MDF and laminated panel waste"
+b = "MDF/chipboard"
+add = "1.90"
+note = "Sinks, taps and appliances must be removed from old units."
+[[axes.binwaste]]
+h = "cardboard"
+f = "dry cardboard and paper packaging"
+b = "cardboard"
+add = "0.00"
+note = "Material should be flattened and kept under cover."
+[[axes.binwaste]]
+h = "metal"
+f = "scrap metal from hinges, runners, rails and appliance carcasses"
+b = "scrap metal"
+add = "0.25"
+note = "Appliances that contain refrigerant are not accepted."
+[[axes.binwaste]]
+h = "rubble"
+f = "hardcore, tiles and stone worktop offcuts"
+b = "rubble"
+add = "2.70"
+note = "Soil and green waste are excluded."
+[[axes.binwaste]]
+h = "plasterboard"
+f = "clean plasterboard and gypsum offcuts"
+b = "plasterboard"
+add = "5.40"
+note = "The material must be dry and free of insulation."
+[[axes.binwaste]]
+h = "plastic film"
+f = "clean plastic film and strapping from deliveries"
+b = "plastic wrap"
+add = "0.15"
+note = "Film contaminated with adhesive is not accepted."
+
+[[axes.rentsize]]
+h = "2 cubic yard"
+f = "a skip holding 2 cubic yards"
+b = "2yd skip"
+add = "0.00"
+[[axes.rentsize]]
+h = "3 cubic yard"
+f = "a skip holding 3 cubic yards"
+b = "3yd skip"
+add = "4.00"
+[[axes.rentsize]]
+h = "4 cubic yard"
+f = "a skip holding 4 cubic yards"
+b = "4yd skip"
+add = "8.00"
+[[axes.rentsize]]
+h = "6 cubic yard"
+f = "a skip holding 6 cubic yards"
+b = "6yd skip"
+add = "13.00"
+[[axes.rentsize]]
+h = "8 cubic yard"
+f = "a skip holding 8 cubic yards"
+b = "8yd skip"
+add = "18.00"
+[[axes.rentsize]]
+h = "12 cubic yard"
+f = "a large skip holding 12 cubic yards"
+b = "12yd skip"
+add = "27.00"
+[[axes.rentsize]]
+h = "16 cubic yard enclosed"
+f = "an enclosed lockable skip holding 16 cubic yards"
+b = "16yd enclosed skip"
+add = "40.00"
+
+[[axes.rentarea]]
+h = "inner area"
+f = "in the inner service area"
+b = "local"
+add = "0.00"
+[[axes.rentarea]]
+h = "outer area"
+f = "in the outer service area"
+b = "outer area"
+add = "5.00"
+
+# ---------------------------------------------------------------- price families
+
+[[family]]
+title = "Skips"
+axes = ["waste", "size", "area"]
+heading = "{size[h]} skip, {waste[h]}, {area[h]}"
+service = "{size[f]} for {waste[f]}, delivered, collected and emptied at a site {area[f]}"
+billing = "{size[b]} {waste[b]}, {area[b]}"
+unit = "skip"
+base = "142.00"
+detail = "{waste[note]}"
+notes = [
+  "The skip may stay for the hire period given in the general sections.",
+  "An exchange of a full skip for an empty one is charged as one skip.",
+  "The Client signs the transfer note on collection.",
+  "Collection is arranged on one working day's notice.",
+]
+volume = { threshold = "4", off = "9.00" }
+
+[[family]]
+title = "Wheeled bins"
+axes = ["bin", "binwaste", "freq"]
+heading = "{bin[h]} bin, {binwaste[h]}, {freq[h]}"
+service = "one lift of {bin[f]} holding {binwaste[f]}, {freq[f]}"
+billing = "{bin[b]} {binwaste[b]} bin, {freq[b]}"
+unit = "lift"
+base = "11.20"
+detail = "{binwaste[note]}"
+notes = [
+  "The bin is supplied without a separate rental charge.",
+  "Lids must close fully on presentation.",
+  "A replacement bin is delivered within five working days if one is damaged by the crew.",
+  "Bins must be on firm ground where the crew can reach them.",
+  "Side waste left beside the bin is not taken under this charge.",
+]
+volume = { threshold = "12", off = "1.10" }
+
+[[family]]
+title = "Sorting at the transfer station"
+axes = ["waste", "contam"]
+heading = "Sorting of {waste[h]}, {contam[h]}"
+service = "sorting and processing {waste[f]} {contam[f]}"
+billing = "Sorting {waste[b]}, {contam[b]}"
+unit = "tonne"
+base = "46.00"
+notes = [
+  "Weight is taken from the weighbridge ticket for the incoming load.",
+  "The Contractor photographs any load it classes as mixed.",
+  "Recovered material becomes the Contractor's to sell or recycle.",
+]
+volume = { threshold = "5", off = "4.50" }
+
+[[family]]
+title = "Clearances"
+axes = ["crew", "cvan", "when"]
+heading = "Clearance, {crew[h]} with {cvan[h]}, {when[h]}"
+service = "clearance by {crew[f]} with {cvan[f]}, working {when[f]}"
+billing = "Clearance {crew[b]} + {cvan[b]}, {when[b]}"
+unit = "hour"
+base = "58.00"
+notes = [
+  "Disposal of the cleared material is charged under the sorting clauses.",
+  "A minimum attendance of two hours applies to each visit.",
+  "Hand tools and sacks are provided by the crew.",
+  "The Client points out anything that is to be kept before work begins.",
+  "Dismantling fitted furniture is included but disconnecting services is not.",
+]
+conversion = { other = "day", factor = "7" }
+
+[[family]]
+title = "Container rental"
+axes = ["rentsize", "rentarea"]
+heading = "Extended rental, {rentsize[h]} skip, {rentarea[h]}"
+service = "keeping {rentsize[f]} at a site {rentarea[f]} beyond the included hire period"
+billing = "{rentsize[b]} rental, {rentarea[b]}"
+unit = "container week"
+base = "12.00"
+volume = { threshold = "4", off = "1.50" }
+notes = [
+  "A part week counts as a whole week.",
+  "Rental stops on the day collection is requested.",
+  "The Contractor may collect a skip that has stood unused for a month.",
+  "No rental accrues while a collection is overdue through the Contractor's delay.",
+]
+
+# ---------------------------------------------------------------- amendments
+
+[[amendment]]
+from = 2026-04-15
+intro = "Amendment No. 1 to the Waste Collection and Clearance Agreement between Ravelstrand Waste and Ostermere Kitchens. It applies to services provided on or after 15 April 2026. For each clause listed, the earlier wording ceases to apply and the wording below takes its place."
+changes = [
+  { clause = "J14", by = "11.00" },
+  { clause = "J21", by = "14.00" },
+  { clause = "K8", by = "0.95" },
+  { clause = "L5", by = "3.50" },
+  { clause = "M3", by = "4.00" },
+]
+
+[[amendment]]
+from = 2026-08-01
+intro = "Amendment No. 2 to the Waste Collection and Clearance Agreement between Ravelstrand Waste and Ostermere Kitchens. It applies to services provided on or after 1 August 2026. For each clause listed, the earlier wording ceases to apply and the wording below takes its place."
+changes = [
+  { clause = "J14", by = "-6.00" },
+  { clause = "K34", by = "1.25", drop_volume = true },
+  { clause = "K47", by = "-1.40" },
+  { clause = "N4", by = "2.00" },
+]

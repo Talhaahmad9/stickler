@@ -1,0 +1,923 @@
+id = "QB-OK"
+slug = "quarnfold"
+supplier = "Quarnfold Boards"
+title = "Supply Contract for Sheet Materials and Machining"
+money = "${}"
+general_number = "{section}-{n:02}"
+price_number = "{section}-{n:02}"
+preamble = "Ostermere Kitchens (the Buyer) appoints Quarnfold Boards (the Mill) to supply sheet materials, edging and machining services for the period beginning 1 January 2026 and ending 31 December 2026. The conditions below apply to every order. The priced schedule that follows them gives one price in each clause, identified by the Mill's item code and stated in US dollars."
+
+patterns = [
+  "Item {code}: {service} is supplied at [{price} per {unit}].",
+  "The Mill charges [{price} for each {unit}] of {service}, item code {code}.",
+  "For {service} (item {code}) the price is [{price} a {unit}].",
+  "{Service}, ordered under code {code}, costs the Buyer [{price} every {unit}].",
+  "Under item code {code} the Buyer pays [{price} per {unit}] for {service}.",
+]
+volume_patterns = [
+  "Orders from {t} {units} of this item are priced at {price} per {unit} throughout.",
+  "When an invoice carries {t} or more {units}, each one is priced at {price} a {unit}.",
+  "A quantity of at least {t} {units} brings the price to {price} for each {unit}.",
+  "At {t} {units} or more, the Mill charges {price} per {unit} on all of them.",
+]
+
+# ---------------------------------------------------------------- general conditions
+
+[[general]]
+heading = "Meaning of terms"
+clauses = [
+  { h = "Order", t = "An order is the Buyer's written request for stated item codes and quantities. It becomes binding when the Mill issues an acknowledgement, which must repeat each code, quantity and promised date." },
+  { h = "Sheet", t = "Unless a clause states a different size, a sheet measures 2,440 by 1,220 millimetres. Dimensions are nominal and the tolerances in condition 3-02 apply." },
+  { h = "Metre", t = "Where goods or services are sold by the metre, the metre is a running metre measured along the finished edge or the routed path. No allowance is added for trimming or setting up." },
+  { h = "Roll", t = "Edging is shipped on rolls. Where a clause states the length of a roll, a line billed by the roll is converted into metres at that length." },
+  { h = "Item code", t = "The item code identifies the product and its thickness, size or finish. If a code and a description on an order disagree, the Mill shall confirm which is intended before cutting or despatch." },
+  { h = "Finished part", t = "A finished part is a piece cut, edged or drilled to the Buyer's drawing. It is made to order and cannot be resold." },
+]
+
+[[general]]
+heading = "Ordering and lead times"
+clauses = [
+  { h = "Order windows", t = "Orders received by 11:00 on a working day are processed that day. Stock board and edging are available for despatch in two working days, machined parts in five working days and worktops in seven working days." },
+  { h = "Forecasts", t = "The Buyer shall share a rolling eight week forecast on the first working day of each month. A forecast reserves no stock and creates no obligation to buy." },
+  { h = "Minimum orders", t = "No minimum value applies to stock items. A machined order with a value below $150.00 may be held until the next scheduled production run for the same thickness." },
+  { h = "Changes and cancellation", t = "Stock items may be cancelled without charge before despatch. Once cutting has begun, a finished part may not be cancelled and is invoiced in full. A change to a drawing restarts the lead time for the parts affected." },
+  { h = "Allocation", t = "If supply of a material is restricted, the Mill shall allocate fairly between customers, tell the Buyer within one working day and offer the nearest equivalent. No substitute is supplied without written approval." },
+  { h = "Urgent work", t = "The Mill may offer to bring a machined order forward. Any extra cost is agreed in writing before the order moves, and no extra cost arises where the Mill is making up its own delay." },
+  { h = "Order records", t = "The Mill shall keep an online record of open orders showing each code, the quantity, the promised date and the stage reached, updated at least daily." },
+]
+
+[[general]]
+heading = "Specification and quality"
+clauses = [
+  { h = "Standards", t = "Boards shall meet the relevant European standard for their type and formaldehyde class E1 or better. The Mill shall hold test certificates and produce them on request." },
+  { h = "Tolerances", t = "Thickness may vary by 0.3 millimetres and sheet length or width by 2 millimetres. A machined part may vary by 0.5 millimetres from the drawing on any dimension and squareness shall be within 1 millimetre across a diagonal." },
+  { h = "Colour and grain", t = "Decorative faces are matched to the current reference swatch. Slight variation between production batches is not a defect, so the Buyer should order all parts for one kitchen at the same time where appearance matters." },
+  { h = "Moisture", t = "Boards leave the Mill at a moisture content suited to heated interiors. The Buyer shall store them flat, under cover and clear of the floor, and allow them to condition before fitting." },
+  { h = "Grain direction", t = "Where a drawing shows a grain direction the Mill shall follow it even if this increases offcut. Where it shows none, parts are nested for best yield." },
+  { h = "Samples", t = "Up to 12 finish samples a quarter are supplied without charge. Further samples are priced by quotation." },
+]
+
+[[general]]
+heading = "Delivery, risk and ownership"
+clauses = [
+  { h = "Delivery terms", t = "Unless an order states collection, the Mill delivers to the Buyer's workshop on its own scheduled rounds. Delivery within the scheduled round is included in the item price; a delivery requested outside the round is quoted separately and needs the Buyer's prior agreement." },
+  { h = "Unloading", t = "The Buyer provides a forklift and a competent operator. Sheets are delivered in banded packs on bearers, interleaved where the face requires protection." },
+  { h = "Partial deliveries", t = "The Mill may deliver an order in parts only with the Buyer's consent. Each part is invoiced when delivered, and quantities for volume prices are counted on the invoice on which they appear." },
+  { h = "Risk and title", t = "Risk passes when goods are signed for. Title passes when the invoice for those goods is paid. Until then the Buyer may use them in the ordinary course of its business." },
+  { h = "Late delivery", t = "If the Mill misses a promised date by more than two working days, the Buyer may cancel the affected stock items or claim a credit of 2% of their value for each further working day, up to 10%." },
+  { h = "Returnable bearers", t = "Pallets and bearers marked as the Mill's property are collected on a later round. The Buyer is not charged for them unless they are destroyed while in its care." },
+  { h = "Delivery evidence", t = "The Mill's driver records the number of packs and any visible damage on the delivery note, which the Buyer's staff sign. A copy accompanies the invoice on request." },
+]
+
+[[general]]
+heading = "Prices and invoicing"
+clauses = [
+  { h = "Fixed prices", t = "Prices in the schedule are fixed for the period except where an amendment replaces a clause. No energy, resin or transport surcharge may be added unless an amendment provides for it." },
+  { h = "Taxes", t = "Prices exclude sales taxes, which are added at the rate in force and shown separately." },
+  { h = "Volume prices", t = "A volume price applies when the total of one item code on a single invoice, after any roll conversion, reaches the stated quantity. It then applies to the whole of that total." },
+  { h = "Invoice content", t = "Each invoice line shows the item code, quantity, unit, unit price, line value and delivery date. A line is calculated and rounded to the cent on its own, halves rounding up." },
+  { h = "Payment", t = "Invoices are payable 30 days from the end of the month in which they are dated. Payment is made in US dollars without deduction except for amounts disputed under condition 6-06." },
+  { h = "Queries", t = "A disputed line must be notified in writing within 60 days of the invoice date. The Mill shall investigate within ten working days and issue any credit within a further five." },
+  { h = "Overdue sums", t = "Undisputed sums unpaid after the due date bear interest at 1% a month. The Mill may suspend new orders after giving seven days' written warning." },
+]
+
+[[general]]
+heading = "Inspection, defects and returns"
+clauses = [
+  { h = "Inspection", t = "The Buyer shall check packs for count and transit damage on receipt and report shortages within two working days. Face defects should be reported before the board is cut." },
+  { h = "Hidden defects", t = "A defect that could not be seen on receipt, such as delamination or a void in the core, may be reported within six months of delivery." },
+  { h = "Remedy", t = "The Mill shall at its choice replace defective goods on its next round or credit their price. Where a defect stops a fitting date, it shall replace within two working days." },
+  { h = "Consequential cost", t = "The Mill shall reimburse reasonable documented labour wasted on a defective part, up to $75.00 per part and $2,000.00 per order." },
+  { h = "Returns", t = "Unused stock sheets in original condition may be returned within 14 days with the Mill's agreement, subject to a restocking charge of 15% of their value. Finished parts may not be returned unless defective." },
+  { h = "Keeping evidence", t = "The Buyer shall keep a defective part and its label until the Mill has seen it or agreed to photographs instead, and in any event for no longer than 14 days." },
+]
+
+[[general]]
+heading = "Liability and insurance"
+clauses = [
+  { h = "Exclusions", t = "Neither party is liable for loss of profit, loss of contracts or indirect loss. Nothing limits liability for death, personal injury caused by negligence or fraud." },
+  { h = "Cap", t = "The Mill's total liability arising from any one order is limited to three times the value of that order, and in any contract year to $500,000.00." },
+  { h = "Insurance", t = "The Mill shall maintain product liability insurance of not less than $2,000,000.00 and show the Buyer a current certificate on request." },
+  { h = "Use of goods", t = "The Buyer is responsible for choosing a board suited to the place of use. Standard chipboard must not be used where it will be exposed to standing water." },
+  { h = "Safety information", t = "The Mill shall supply safety data for dust, adhesives and coatings and tell the Buyer of any change to it." },
+]
+
+[[general]]
+heading = "Drawings and confidential information"
+clauses = [
+  { h = "Ownership of drawings", t = "Drawings, cutting lists and design files supplied by the Buyer remain its property. The Mill shall use them only to fulfil the Buyer's orders." },
+  { h = "Checking", t = "The Mill machines to the drawing as supplied. It shall point out an obvious error that it notices but does not otherwise check the Buyer's design." },
+  { h = "Retention", t = "The Mill shall keep machining files for 12 months so that a repeat part can be made to the same settings, then delete them on request." },
+  { h = "Secrecy", t = "Each party shall keep the other's prices, designs and volumes confidential during this contract and for two years afterwards." },
+]
+
+[[general]]
+heading = "Duration, ending and general matters"
+clauses = [
+  { h = "Amendments", t = "This contract is changed only by a numbered amendment stating the date from which it applies and setting out each replaced clause in full." },
+  { h = "Ending on notice", t = "Either party may end this contract on two months' written notice. Orders acknowledged before notice expires are completed and paid for." },
+  { h = "Ending for cause", t = "Either party may end this contract at once if the other becomes insolvent or does not remedy a material breach within 14 days of written notice." },
+  { h = "Force majeure", t = "A party is excused from performance while prevented by fire, flood, failure of power supply or another event outside its control, provided it notifies the other promptly. If the event lasts more than 30 days either party may cancel the affected orders." },
+  { h = "Entire agreement", t = "This contract replaces earlier quotations and price lists for the goods it covers. Terms printed on an order or acknowledgement do not vary it." },
+]
+
+# ---------------------------------------------------------------- option lists
+
+[[axes.board]]
+h = "plain MDF"
+f = "uncoated medium density fibreboard"
+b = "MDF"
+add = "0.00"
+c = "MDF"
+note = "Both faces are sanded ready for priming."
+[[axes.board]]
+h = "moisture resistant MDF"
+f = "moisture resistant medium density fibreboard with a green core"
+b = "MR MDF"
+add = "7.40"
+c = "MRF"
+note = "The core is dyed green so that it can be told apart on site."
+[[axes.board]]
+h = "flame retardant MDF"
+f = "flame retardant medium density fibreboard with a red core"
+b = "FR MDF"
+add = "19.80"
+c = "FRF"
+note = "A fire classification certificate accompanies each delivery."
+[[axes.board]]
+h = "standard chipboard"
+f = "interior grade particleboard for dry conditions"
+b = "chipboard"
+add = "-8.60"
+c = "CHP"
+note = "The board is suitable for carcassing in dry rooms only."
+[[axes.board]]
+h = "moisture resistant chipboard"
+f = "particleboard bonded for use in humid conditions"
+b = "MR chipboard"
+add = "-3.10"
+c = "MRC"
+note = "Cut edges must still be sealed where water may reach them."
+
+[[axes.thick]]
+h = "6 mm"
+f = "6 millimetres thick"
+b = "6mm"
+add = "0.00"
+c = "06"
+[[axes.thick]]
+h = "9 mm"
+f = "9 millimetres thick"
+b = "9mm"
+add = "3.20"
+c = "09"
+[[axes.thick]]
+h = "12 mm"
+f = "12 millimetres thick"
+b = "12mm"
+add = "6.90"
+c = "12"
+[[axes.thick]]
+h = "15 mm"
+f = "15 millimetres thick"
+b = "15mm"
+add = "10.40"
+c = "15"
+[[axes.thick]]
+h = "18 mm"
+f = "18 millimetres thick"
+b = "18mm"
+add = "14.10"
+c = "18"
+[[axes.thick]]
+h = "22 mm"
+f = "22 millimetres thick"
+b = "22mm"
+add = "19.00"
+c = "22"
+[[axes.thick]]
+h = "25 mm"
+f = "25 millimetres thick"
+b = "25mm"
+add = "23.50"
+c = "25"
+[[axes.thick]]
+h = "30 mm"
+f = "30 millimetres thick"
+b = "30mm"
+add = "31.20"
+c = "30"
+
+[[axes.decor]]
+h = "satin white"
+f = "a satin white melamine face on both sides"
+b = "white"
+add = "0.00"
+c = "SWH"
+[[axes.decor]]
+h = "porcelain grey"
+f = "a porcelain grey melamine face on both sides"
+b = "light grey"
+add = "3.40"
+c = "PGR"
+[[axes.decor]]
+h = "graphite"
+f = "a graphite melamine face on both sides"
+b = "dark grey"
+add = "4.10"
+c = "GPH"
+[[axes.decor]]
+h = "cashmere"
+f = "a cashmere melamine face on both sides"
+b = "cashmere"
+add = "4.10"
+c = "CSH"
+[[axes.decor]]
+h = "natural oak"
+f = "a natural oak woodgrain melamine face on both sides"
+b = "oak effect"
+add = "7.25"
+c = "NOK"
+[[axes.decor]]
+h = "smoked walnut"
+f = "a smoked walnut woodgrain melamine face on both sides"
+b = "walnut effect"
+add = "8.90"
+c = "SWN"
+[[axes.decor]]
+h = "concrete"
+f = "a mineral concrete texture melamine face on both sides"
+b = "concrete effect"
+add = "7.80"
+c = "CON"
+[[axes.decor]]
+h = "matt black"
+f = "a deep matt black melamine face on both sides"
+b = "black"
+add = "9.60"
+c = "MBK"
+[[axes.decor]]
+h = "ivory"
+f = "an ivory melamine face on both sides"
+b = "ivory"
+add = "3.40"
+c = "IVY"
+[[axes.decor]]
+h = "pale sage"
+f = "a pale sage melamine face on both sides"
+b = "light green"
+add = "5.20"
+c = "SGE"
+[[axes.decor]]
+h = "midnight blue"
+f = "a midnight blue melamine face on both sides"
+b = "navy"
+add = "6.40"
+c = "MNB"
+[[axes.decor]]
+h = "light ash"
+f = "a light ash melamine face on both sides"
+b = "ash effect"
+add = "7.25"
+c = "LAS"
+
+[[axes.mthick]]
+h = "15 mm"
+f = "15 millimetres thick"
+b = "15mm"
+add = "0.00"
+c = "15"
+[[axes.mthick]]
+h = "18 mm"
+f = "18 millimetres thick"
+b = "18mm"
+add = "3.75"
+c = "18"
+[[axes.mthick]]
+h = "25 mm"
+f = "25 millimetres thick"
+b = "25mm"
+add = "12.60"
+c = "25"
+
+[[axes.ply]]
+h = "birch"
+f = "birch throughout with B and BB grade faces"
+b = "birch ply"
+add = "22.00"
+c = "BIR"
+[[axes.ply]]
+h = "poplar"
+f = "lightweight poplar with rotary cut faces"
+b = "poplar ply"
+add = "0.00"
+c = "POP"
+[[axes.ply]]
+h = "hardwood faced"
+f = "a mixed core with hardwood face veneers"
+b = "hardwood ply"
+add = "8.50"
+c = "HWD"
+[[axes.ply]]
+h = "oak faced"
+f = "a birch core with book matched oak face veneers"
+b = "oak ply"
+add = "41.00"
+c = "OAK"
+
+[[axes.core]]
+h = "laminate on chipboard"
+f = "a high pressure laminate surface on a chipboard core with a sealed underside"
+b = "Laminate"
+add = "0.00"
+c = "LC"
+[[axes.core]]
+h = "compact laminate"
+f = "solid compact laminate with a black core"
+b = "Compact"
+add = "168.00"
+c = "CP"
+[[axes.core]]
+h = "oak block"
+f = "finger jointed solid oak staves supplied oiled"
+b = "Solid oak"
+add = "96.00"
+c = "OB"
+[[axes.core]]
+h = "quartz composite"
+f = "a quartz composite slab with polished faces"
+b = "Quartz"
+add = "243.00"
+c = "QZ"
+
+[[axes.depth]]
+h = "600 deep"
+f = "600 millimetres deep"
+b = "600"
+add = "0.00"
+c = "600"
+[[axes.depth]]
+h = "650 deep"
+f = "650 millimetres deep"
+b = "650"
+add = "11.00"
+c = "650"
+[[axes.depth]]
+h = "900 deep"
+f = "900 millimetres deep for island and breakfast bar use"
+b = "900"
+add = "57.00"
+c = "900"
+[[axes.depth]]
+h = "700 deep"
+f = "700 millimetres deep"
+b = "700"
+add = "24.00"
+c = "700"
+
+[[axes.wlength]]
+h = "2000 long"
+f = "2,000 millimetres long"
+b = "2m"
+add = "0.00"
+c = "20"
+[[axes.wlength]]
+h = "3000 long"
+f = "3,000 millimetres long"
+b = "3m"
+add = "44.00"
+c = "30"
+[[axes.wlength]]
+h = "4100 long"
+f = "4,100 millimetres long"
+b = "4.1m"
+add = "93.00"
+c = "41"
+
+[[axes.emat]]
+h = "ABS"
+f = "ABS edging with a colour matched body"
+b = "ABS edging"
+add = "0.25"
+c = "ABS"
+note = "It is suited to hot melt and polyurethane adhesives."
+[[axes.emat]]
+h = "PVC"
+f = "PVC edging with a printed surface"
+b = "PVC edging"
+add = "0.00"
+c = "PVC"
+note = "It should be stored away from direct sunlight."
+[[axes.emat]]
+h = "real wood veneer"
+f = "fleece backed real wood veneer edging"
+b = "veneer edging"
+add = "1.35"
+c = "VEN"
+note = "Natural variation in the grain is to be expected."
+[[axes.emat]]
+h = "acrylic gloss"
+f = "high gloss acrylic edging with a protective film"
+b = "gloss edging"
+add = "0.92"
+c = "ACR"
+note = "The film is removed only after the part is fitted."
+
+[[axes.ewidth]]
+h = "22 mm wide"
+f = "22 millimetres wide"
+b = "22mm"
+add = "0.00"
+c = "22"
+[[axes.ewidth]]
+h = "28 mm wide"
+f = "28 millimetres wide"
+b = "28mm"
+add = "0.18"
+c = "28"
+[[axes.ewidth]]
+h = "33 mm wide"
+f = "33 millimetres wide"
+b = "33mm"
+add = "0.31"
+c = "33"
+[[axes.ewidth]]
+h = "45 mm wide"
+f = "45 millimetres wide"
+b = "45mm"
+add = "0.57"
+c = "45"
+[[axes.ewidth]]
+h = "54 mm wide"
+f = "54 millimetres wide"
+b = "54mm"
+add = "0.88"
+c = "54"
+
+[[axes.ethick]]
+h = "0.4 mm"
+f = "0.4 millimetres thick"
+b = "0.4mm"
+add = "0.00"
+c = "04"
+[[axes.ethick]]
+h = "1 mm"
+f = "1 millimetre thick"
+b = "1mm"
+add = "0.22"
+c = "10"
+[[axes.ethick]]
+h = "2 mm"
+f = "2 millimetres thick"
+b = "2mm"
+add = "0.49"
+c = "20"
+
+[[axes.cut]]
+h = "straight panel saw cut"
+f = "a straight cut on the panel saw"
+b = "Panel saw cut"
+add = "0.00"
+c = "PS"
+[[axes.cut]]
+h = "scored cut"
+f = "a scored and sawn cut that leaves both decorative faces free of chips"
+b = "Scoring cut"
+add = "0.35"
+c = "SC"
+[[axes.cut]]
+h = "mitred cut"
+f = "a cut at 45 degrees to form a mitred joint"
+b = "Mitre cut"
+add = "1.60"
+c = "MT"
+[[axes.cut]]
+h = "cut-out"
+f = "an internal cut-out for a sink, hob or socket"
+b = "Cut-out"
+add = "6.50"
+c = "CO"
+
+[[axes.drill]]
+h = "hinge cup boring"
+f = "a 35 millimetre hinge cup with its two pilot holes"
+b = "Hinge hole drilling"
+add = "0.55"
+c = "HC"
+[[axes.drill]]
+h = "shelf support drilling"
+f = "a 5 millimetre blind hole for a shelf support"
+b = "Shelf pin hole"
+add = "0.00"
+c = "SS"
+[[axes.drill]]
+h = "dowel drilling"
+f = "an 8 millimetre hole for a wooden dowel, on a face or an edge"
+b = "Dowel hole"
+add = "0.08"
+c = "DW"
+[[axes.drill]]
+h = "connector drilling"
+f = "a 15 millimetre housing with its matching bolt hole for a cam connector"
+b = "Cam fitting drilling"
+add = "0.30"
+c = "CM"
+
+[[axes.route]]
+h = "profile routing"
+f = "routing an outside profile to the Buyer's drawing"
+b = "Profile routing"
+add = "0.90"
+c = "PR"
+[[axes.route]]
+h = "grooving"
+f = "routing a groove to receive a cabinet back panel"
+b = "Grooving"
+add = "0.00"
+c = "GR"
+[[axes.route]]
+h = "handle recessing"
+f = "routing a recessed finger pull into a door or drawer front"
+b = "Handle groove"
+add = "3.20"
+c = "HR"
+
+[[axes.mcutting]]
+h = "6 mm"
+f = "6 millimetres thick"
+b = "6mm"
+add = "0.00"
+c = "06"
+[[axes.mcutting]]
+h = "9 mm"
+f = "9 millimetres thick"
+b = "9mm"
+add = "0.05"
+c = "09"
+[[axes.mcutting]]
+h = "12 mm"
+f = "12 millimetres thick"
+b = "12mm"
+add = "0.10"
+c = "12"
+[[axes.mcutting]]
+h = "15 mm"
+f = "15 millimetres thick"
+b = "15mm"
+add = "0.15"
+c = "15"
+[[axes.mcutting]]
+h = "18 mm"
+f = "18 millimetres thick"
+b = "18mm"
+add = "0.20"
+c = "18"
+[[axes.mcutting]]
+h = "22 mm"
+f = "22 millimetres thick"
+b = "22mm"
+add = "0.28"
+c = "22"
+[[axes.mcutting]]
+h = "25 mm"
+f = "25 millimetres thick"
+b = "25mm"
+add = "0.35"
+c = "25"
+[[axes.mcutting]]
+h = "30 mm"
+f = "30 millimetres thick"
+b = "30mm"
+add = "0.45"
+c = "30"
+
+[[axes.medge]]
+h = "6 mm"
+f = "6 millimetres thick"
+b = "6mm"
+add = "0.00"
+c = "06"
+[[axes.medge]]
+h = "9 mm"
+f = "9 millimetres thick"
+b = "9mm"
+add = "0.05"
+c = "09"
+[[axes.medge]]
+h = "12 mm"
+f = "12 millimetres thick"
+b = "12mm"
+add = "0.10"
+c = "12"
+[[axes.medge]]
+h = "15 mm"
+f = "15 millimetres thick"
+b = "15mm"
+add = "0.15"
+c = "15"
+[[axes.medge]]
+h = "18 mm"
+f = "18 millimetres thick"
+b = "18mm"
+add = "0.20"
+c = "18"
+[[axes.medge]]
+h = "22 mm"
+f = "22 millimetres thick"
+b = "22mm"
+add = "0.28"
+c = "22"
+[[axes.medge]]
+h = "25 mm"
+f = "25 millimetres thick"
+b = "25mm"
+add = "0.35"
+c = "25"
+[[axes.medge]]
+h = "30 mm"
+f = "30 millimetres thick"
+b = "30mm"
+add = "0.45"
+c = "30"
+
+[[axes.mdrilling]]
+h = "6 mm"
+f = "6 millimetres thick"
+b = "6mm"
+add = "0.00"
+c = "06"
+[[axes.mdrilling]]
+h = "9 mm"
+f = "9 millimetres thick"
+b = "9mm"
+add = "0.05"
+c = "09"
+[[axes.mdrilling]]
+h = "12 mm"
+f = "12 millimetres thick"
+b = "12mm"
+add = "0.10"
+c = "12"
+[[axes.mdrilling]]
+h = "15 mm"
+f = "15 millimetres thick"
+b = "15mm"
+add = "0.15"
+c = "15"
+[[axes.mdrilling]]
+h = "18 mm"
+f = "18 millimetres thick"
+b = "18mm"
+add = "0.20"
+c = "18"
+[[axes.mdrilling]]
+h = "22 mm"
+f = "22 millimetres thick"
+b = "22mm"
+add = "0.28"
+c = "22"
+[[axes.mdrilling]]
+h = "25 mm"
+f = "25 millimetres thick"
+b = "25mm"
+add = "0.35"
+c = "25"
+[[axes.mdrilling]]
+h = "30 mm"
+f = "30 millimetres thick"
+b = "30mm"
+add = "0.45"
+c = "30"
+
+[[axes.mcnc]]
+h = "6 mm"
+f = "6 millimetres thick"
+b = "6mm"
+add = "0.00"
+c = "06"
+[[axes.mcnc]]
+h = "9 mm"
+f = "9 millimetres thick"
+b = "9mm"
+add = "0.05"
+c = "09"
+[[axes.mcnc]]
+h = "12 mm"
+f = "12 millimetres thick"
+b = "12mm"
+add = "0.10"
+c = "12"
+[[axes.mcnc]]
+h = "15 mm"
+f = "15 millimetres thick"
+b = "15mm"
+add = "0.15"
+c = "15"
+[[axes.mcnc]]
+h = "18 mm"
+f = "18 millimetres thick"
+b = "18mm"
+add = "0.20"
+c = "18"
+[[axes.mcnc]]
+h = "22 mm"
+f = "22 millimetres thick"
+b = "22mm"
+add = "0.28"
+c = "22"
+[[axes.mcnc]]
+h = "25 mm"
+f = "25 millimetres thick"
+b = "25mm"
+add = "0.35"
+c = "25"
+[[axes.mcnc]]
+h = "30 mm"
+f = "30 millimetres thick"
+b = "30mm"
+add = "0.45"
+c = "30"
+
+# ---------------------------------------------------------------- price families
+
+[[family]]
+title = "Uncoated boards"
+axes = ["board", "thick"]
+heading = "{board[h]}, {thick[h]}"
+service = "{board[f]}, {thick[f]}, in sheets of 2,440 by 1,220 millimetres"
+billing = "{board[b]} {thick[b]}"
+code = "QB-{board[c]}-{thick[c]}"
+unit = "sheet"
+base = "24.60"
+detail = "{board[note]}"
+notes = [
+  "Sheets are delivered flat in banded packs on bearers.",
+  "Part packs are made up to the exact quantity ordered.",
+  "Offcuts from the Mill's own trimming are not supplied.",
+  "Each pack carries a label showing the code and batch.",
+]
+volume = { threshold = "20", off = "1.90" }
+
+[[family]]
+title = "Melamine faced chipboard"
+axes = ["decor", "mthick"]
+heading = "Faced chipboard, {decor[h]}, {mthick[h]}"
+service = "melamine faced chipboard with {decor[f]}, {mthick[f]}"
+billing = "{decor[b]} MFC {mthick[b]}"
+code = "QB-MFC-{decor[c]}-{mthick[c]}"
+unit = "sheet"
+base = "41.20"
+notes = [
+  "The sheet size is 2,800 by 2,070 millimetres.",
+  "Protective interleaving is placed between decorative faces.",
+  "Matching edging is ordered under its own code.",
+  "Sheets from one batch are supplied for one order wherever stock allows.",
+  "The surface meets the scratch resistance expected of cabinet interiors.",
+]
+volume = { threshold = "15", off = "2.75" }
+
+[[family]]
+title = "Plywood"
+axes = ["ply", "thick"]
+heading = "Plywood, {ply[h]}, {thick[h]}"
+service = "plywood of {ply[f]}, {thick[f]}, in sheets of 2,440 by 1,220 millimetres"
+billing = "{ply[b]} {thick[b]}"
+code = "QB-PLY-{ply[c]}-{thick[c]}"
+unit = "sheet"
+base = "33.90"
+notes = [
+  "The glue bond is suitable for interior joinery.",
+  "Faces are sanded and may be finished without further filling.",
+  "Sheets are stacked face to face to protect the better side.",
+  "Country of origin is stated on the delivery note.",
+]
+volume = { threshold = "10", off = "3.30" }
+
+[[family]]
+title = "Worktops"
+axes = ["core", "depth", "wlength"]
+heading = "Worktop, {core[h]}, {depth[h]}, {wlength[h]}"
+service = "a worktop blank of {core[f]}, {depth[f]} and {wlength[f]}"
+billing = "{core[b]} worktop {depth[b]} x {wlength[b]}"
+code = "QB-WT-{core[c]}-{depth[c]}-{wlength[c]}"
+unit = "worktop"
+base = "79.00"
+notes = [
+  "The blank is wrapped and carried by two people at delivery.",
+  "Jointing, cut-outs and edge finishing are charged under their own clauses.",
+  "A matching length of edging is included for one exposed end.",
+  "The Buyer shall check the surface before any cutting is done on site.",
+  "Supports at intervals of no more than 600 millimetres are required.",
+]
+volume = { threshold = "6", off = "5.50" }
+
+[[family]]
+title = "Edging"
+axes = ["emat", "ewidth", "ethick"]
+heading = "{emat[h]} edging, {ewidth[h]}, {ethick[h]}"
+service = "{emat[f]}, {ewidth[f]} and {ethick[f]}"
+billing = "{emat[b]} {ewidth[b]} x {ethick[b]}"
+code = "QB-ED-{emat[c]}-{ewidth[c]}-{ethick[c]}"
+unit = "metre"
+base = "0.48"
+detail = "{emat[note]}"
+notes = [
+  "Colour is matched to the board finish named on the order.",
+  "A primer is applied to the underside before despatch.",
+  "Rolls are shrink wrapped against dust.",
+]
+conversion = { other = "roll", factor = "75", every = 2 }
+volume = { threshold = "500", off = "0.05" }
+
+[[family]]
+title = "Cutting"
+axes = ["cut", "mcutting"]
+heading = "{cut[h]}, board {mcutting[h]}"
+service = "{cut[f]} in board {mcutting[f]}"
+billing = "{cut[b]} {mcutting[b]}"
+code = "QB-CUT-{cut[c]}-{mcutting[c]}"
+unit = "cut"
+base = "0.65"
+notes = [
+  "The price applies to each pass of the saw or router, whatever its length.",
+  "Parts are labelled with the drawing reference after cutting.",
+  "Offcuts larger than 300 millimetres square are returned on request.",
+  "Cutting lists must be supplied in the Mill's file format.",
+  "Board supplied by the Buyer is cut at the Buyer's risk.",
+]
+volume = { threshold = "100", off = "0.12" }
+
+[[family]]
+title = "Edge banding service"
+axes = ["ethick", "medge"]
+heading = "Applying {ethick[h]} edging to {medge[h]} board"
+service = "applying edging {ethick[f]} to the edge of board {medge[f]}"
+billing = "Edgebanding {ethick[b]} on {medge[b]}"
+code = "QB-EB-{ethick[c]}-{medge[c]}"
+unit = "metre"
+base = "0.95"
+notes = [
+  "The edging material itself is charged under the edging clauses.",
+  "Ends are trimmed and corners eased by machine.",
+  "Glue lines are matched to the face colour where possible.",
+  "Parts shorter than 250 millimetres are banded before final cutting.",
+]
+volume = { threshold = "200", off = "0.15" }
+
+[[family]]
+title = "Drilling"
+axes = ["drill", "mdrilling"]
+heading = "{drill[h]}, board {mdrilling[h]}"
+service = "machining {drill[f]} in board {mdrilling[f]}"
+billing = "{drill[b]} {mdrilling[b]}"
+code = "QB-DR-{drill[c]}-{mdrilling[c]}"
+unit = "hole"
+base = "0.22"
+notes = [
+  "Positions follow the Buyer's drawing to within half a millimetre.",
+  "Dust is cleared from each hole before the part is packed.",
+  "Hardware is neither supplied nor fitted under this item.",
+]
+volume = { threshold = "500", off = "0.03" }
+
+[[family]]
+title = "CNC routing"
+axes = ["route", "mcnc"]
+heading = "{route[h]}, board {mcnc[h]}"
+service = "{route[f]}, in board {mcnc[f]}"
+billing = "CNC {route[b]} {mcnc[b]}"
+code = "QB-CNC-{route[c]}-{mcnc[c]}"
+unit = "metre"
+base = "2.10"
+notes = [
+  "The measured length is the path of the cutter.",
+  "A test piece is made where the profile has not been run before.",
+  "Tooling for a standard profile is included.",
+  "Sharp internal corners cannot be produced by a rotating cutter.",
+]
+volume = { threshold = "50", off = "0.35" }
+
+# ---------------------------------------------------------------- amendments
+
+[[amendment]]
+from = 2026-05-01
+intro = "Amendment 1 to the Supply Contract for Sheet Materials and Machining between Quarnfold Boards and Ostermere Kitchens applies to goods delivered and work done on or after 1 May 2026. The clauses named below are replaced in full and every other condition continues."
+changes = [
+  { clause = "10-17", by = "1.60" },
+  { clause = "11-02", by = "2.30" },
+  { clause = "14-05", by = "0.09" },
+  { clause = "15-07", by = "0.10" },
+  { clause = "12-10", by = "-4.50" },
+  { clause = "13-01", by = "6.00" },
+]
+
+[[amendment]]
+from = 2026-09-01
+intro = "Amendment 2 to the Supply Contract for Sheet Materials and Machining between Quarnfold Boards and Ostermere Kitchens applies to goods delivered and work done on or after 1 September 2026. The clauses named below are replaced in full, taking the place of any earlier replacement."
+changes = [
+  { clause = "10-17", by = "0.90" },
+  { clause = "11-06", by = "1.45", drop_volume = true },
+  { clause = "10-23", by = "1.20" },
+  { clause = "17-03", by = "0.04" },
+  { clause = "18-09", by = "0.25" },
+]

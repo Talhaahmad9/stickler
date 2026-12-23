@@ -1,0 +1,634 @@
+id = "SH-OK"
+slug = "skelderwick"
+supplier = "Skelderwick Haulage"
+title = "Haulage and Storage Agreement"
+money = "USD {}"
+general_number = "{section}.{n}"
+price_number = "{section}.{n}"
+preamble = "This Agreement is made between Skelderwick Haulage (the Supplier) and Ostermere Kitchens (the Customer). It runs from 1 January 2026 to 31 December 2026, both days included. It sets out the general terms on which the Supplier carries, collects and stores the Customer's goods, followed by the schedule of charges. Each charge is stated in its own clause in United States dollars."
+
+# The square brackets mark the words that prove the price.
+patterns = [
+  "The charge for {service} is [{price} per {unit}].",
+  "For {service}, the Customer shall pay [{price} for each {unit}].",
+  "Where the charge relates to {service}, the rate is [{price} a {unit}].",
+  "The Supplier will invoice [{price} per {unit}] in respect of {service}.",
+  "{Service} is charged at [{price}/{unit}].",
+]
+volume_patterns = [
+  "Where {t} or more {units} are invoiced together, all of them are charged at {price} per {unit}.",
+  "For {t} {units} or more on one invoice, the price is {price} for each {unit}.",
+  "From {t} {units} on one invoice, the price falls to {price} a {unit}.",
+  "If at least {t} {units} are billed on one invoice, every {unit} is charged at {price} per {unit}.",
+]
+
+# ---------------------------------------------------------------- general terms
+
+[[general]]
+heading = "Definitions and interpretation"
+clauses = [
+  { h = "Consignment", t = "A consignment is all the goods collected from one place at one time for delivery to one destination under one booking. Goods booked separately are separate consignments even if they travel on the same vehicle." },
+  { h = "Booking", t = "A booking is an instruction from the Customer to move, collect or store goods that the Supplier has confirmed in writing. An instruction that has not been confirmed binds neither party." },
+  { h = "Pallet", t = "A full pallet has a base no larger than 1,200 by 1,000 millimetres, a loaded height no greater than 1.8 metres and a gross weight no greater than 1,000 kilograms. A half pallet shares that base with a loaded height no greater than 1.0 metre and a gross weight no greater than 500 kilograms. A long pallet has a base longer than 2,400 millimetres and no longer than 3,100 millimetres." },
+  { h = "Working day", t = "A working day is Monday to Friday, excluding public holidays observed at the Supplier's depot. A day rate or day conversion in the schedule refers to the hours stated in that clause and not to a calendar day." },
+  { h = "Distribution areas", t = "Distribution areas are measured by road from the Supplier's depot to the delivery or collection point, using the shortest route lawfully open to a heavy goods vehicle at the date of booking. An address on a boundary falls in the nearer area." },
+  { h = "Order of precedence", t = "If a general term conflicts with a clause in the schedule of charges, the clause in the schedule prevails on price and the general term prevails on everything else. A later amendment prevails over the clause it replaces." },
+]
+
+[[general]]
+heading = "Bookings and cancellation"
+clauses = [
+  { h = "Notice for bookings", t = "The Customer shall place a booking for next day movement by 14:00 on the preceding working day. The Supplier will use reasonable efforts to accept later bookings but is not obliged to do so. Bookings for dedicated vehicles require two clear working days' notice." },
+  { h = "Booking details", t = "Every booking must state the collection and delivery points, the number and type of pallets, the gross weight, any special access restrictions and the Customer's order reference. The Supplier may refuse or re-price a booking whose details prove materially wrong at collection." },
+  { h = "Changes", t = "A booking may be changed without charge until 12:00 on the working day before the movement. A change made later is treated as a cancellation followed by a new booking." },
+  { h = "Cancellation", t = "If the Customer cancels a booking after 12:00 on the working day before the movement, the Supplier may recover its reasonable and documented wasted costs, not exceeding 50% of the charge for the cancelled movement. No cancellation cost is payable where the cancellation results from the Supplier's own delay or default." },
+  { h = "Refusal of goods", t = "The Supplier may refuse to load goods that are unsafely packed, leaking, insufficiently wrapped or likely to damage other consignments. It shall give the Customer its reasons and photographs on the same day." },
+  { h = "Regular runs", t = "Where the Customer expects to book the same journey on a regular day each week, the parties may reserve capacity in advance. A reservation is not a booking, carries no charge and lapses if not confirmed by 12:00 two working days before the run." },
+]
+
+[[general]]
+heading = "Collection, delivery and access"
+clauses = [
+  { h = "Access", t = "The Customer warrants that each site under its control has a safe, hard surfaced access able to bear the vehicle booked. Where the Customer delivers to a third party, it shall tell the Supplier of any restriction of which it knows, including height limits, weight limits and restricted delivery hours." },
+  { h = "Loading", t = "Unless a booking states otherwise, loading at the collection point is performed by the sender and unloading at the destination by the recipient. The driver may position goods on the vehicle bed and may refuse to leave a vehicle unattended to move goods inside premises." },
+  { h = "Proof of delivery", t = "The driver shall obtain a signature, or an electronic equivalent, recording the number of pallets delivered and any visible damage. A clean signature is evidence of the number of pallets received but not of the condition of goods inside sealed packaging." },
+  { h = "Delivery times", t = "Delivery times are estimates unless a timed delivery has been booked under the schedule of charges. The Supplier shall tell the Customer as soon as it expects a delivery to miss its date." },
+  { h = "Failed delivery", t = "A delivery fails where the recipient is absent, refuses the goods or cannot provide safe access. The Supplier shall telephone the Customer before leaving the site and, if no instruction is given within twenty minutes, may return the goods to its depot. Returned goods are charged under the return clauses of the schedule." },
+  { h = "Substitute vehicles", t = "The Supplier may use a larger vehicle than the one booked at no extra charge. It may not use a smaller vehicle, or a vehicle without booked equipment, without the Customer's agreement." },
+  { h = "Returnable packaging", t = "Stillages and racks belonging to the Customer remain its property. The driver records any that are handed back at a delivery point, and the Supplier holds them at the depot for collection for up to ten working days." },
+]
+
+[[general]]
+heading = "Charges and volume prices"
+clauses = [
+  { h = "Basis of charges", t = "The charges in the schedule include the driver, fuel, road tolls and ordinary insurance of the vehicle. No surcharge, levy or administration fee is payable unless a clause in the schedule provides for it or the Customer agrees to it in writing before the work is done." },
+  { h = "Volume prices", t = "Some clauses state a lower price where a quantity is reached. The quantity is counted across all lines for the same service on one invoice. Once the quantity is reached the lower price applies to every unit on that invoice, not only to the units above the threshold. Quantities on separate invoices are not added together." },
+  { h = "Rounding", t = "Each invoice line is calculated as quantity multiplied by the applicable price and rounded once to the nearest cent, with half a cent rounded upwards." },
+  { h = "Price changes", t = "Charges are fixed for the term except where a written amendment signed for both parties replaces a clause. An amendment applies to services performed on or after its stated start date, whenever the booking was made." },
+  { h = "Fuel review", t = "If the average price of road diesel rises or falls by more than 12% against its level on 1 January 2026 for three consecutive months, either party may ask for a review. A review changes no charge until an amendment is agreed." },
+  { h = "Unlisted services", t = "A service that no clause in the schedule covers is priced by written quotation. The quotation must be accepted before the work starts, and the invoice line must give its date." },
+]
+
+[[general]]
+heading = "Invoicing and payment"
+clauses = [
+  { h = "Invoices", t = "The Supplier shall invoice weekly in arrears. Each line shall state the service date, a description of the service, the quantity, the unit, the unit price and the line amount. Invoices that omit these details may be returned for correction, and the payment period then begins when the corrected invoice is received." },
+  { h = "Payment period", t = "The Customer shall pay undisputed amounts within 30 days of the date of the invoice by bank transfer in United States dollars." },
+  { h = "Disputes", t = "The Customer may dispute a line within 45 days of receiving the invoice by stating the line and its reason. The undisputed balance remains payable on time. The Supplier shall answer within ten working days with the booking record and proof of delivery." },
+  { h = "Late payment", t = "Interest accrues on overdue undisputed amounts at 1.5% a month from the due date until payment. The Supplier may also recover a fixed administration cost of USD 40.00 for each overdue invoice after a written reminder has gone unanswered for seven days." },
+  { h = "Credits", t = "Overpayments shall be credited on the next invoice or, if no further invoice is expected within 30 days, repaid. Acceptance of an invoice does not prevent the Customer from recovering an overcharge discovered later within twelve months." },
+  { h = "Records", t = "The Supplier shall keep booking, weighing and delivery records for two years and shall produce copies on reasonable request without charge for the first 20 consignments requested in any month." },
+]
+
+[[general]]
+heading = "Goods in storage"
+clauses = [
+  { h = "Receipt into store", t = "Goods are accepted into store against a receipt listing each pallet and its visible condition. The Supplier takes responsibility for them from the moment the receipt is issued." },
+  { h = "Stock records", t = "The Supplier shall record every movement in and out of store on the day it occurs and provide a stock report on the first working day of each month. The Customer may attend a stock count on three working days' notice." },
+  { h = "Storage periods", t = "A pallet week begins on the day a pallet is received and every seventh day after it. A pallet present on any part of a pallet week is charged for the whole of that week. A pallet month, where a clause refers to one, is a run of consecutive pallet weeks as stated in that clause." },
+  { h = "Removal", t = "The Customer may call off stored goods on one working day's notice. The Supplier shall not move, repack or dispose of stored goods without instruction except to protect them or other goods from imminent damage." },
+  { h = "Lien", t = "The Supplier may retain goods against storage charges that are more than 60 days overdue and undisputed, after giving fourteen days' written notice. It has no general lien over goods for any other debt." },
+  { h = "Unsuitable goods", t = "Adhesives, solvents, finishes and other flammable goods are not accepted into store unless the Supplier has agreed in writing where and how they will be held." },
+]
+
+[[general]]
+heading = "Liability and claims"
+clauses = [
+  { h = "Standard of care", t = "The Supplier shall carry and store goods with the care and skill expected of an experienced haulier, and shall secure every load in accordance with current load restraint guidance." },
+  { h = "Limit for goods", t = "The Supplier's liability for loss of or damage to goods is limited to USD 1,800.00 per pallet, and to half that sum for a half pallet. The Customer may declare a higher value before collection and agree the additional cost of cover in writing." },
+  { h = "Delay", t = "Where a timed delivery is missed through the Supplier's fault, the Customer may deduct the timed delivery charge and recover documented fitting team waiting costs up to USD 350.00 for each occasion." },
+  { h = "Overall cap", t = "Except for death, personal injury or fraud, each party's total liability in any contract year shall not exceed the greater of USD 100,000.00 and the charges paid in that year. Neither party is liable for loss of profit or goodwill." },
+  { h = "Time limits for claims", t = "Visible damage or shortage must be noted on the proof of delivery or notified within three working days. Hidden damage must be notified within ten working days of delivery, with photographs and the packaging retained for inspection. A claim for total loss must be made within 28 days of the expected delivery date." },
+  { h = "Claim settlement", t = "The Supplier shall acknowledge a claim within two working days and accept or reject it with reasons within 30 days. An accepted claim is paid or credited within 14 days of acceptance. Claims may not be set off against charges until accepted." },
+  { h = "Exclusions", t = "The Supplier is not liable for damage caused by inadequate packing by the sender, by the inherent nature of the goods, or by unloading carried out by the recipient." },
+]
+
+[[general]]
+heading = "Compliance, confidentiality and termination"
+clauses = [
+  { h = "Licences and insurance", t = "The Supplier shall hold the operator licences required for its vehicles and maintain goods in transit insurance of not less than USD 250,000.00 for any one vehicle and public liability insurance of not less than USD 2,000,000.00. It shall show evidence of cover on request." },
+  { h = "Site rules", t = "Drivers shall follow the safety rules notified for each site, wear protective footwear and high visibility clothing, and switch off the engine while goods are being loaded or unloaded." },
+  { h = "Subcontracting", t = "The Supplier may subcontract movements to vetted hauliers and remains responsible for their acts as if they were its own. It may not subcontract storage without the Customer's written consent." },
+  { h = "Confidentiality", t = "Each party shall keep the other's prices, customer addresses and volumes confidential and use them only to perform this Agreement, except where disclosure is required by law or to professional advisers." },
+  { h = "Notices", t = "A notice under this Agreement must be in writing and takes effect when received. Operational instructions may be given by the agreed booking system, but a notice to terminate or to dispute an amendment may not." },
+  { h = "Termination for convenience", t = "Either party may end this Agreement on 90 days' written notice. Bookings confirmed before the notice expires are performed and charged under this Agreement." },
+  { h = "Termination for breach", t = "Either party may end this Agreement immediately by notice if the other commits a material breach and fails to remedy it within 21 days of being asked to, or becomes insolvent. On termination the Supplier shall release stored goods once undisputed charges to that date are paid." },
+  { h = "Events beyond control", t = "Neither party is in breach for delay caused by severe weather, road closures, civil disturbance or other events beyond its reasonable control, provided it tells the other promptly and takes reasonable steps to reduce the effect." },
+]
+
+# ---------------------------------------------------------------- option lists
+
+[[axes.load]]
+h = "full pallet"
+f = "a full pallet of goods"
+b = "full pallet"
+add = "9.00"
+[[axes.load]]
+h = "half pallet"
+f = "a half pallet of goods"
+b = "half pallet"
+add = "0.00"
+[[axes.load]]
+h = "long pallet"
+f = "an over length pallet carrying worktops or panels"
+b = "long pallet"
+add = "21.00"
+
+[[axes.zone]]
+h = "Area 1"
+f = "Distribution Area 1, up to 25 road miles from the depot"
+b = "zone 1"
+add = "0.00"
+[[axes.zone]]
+h = "Area 2"
+f = "Distribution Area 2, over 25 and up to 50 road miles from the depot"
+b = "zone 2"
+add = "6.50"
+[[axes.zone]]
+h = "Area 3"
+f = "Distribution Area 3, over 50 and up to 90 road miles from the depot"
+b = "zone 3"
+add = "13.00"
+[[axes.zone]]
+h = "Area 4"
+f = "Distribution Area 4, over 90 and up to 140 road miles from the depot"
+b = "zone 4"
+add = "22.50"
+[[axes.zone]]
+h = "Area 5"
+f = "Distribution Area 5, over 140 and up to 200 road miles from the depot"
+b = "zone 5"
+add = "34.00"
+[[axes.zone]]
+h = "Area 6"
+f = "Distribution Area 6, over 200 and up to 270 road miles from the depot"
+b = "zone 6"
+add = "49.00"
+[[axes.zone]]
+h = "Area 7"
+f = "Distribution Area 7, over 270 and up to 350 road miles from the depot"
+b = "zone 7"
+add = "66.00"
+[[axes.zone]]
+h = "Area 8"
+f = "Distribution Area 8, more than 350 road miles from the depot"
+b = "zone 8"
+add = "88.00"
+
+[[axes.dvehicle]]
+h = "curtain sided"
+f = "a curtain sided rigid vehicle unloaded from a dock or by the recipient's forklift"
+b = "Curtain-side"
+add = "0.00"
+note = "The recipient provides the means of unloading."
+[[axes.dvehicle]]
+h = "lifting platform"
+f = "a vehicle fitted with a lifting platform able to lower goods to ground level"
+b = "Tail-lift"
+add = "12.00"
+note = "The driver lowers the goods to the kerb or to a firm level surface beside the vehicle."
+[[axes.dvehicle]]
+h = "carried forklift"
+f = "a vehicle carrying its own mounted forklift for unloading away from the roadside"
+b = "Forklift truck"
+add = "31.00"
+note = "The driver may place goods up to 25 metres from the vehicle over hard standing."
+[[axes.dvehicle]]
+h = "two person crew"
+f = "a lifting platform vehicle crewed by two people who carry goods over the threshold"
+b = "2-man tail-lift"
+add = "47.00"
+note = "Goods are placed in one ground floor room named by the recipient."
+
+[[axes.cvehicle]]
+h = "curtain sided"
+f = "a curtain sided rigid vehicle loaded by the sender"
+b = "Curtain-side"
+add = "0.00"
+note = "The sender loads the vehicle with its own equipment."
+[[axes.cvehicle]]
+h = "lifting platform"
+f = "a vehicle fitted with a lifting platform for collection from ground level"
+b = "Tail-lift"
+add = "11.00"
+note = "Goods must be presented on a firm level surface within reach of the platform."
+[[axes.cvehicle]]
+h = "carried forklift"
+f = "a vehicle carrying its own mounted forklift for collection away from the roadside"
+b = "Forklift truck"
+add = "29.00"
+note = "The route from the goods to the vehicle must be hard surfaced."
+
+[[axes.truck]]
+h = "small van"
+f = "a panel van with a payload of up to 800 kilograms"
+b = "small van"
+add = "0.00"
+[[axes.truck]]
+h = "long wheelbase van"
+f = "a long wheelbase van with a payload of up to 1,300 kilograms"
+b = "LWB van"
+add = "24.00"
+[[axes.truck]]
+h = "7.5 tonne rigid"
+f = "a rigid goods vehicle of 7.5 tonnes gross weight"
+b = "7.5t"
+add = "88.00"
+[[axes.truck]]
+h = "18 tonne rigid"
+f = "a rigid goods vehicle of 18 tonnes gross weight"
+b = "18t"
+add = "167.00"
+[[axes.truck]]
+h = "26 tonne rigid"
+f = "a rigid goods vehicle of 26 tonnes gross weight"
+b = "26t"
+add = "214.00"
+[[axes.truck]]
+h = "articulated unit"
+f = "an articulated tractor unit with a 13.6 metre trailer"
+b = "artic"
+add = "262.00"
+
+[[axes.point]]
+h = "at collection"
+f = "the collection point"
+b = "loading"
+add = "0.00"
+note = "Time runs from the later of the booked time and the driver reporting."
+[[axes.point]]
+h = "at delivery"
+f = "the delivery point"
+b = "unloading"
+add = "3.00"
+note = "Time runs from the driver reporting at the gate and ends when the proof of delivery is signed."
+
+[[axes.window]]
+h = "before 09:00"
+f = "completion before 09:00 on the booked date"
+b = "Pre-9am"
+add = "26.00"
+[[axes.window]]
+h = "before noon"
+f = "completion before 12:00 on the booked date"
+b = "AM"
+add = "14.00"
+[[axes.window]]
+h = "before 10:30"
+f = "completion before 10:30 on the booked date"
+b = "Pre-10.30"
+add = "21.00"
+[[axes.window]]
+h = "two hour slot"
+f = "arrival inside a two hour slot agreed at the time of booking"
+b = "2-hour slot"
+add = "19.00"
+[[axes.window]]
+h = "Saturday"
+f = "delivery between 07:00 and 13:00 on a Saturday"
+b = "Saturday"
+add = "58.00"
+[[axes.window]]
+h = "Sunday"
+f = "delivery between 08:00 and 12:00 on a Sunday"
+b = "Sunday"
+add = "84.00"
+
+[[axes.stock]]
+h = "standard pallet"
+f = "a standard pallet with a base up to 1,200 by 1,000 millimetres"
+b = "standard pallet"
+add = "0.00"
+[[axes.stock]]
+h = "over height pallet"
+f = "a standard based pallet loaded above 1.8 metres and no higher than 2.4 metres"
+b = "tall pallet"
+add = "1.40"
+[[axes.stock]]
+h = "long pallet"
+f = "a long pallet of worktops stored flat"
+b = "long pallet"
+add = "3.10"
+[[axes.stock]]
+h = "stillage"
+f = "a steel stillage holding made up doors or frames"
+b = "stillage"
+add = "2.20"
+[[axes.stock]]
+h = "crate"
+f = "a timber crate holding stone or glass parts"
+b = "crate"
+add = "2.60"
+
+[[axes.store]]
+h = "floor stacked"
+f = "a ventilated floor area without racking"
+b = "Floor"
+add = "0.00"
+[[axes.store]]
+h = "racked"
+f = "adjustable pallet racking with forklift access to every position"
+b = "Racked"
+add = "0.90"
+[[axes.store]]
+h = "humidity controlled"
+f = "a humidity controlled room held between 45 and 60 relative humidity"
+b = "Climate-controlled"
+add = "2.75"
+
+[[axes.duration]]
+h = "short term"
+f = "for a stay of fewer than thirteen weeks"
+b = "short-term"
+add = "0.80"
+[[axes.duration]]
+h = "long term"
+f = "for a stay committed for thirteen weeks or more"
+b = "long-term"
+add = "0.00"
+
+[[axes.task]]
+h = "receiving"
+f = "unloading and booking into store"
+b = "Handling in"
+add = "0.00"
+[[axes.task]]
+h = "despatching"
+f = "picking from store and loading out"
+b = "Handling out"
+add = "0.60"
+[[axes.task]]
+h = "rewrapping"
+f = "stripping and rewrapping with fresh film"
+b = "Rewrap"
+add = "1.90"
+
+[[axes.waiting]]
+h = "small van"
+f = "a panel van with a payload of up to 800 kilograms"
+b = "small van"
+add = "0.00"
+[[axes.waiting]]
+h = "long wheelbase van"
+f = "a long wheelbase van with a payload of up to 1,300 kilograms"
+b = "LWB van"
+add = "4.00"
+[[axes.waiting]]
+h = "7.5 tonne rigid"
+f = "a rigid goods vehicle of 7.5 tonnes gross weight"
+b = "7.5t"
+add = "14.00"
+[[axes.waiting]]
+h = "18 tonne rigid"
+f = "a rigid goods vehicle of 18 tonnes gross weight"
+b = "18t"
+add = "24.00"
+[[axes.waiting]]
+h = "26 tonne rigid"
+f = "a rigid goods vehicle of 26 tonnes gross weight"
+b = "26t"
+add = "30.00"
+[[axes.waiting]]
+h = "articulated unit"
+f = "an articulated tractor unit with a 13.6 metre trailer"
+b = "artic"
+add = "38.00"
+
+[[axes.returns]]
+h = "small van"
+f = "a panel van with a payload of up to 800 kilograms"
+b = "small van"
+add = "0.00"
+[[axes.returns]]
+h = "long wheelbase van"
+f = "a long wheelbase van with a payload of up to 1,300 kilograms"
+b = "LWB van"
+add = "6.00"
+[[axes.returns]]
+h = "7.5 tonne rigid"
+f = "a rigid goods vehicle of 7.5 tonnes gross weight"
+b = "7.5t"
+add = "18.00"
+[[axes.returns]]
+h = "18 tonne rigid"
+f = "a rigid goods vehicle of 18 tonnes gross weight"
+b = "18t"
+add = "32.00"
+[[axes.returns]]
+h = "26 tonne rigid"
+f = "a rigid goods vehicle of 26 tonnes gross weight"
+b = "26t"
+add = "44.00"
+[[axes.returns]]
+h = "articulated unit"
+f = "an articulated tractor unit with a 13.6 metre trailer"
+b = "artic"
+add = "55.00"
+
+[[axes.timedzone]]
+h = "Area 1"
+f = "Distribution Area 1, up to 25 road miles from the depot"
+b = "zone 1"
+add = "0.00"
+[[axes.timedzone]]
+h = "Area 2"
+f = "Distribution Area 2, over 25 and up to 50 road miles from the depot"
+b = "zone 2"
+add = "2.00"
+[[axes.timedzone]]
+h = "Area 3"
+f = "Distribution Area 3, over 50 and up to 90 road miles from the depot"
+b = "zone 3"
+add = "4.00"
+[[axes.timedzone]]
+h = "Area 4"
+f = "Distribution Area 4, over 90 and up to 140 road miles from the depot"
+b = "zone 4"
+add = "6.00"
+[[axes.timedzone]]
+h = "Area 5"
+f = "Distribution Area 5, over 140 and up to 200 road miles from the depot"
+b = "zone 5"
+add = "8.00"
+[[axes.timedzone]]
+h = "Area 6"
+f = "Distribution Area 6, over 200 and up to 270 road miles from the depot"
+b = "zone 6"
+add = "10.00"
+[[axes.timedzone]]
+h = "Area 7"
+f = "Distribution Area 7, over 270 and up to 350 road miles from the depot"
+b = "zone 7"
+add = "12.00"
+[[axes.timedzone]]
+h = "Area 8"
+f = "Distribution Area 8, more than 350 road miles from the depot"
+b = "zone 8"
+add = "14.00"
+
+# ---------------------------------------------------------------- price families
+
+[[family]]
+title = "Pallet deliveries"
+axes = ["load", "zone", "dvehicle"]
+heading = "Delivery: {load[h]}, {zone[h]}, {dvehicle[h]}"
+service = "the delivery of {load[f]} to a destination in {zone[f]}, using {dvehicle[f]}"
+billing = "{dvehicle[b]} delivery, {load[b]}, {zone[b]}"
+unit = "pallet"
+base = "31.00"
+detail = "{dvehicle[note]}"
+notes = [
+  "Delivery is to the ground floor only and excludes carrying goods by hand.",
+  "The price covers one attempt on the booked date during normal working hours.",
+  "A signed proof of delivery is returned to the Customer by the next working day.",
+  "Empty pallets are not collected on the same visit unless separately booked.",
+  "The consignment must be ready for unloading as soon as the vehicle arrives.",
+]
+volume = { threshold = "10", off = "2.50" }
+
+[[family]]
+title = "Collections to depot"
+axes = ["load", "zone", "cvehicle"]
+heading = "Collection: {load[h]}, {zone[h]}, {cvehicle[h]}"
+service = "the collection of {load[f]} from premises in {zone[f]}, using {cvehicle[f]}, and its carriage to the depot"
+billing = "{cvehicle[b]} collection, {load[b]}, {zone[b]}"
+unit = "pallet"
+base = "28.50"
+detail = "{cvehicle[note]}"
+notes = [
+  "Collection is made between 08:00 and 17:00 on the booked date.",
+  "The driver signs for the number of wrapped units and not their contents.",
+  "Labels showing the Customer's order reference must be fixed before arrival.",
+  "Goods collected late on a Friday are held at the depot until Monday.",
+]
+volume = { threshold = "8", off = "2.00" }
+
+[[family]]
+title = "Dedicated vehicle journeys"
+axes = ["truck", "zone"]
+heading = "Dedicated {truck[h]} to {zone[h]}"
+service = "a dedicated journey by {truck[f]} carrying only the Customer's goods to a single destination in {zone[f]}"
+billing = "Dedicated {truck[b]}, {zone[b]}"
+unit = "journey"
+base = "96.00"
+notes = [
+  "The price includes one hour for loading and one hour for unloading.",
+  "Additional drops on the same journey must be agreed before the vehicle leaves.",
+  "The return leg to the depot is included in the journey price.",
+  "The vehicle is not shared with goods for any other customer.",
+  "A second driver is supplied where the lawful driving hours require it.",
+]
+volume = { threshold = "5", off = "8.00" }
+
+[[family]]
+title = "Waiting time"
+axes = ["waiting", "point"]
+heading = "Waiting time, {waiting[h]}, {point[h]}"
+service = "waiting beyond the first hour at {point[f]} with {waiting[f]}"
+billing = "Waiting time, {waiting[b]}, {point[b]}"
+unit = "hour"
+base = "32.00"
+detail = "{point[note]}"
+notes = [
+  "Waiting caused by the Supplier's own late arrival is not chargeable.",
+  "Time is recorded to the nearest quarter hour on the driver's sheet.",
+]
+conversion = { other = "day", factor = "9" }
+
+[[family]]
+title = "Timed and weekend deliveries"
+axes = ["window", "timedzone"]
+heading = "Delivery {window[h]}, {timedzone[h]}"
+service = "the supplement, payable on top of the carriage price, for {window[f]} on a delivery to {timedzone[f]}"
+billing = "{window[b]} delivery supplement, {timedzone[b]}"
+unit = "delivery"
+base = "0.00"
+volume = { threshold = "6", off = "3.00" }
+notes = [
+  "The supplement is not payable if the time is missed through the Supplier's fault.",
+  "One supplement covers all pallets delivered to one address at one visit.",
+  "The time must be requested when the booking is placed and confirmed by the Supplier.",
+  "The recipient must be open and able to receive for the whole of the stated period.",
+]
+
+[[family]]
+title = "Storage"
+axes = ["stock", "store", "duration"]
+heading = "Storage of {stock[h]}, {store[h]}, {duration[h]}"
+service = "storing {stock[f]} in {store[f]}, {duration[f]}"
+billing = "{store[b]} storage, {stock[b]}, {duration[b]}"
+unit = "pallet week"
+base = "4.20"
+notes = [
+  "The charge includes the Supplier's insurance of the building but not of the goods.",
+  "Positions are allocated by the Supplier and may be changed without notice.",
+  "Stock is rotated on a first in, first out basis unless the Customer directs otherwise.",
+  "Access for inspection is available on working days between 09:00 and 16:00.",
+  "Receiving and despatch are charged separately under the handling clauses.",
+]
+conversion = { other = "pallet month", factor = "4" }
+
+[[family]]
+title = "Depot handling"
+axes = ["task", "stock"]
+heading = "Handling: {task[h]} a {stock[h]}"
+service = "{task[f]} {stock[f]} at the depot"
+billing = "{task[b]}, {stock[b]}"
+unit = "pallet"
+base = "4.75"
+notes = [
+  "The work is carried out on the working day the instruction is received if given by noon.",
+  "Any damage found during handling is photographed and reported the same day.",
+  "Handling outside depot hours is performed only by prior written agreement.",
+]
+volume = { threshold = "12", off = "0.65" }
+
+[[family]]
+title = "Failed deliveries"
+axes = ["returns", "zone"]
+heading = "Return after failed delivery, {returns[h]}, {zone[h]}"
+service = "returning goods to the depot after a failed delivery by {returns[f]} in {zone[f]}"
+billing = "Failed delivery return, {returns[b]}, {zone[b]}"
+unit = "attempt"
+base = "27.00"
+notes = [
+  "No charge arises where the failure results from an error in the Supplier's records.",
+  "The driver's note and the time of the telephone call are supplied with the invoice.",
+  "Storage of the returned goods is free for two working days.",
+  "A fresh delivery is booked and charged as a new movement.",
+  "The charge is made once for each visit, however many pallets are returned.",
+]
+volume = { threshold = "3", off = "4.00" }
+
+# ---------------------------------------------------------------- amendments
+
+[[amendment]]
+from = 2026-04-01
+intro = "This Amendment No. 1 to the Haulage and Storage Agreement between Skelderwick Haulage and Ostermere Kitchens takes effect on 1 April 2026. It applies to services performed on or after that date. Each clause named below is replaced in full. All other terms are unchanged."
+changes = [
+  { clause = "9.14", by = "1.75" },
+  { clause = "9.2", by = "2.00" },
+  { clause = "10.6", by = "1.50" },
+  { clause = "11.9", by = "9.00" },
+  { clause = "14.5", by = "0.35" },
+  { clause = "15.3", by = "0.40" },
+]
+
+[[amendment]]
+from = 2026-07-01
+intro = "This Amendment No. 2 to the Haulage and Storage Agreement between Skelderwick Haulage and Ostermere Kitchens takes effect on 1 July 2026. It applies to services performed on or after that date. Each clause named below is replaced in full, including any version substituted by an earlier amendment."
+changes = [
+  { clause = "9.14", by = "1.25" },
+  { clause = "9.6", by = "-3.00", drop_volume = true },
+  { clause = "9.30", by = "2.20" },
+  { clause = "11.14", by = "-12.00" },
+  { clause = "12.4", by = "2.50" },
+]
+
+[[amendment]]
+from = 2026-10-01
+intro = "This Amendment No. 3 to the Haulage and Storage Agreement between Skelderwick Haulage and Ostermere Kitchens takes effect on 1 October 2026. It applies to services performed on or after that date. Each clause named below is replaced in full."
+changes = [
+  { clause = "13.7", by = "6.00" },
+  { clause = "16.11", by = "3.50" },
+]
