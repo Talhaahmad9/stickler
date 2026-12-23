@@ -13,6 +13,11 @@ Every invoice line gets exactly one:
 - **needs_review**: a person must decide. It always has a reason and never an
   amount.
 
+## Before the checks
+
+The invoice's supplier and customer must be the contract's, ignoring case and
+extra spaces. Otherwise the invoice is not checked: it is an error.
+
 ## Order of checks
 
 The first one that applies decides.
@@ -21,17 +26,55 @@ The first one that applies decides.
    description, quantity, unit, unit price and service date): needs_review,
    `duplicate`. The first copy is checked normally. The printed amount is
    ignored: a delivery billed twice is suspicious even when the totals differ.
+   Item codes, descriptions and units are compared as under "Items and units":
+   ignoring case and extra spaces, and one final "s" on units. Numbers are
+   compared by value, so 4 equals 4.0.
 2. The contract was not in force on the line's service date: needs_review,
    `no_valid_price`.
 3. No clause covers the line: needs_review, `no_clause`.
-4. The proof does not hold: needs_review, `proof_failed`. Either the quote is not
-   found in the clause, or the unit price, volume threshold, volume price or unit
-   conversion does not appear in that clause's text. This also catches a number
-   the AI made up. For the quote, differences in spacing and line breaks don't
-   count. Any other difference does.
+4. The proof does not hold (see "Proof"): needs_review, `proof_failed`.
 5. The units differ and the clause gives no conversion: needs_review,
    `unit_unclear`.
 6. Otherwise compare the amounts: overcharge or matches.
+
+## Proof
+
+The proof catches a number the AI made up, swapped or left out. It holds only if
+all of these are true:
+
+- The AI names a clause it was shown.
+- The quote is in the clause and starts and ends on whole words and whole
+  numbers: "2.00 per pallet" is not a quote from "USD 32.00 per pallet".
+  Differences in spacing and line breaks don't count. Any other difference does.
+- A price only counts when written in US dollars, with "USD" or "$" directly
+  before the number. The 1 in "1 July" never proves a price.
+- The quote itself has the unit price with the agreed unit next to it, as in
+  "USD 32.00 per pallet".
+- The volume threshold is a number in the clause that is not a dollar amount,
+  with the agreed unit next to it, as in "10 or more pallets".
+- The conversion factor is a number that is not a dollar amount, with the agreed
+  unit next to it, and the other unit is a whole word in the same sentence, as in
+  "One day is 8 hours".
+- The volume price is a dollar amount in the clause and is lower than the unit
+  price.
+- Every dollar amount in the clause is either the unit price or the volume price.
+  A clause with other dollar amounts goes to a person.
+
+**Next to** means: in the same sentence, the unit follows the number with at most
+two other words between them, and none of those words contains a digit. So "USD
+32.00 per 100 pallets" does not prove a price per pallet. Units are compared as
+under "Items and units". A full stop inside a number does not end a sentence.
+
+Only numbers written in digits count: "ten pallets" doesn't prove 10. Numbers are
+compared by value, so "USD 1,250.00" proves 1250. "32 000", "32,00" and ".50"
+prove nothing.
+
+## What a needs_review result shows
+
+- `unit_unclear` shows the clause and the quote.
+- `proof_failed` shows only the clause. An unproven quote is never shown.
+- A clause the AI wasn't shown is never named.
+- The other reasons show neither.
 
 ## Dates and clauses
 
@@ -41,12 +84,16 @@ The first one that applies decides.
 - An amendment replaces the whole clause it names ("Clause 3.1 is replaced by:
   ..."), from its start date. Anything it doesn't repeat ends, including a volume
   price.
+- A replaced clause never comes back, even if the clause that replaced it has
+  ended.
 - Code, not the AI, picks the version of a clause by date. The AI is only shown
   clauses valid on the line's service date.
 - One result uses one clause.
 
 ## Items and units
 
+- An invoice line needs an item code or a description. A line where both are
+  blank is refused.
 - Two lines are for the same item when their item codes match. If both codes are
   blank, their descriptions must match. Ignore case and extra spaces.
 - Units are compared ignoring case, extra spaces and one final "s", so "Pallets"
@@ -67,6 +114,13 @@ The first one that applies decides.
   line for that item, whatever the service dates. Repeated lines from check 1
   don't count. The volume price then applies to every unit, not only the units
   above the threshold.
+- If another line for the same item has a unit that can't be converted, leave it
+  out of the total. If the total still reaches the threshold, use the volume
+  price. If it doesn't, the missing line could change the answer, so the line
+  being checked is needs_review, `unit_unclear`. This only matters when the
+  clause has a volume price.
+- Other lines in a volume total are converted with the conversion in the clause
+  of the line being checked.
 
 ## Mistake types
 

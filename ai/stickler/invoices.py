@@ -19,6 +19,12 @@ class InvoiceLine(Record):
     printed_amount: LineAmount
     service_date: date | None = None
 
+    @model_validator(mode="after")
+    def names_what_was_billed(self) -> Self:
+        if not (self.item_code.strip() or self.description.strip()):
+            raise ValueError("a line needs an item code or a description")
+        return self
+
 
 class Invoice(Record):
     invoice_number: Text
