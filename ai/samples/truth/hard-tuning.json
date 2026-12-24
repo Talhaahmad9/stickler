@@ -2,336 +2,176 @@
  "lines": [
   {
    "id": "HT01",
-   "contract_id": "SH-OK",
-   "service_date": "2026-05-12",
-   "description": "Full plt tail lift drop, z4",
-   "unit": "pallet",
    "clause_id": "SH-OK/A1.1"
   },
   {
    "id": "HT02",
-   "contract_id": "SH-OK",
-   "service_date": "2026-02-18",
-   "description": "Moffett pickup, whole pallet, area 2",
-   "unit": "pallet",
    "clause_id": "SH-OK/10.6"
   },
   {
    "id": "HT03",
-   "contract_id": "SH-OK",
-   "service_date": "2026-08-04",
-   "description": "Exclusive LWB van, 240 mile drop",
-   "unit": "journey",
    "clause_id": "SH-OK/A2.4"
   },
   {
    "id": "HT04",
-   "contract_id": "SH-OK",
-   "service_date": "2026-03-09",
-   "description": "Racking rent, steel stillage, 6 months",
-   "unit": "pallet week",
    "clause_id": "SH-OK/14.22"
   },
   {
    "id": "HT05",
-   "contract_id": "SH-OK",
-   "service_date": "2026-06-02",
-   "description": "Artic held at drop-off, extra hrs",
-   "unit": "hour",
    "clause_id": "SH-OK/12.12"
   },
   {
    "id": "HT06",
-   "contract_id": "SH-OK",
-   "service_date": "2026-09-15",
-   "description": "2-man inside drop, half plt, z5",
-   "unit": "pallet",
    "clause_id": "SH-OK/9.52"
   },
   {
    "id": "HT07",
-   "contract_id": "SH-OK",
-   "service_date": "2026-04-22",
-   "description": "Re-shrinkwrap stone crate in warehouse",
-   "unit": "pallet",
    "clause_id": "SH-OK/15.15"
   },
   {
    "id": "HT08",
-   "contract_id": "SH-OK",
-   "service_date": "2026-07-30",
-   "description": "Abortive drop, 18-tonner back, A7",
-   "unit": "attempt",
    "clause_id": "SH-OK/16.31"
   },
   {
    "id": "HT09",
-   "contract_id": "SH-OK",
-   "service_date": "2026-05-27",
-   "description": "12-tonner sole-use run, area 3",
-   "unit": "journey",
    "clause_id": null,
    "closest_clause_id": "SH-OK/11.19",
    "why_not": "No 12 tonne vehicle is priced: dedicated journeys go from 7.5 to 18 tonnes."
   },
   {
    "id": "HT10",
-   "contract_id": "SH-OK",
-   "service_date": "2026-08-06",
-   "description": "Crew of two pickup, full plt, z2",
-   "unit": "pallet",
    "clause_id": null,
    "closest_clause_id": "SH-OK/10.5",
    "why_not": "Two person crews are priced for deliveries only, never for collections."
   },
   {
    "id": "HT11",
-   "contract_id": "QB-OK",
-   "service_date": "2026-06-10",
-   "description": "Red-core fire board 6mm sheet",
-   "unit": "sheet",
    "clause_id": "QB-OK/A1.1"
   },
   {
    "id": "HT12",
-   "contract_id": "QB-OK",
-   "service_date": "2026-08-25",
-   "description": "Porcelain MFC, 25 thick",
-   "unit": "sheet",
    "clause_id": "QB-OK/11-06"
   },
   {
    "id": "HT13",
-   "contract_id": "QB-OK",
-   "service_date": "2026-07-03",
-   "description": "Chipboard-core lam top, 2m x 600",
-   "unit": "worktop",
    "clause_id": "QB-OK/A1.6"
   },
   {
    "id": "HT14",
-   "contract_id": "QB-OK",
-   "service_date": "2026-02-11",
-   "description": "Colour-match ABS lipping 1.0 x 28",
-   "unit": "metre",
    "clause_id": "QB-OK/14-05"
   },
   {
    "id": "HT15",
-   "contract_id": "QB-OK",
-   "service_date": "2026-10-06",
-   "description": "35mm cup bore in 12mm",
-   "unit": "hole",
    "clause_id": "QB-OK/A2.4"
   },
   {
    "id": "HT16",
-   "contract_id": "QB-OK",
-   "service_date": "2026-04-28",
-   "description": "18mm ply sheet, oak veneer faces",
-   "unit": "sheet",
    "clause_id": "QB-OK/12-29"
   },
   {
    "id": "HT17",
-   "contract_id": "QB-OK",
-   "service_date": "2026-03-24",
-   "description": "45° saw cut through 22mm",
-   "unit": "cut",
    "clause_id": "QB-OK/15-22"
   },
   {
    "id": "HT18",
-   "contract_id": "QB-OK",
-   "service_date": "2026-09-30",
-   "description": "Fit 2mm edge tape to 25mm panel",
-   "unit": "metre",
    "clause_id": "QB-OK/16-23"
   },
   {
    "id": "HT19",
-   "contract_id": "QB-OK",
-   "service_date": "2026-05-14",
-   "description": "Oak MFC panel 22mm thick",
-   "unit": "sheet",
    "clause_id": null,
    "closest_clause_id": "QB-OK/11-15",
    "why_not": "Faced chipboard is priced at 15, 18 and 25 mm only, not 22 mm."
   },
   {
    "id": "HT20",
-   "contract_id": "QB-OK",
-   "service_date": "2026-03-11",
-   "description": "Marine ply 18mm sheet",
-   "unit": "sheet",
    "clause_id": null,
    "closest_clause_id": "QB-OK/12-05",
    "why_not": "Plywood is priced as birch, poplar, hardwood faced or oak faced, not marine."
   },
   {
    "id": "HT21",
-   "contract_id": "TF-OK",
-   "service_date": "2026-04-07",
-   "description": "Damped corner hinge 45°, full o/lay",
-   "unit": "hinge",
    "clause_id": "TF-OK/A1.1"
   },
   {
    "id": "HT22",
-   "contract_id": "TF-OK",
-   "service_date": "2026-05-20",
-   "description": "Aged brass D-pull, 160 fixing",
-   "unit": "handle",
    "clause_id": "TF-OK/A1.3"
   },
   {
    "id": "HT23",
-   "contract_id": "TF-OK",
-   "service_date": "2026-07-08",
-   "description": "3/4 pull drawer slides 400, 45kg",
-   "unit": "pair",
    "clause_id": "TF-OK/A2.2"
   },
   {
    "id": "HT24",
-   "contract_id": "TF-OK",
-   "service_date": "2026-10-21",
-   "description": "Black plastic foot, 150 tall",
-   "unit": "leg",
    "clause_id": "TF-OK/7.1.3"
   },
   {
    "id": "HT25",
-   "contract_id": "TF-OK",
-   "service_date": "2026-02-25",
-   "description": "Cam-adjust hinge baseplate, 2 spacer",
-   "unit": "plate",
    "clause_id": "TF-OK/3.3.2"
   },
   {
    "id": "HT26",
-   "contract_id": "TF-OK",
-   "service_date": "2026-08-12",
-   "description": "4x16 wide-flange back panel screws",
-   "unit": "screw",
    "clause_id": "TF-OK/6.3.18"
   },
   {
    "id": "HT27",
-   "contract_id": "TF-OK",
-   "service_date": "2026-09-02",
-   "description": "Heavy larder slides 550 full pull 70kg",
-   "unit": "pair",
    "clause_id": "TF-OK/4.1.23"
   },
   {
    "id": "HT28",
-   "contract_id": "TF-OK",
-   "service_date": "2026-06-30",
-   "description": "Shell pull matte black 96 ctrs",
-   "unit": "handle",
    "clause_id": "TF-OK/5.3.3"
   },
   {
    "id": "HT29",
-   "contract_id": "TF-OK",
-   "service_date": "2026-03-18",
-   "description": "135° soft-shut hinge, full cover",
-   "unit": "hinge",
    "clause_id": null,
    "closest_clause_id": "TF-OK/2.4.1",
    "why_not": "No 135 degree hinge is priced: the angles are 45, 95, 110, 155 and 170."
   },
   {
    "id": "HT30",
-   "contract_id": "TF-OK",
-   "service_date": "2026-10-14",
-   "description": "Full pull slides 650mm, 45kg",
-   "unit": "pair",
    "clause_id": null,
    "closest_clause_id": "TF-OK/4.1.16",
    "why_not": "Runners stop at 600 mm long."
   },
   {
    "id": "HT31",
-   "contract_id": "RW-OK",
-   "service_date": "2026-05-11",
-   "description": "Lockable 16 yarder, general waste, 30mi",
-   "unit": "skip",
    "clause_id": "RW-OK/A1.1"
   },
   {
    "id": "HT32",
-   "contract_id": "RW-OK",
-   "service_date": "2026-03-19",
-   "description": "Timber-only 6-yarder, within 20 miles",
-   "unit": "skip",
    "clause_id": "RW-OK/J21"
   },
   {
    "id": "HT33",
-   "contract_id": "RW-OK",
-   "service_date": "2026-08-10",
-   "description": "Wkly wheelie 240, OCC packaging",
-   "unit": "lift",
    "clause_id": "RW-OK/A2.2"
   },
   {
    "id": "HT34",
-   "contract_id": "RW-OK",
-   "service_date": "2026-06-04",
-   "description": "Timber sort at yard, <10% other",
-   "unit": "tonne",
    "clause_id": "RW-OK/A1.4"
   },
   {
    "id": "HT35",
-   "contract_id": "RW-OK",
-   "service_date": "2026-07-18",
-   "description": "3 lads + grab wagon, Saturday",
-   "unit": "hour",
    "clause_id": "RW-OK/M23"
   },
   {
    "id": "HT36",
-   "contract_id": "RW-OK",
-   "service_date": "2026-09-29",
-   "description": "Call-off 1100 eurobin empty, ferrous",
-   "unit": "lift",
    "clause_id": "RW-OK/K135"
   },
   {
    "id": "HT37",
-   "contract_id": "RW-OK",
-   "service_date": "2026-10-13",
-   "description": "8-yarder overstay week, beyond 20 miles",
-   "unit": "container week",
    "clause_id": "RW-OK/N10"
   },
   {
    "id": "HT38",
-   "contract_id": "RW-OK",
-   "service_date": "2026-02-09",
-   "description": "Gyproc re-sort, over 10% muck in",
-   "unit": "tonne",
    "clause_id": "RW-OK/L21"
   },
   {
    "id": "HT39",
-   "contract_id": "RW-OK",
-   "service_date": "2026-04-02",
-   "description": "10yd builders skip, timber, near site",
-   "unit": "skip",
    "clause_id": null,
    "closest_clause_id": "RW-OK/J23",
    "why_not": "No 10 cubic yard skip is priced: sizes go from 8 to 12."
   },
   {
    "id": "HT40",
-   "contract_id": "RW-OK",
-   "service_date": "2026-06-23",
-   "description": "240L glass bin every other week",
-   "unit": "lift",
    "clause_id": null,
    "closest_clause_id": "RW-OK/K26",
    "why_not": "Glass is not a priced waste stream."

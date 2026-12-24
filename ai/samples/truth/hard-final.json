@@ -2,336 +2,176 @@
  "lines": [
   {
    "id": "HF01",
-   "contract_id": "SH-OK",
-   "service_date": "2026-10-20",
-   "description": "Early-bird surcharge, by 9am, area 7",
-   "unit": "delivery",
    "clause_id": "SH-OK/A3.1"
   },
   {
    "id": "HF02",
-   "contract_id": "SH-OK",
-   "service_date": "2026-09-08",
-   "description": "LWB refused load brought home, zone 3",
-   "unit": "attempt",
    "clause_id": "SH-OK/16.11"
   },
   {
    "id": "HF03",
-   "contract_id": "SH-OK",
-   "service_date": "2026-07-14",
-   "description": "Tail-lift drop, 1 whole plt, Z2",
-   "unit": "pallet",
    "clause_id": "SH-OK/A2.2"
   },
   {
    "id": "HF04",
-   "contract_id": "SH-OK",
-   "service_date": "2026-03-17",
-   "description": "Goods-in, worktop-length pallet",
-   "unit": "pallet",
    "clause_id": "SH-OK/15.3"
   },
   {
    "id": "HF05",
-   "contract_id": "SH-OK",
-   "service_date": "2026-05-06",
-   "description": "Dehumidified room, std plt, 5 wks",
-   "unit": "pallet week",
    "clause_id": "SH-OK/A1.5"
   },
   {
    "id": "HF06",
-   "contract_id": "SH-OK",
-   "service_date": "2026-11-11",
-   "description": "Demurrage at pickup, 26-tonner",
-   "unit": "hour",
    "clause_id": "SH-OK/12.9"
   },
   {
    "id": "HF07",
-   "contract_id": "SH-OK",
-   "service_date": "2026-02-03",
-   "description": "Tautliner uplift, half plt, Z6",
-   "unit": "pallet",
    "clause_id": "SH-OK/10.40"
   },
   {
    "id": "HF08",
-   "contract_id": "SH-OK",
-   "service_date": "2026-08-19",
-   "description": "Booked 2hr window fee, zone 4",
-   "unit": "delivery",
    "clause_id": "SH-OK/13.28"
   },
   {
    "id": "HF09",
-   "contract_id": "SH-OK",
-   "service_date": "2026-04-16",
-   "description": "Tail-lift drop, quarter pallet, z3",
-   "unit": "pallet",
    "clause_id": null,
    "closest_clause_id": "SH-OK/9.42",
    "why_not": "No quarter pallet is priced: the loads are full, half and long."
   },
   {
    "id": "HF10",
-   "contract_id": "SH-OK",
-   "service_date": "2026-09-12",
-   "description": "Saturday pick-up premium, area 2",
-   "unit": "delivery",
    "clause_id": null,
    "closest_clause_id": "SH-OK/13.34",
    "why_not": "The Saturday supplement is for deliveries, not collections."
   },
   {
    "id": "HF11",
-   "contract_id": "QB-OK",
-   "service_date": "2026-04-14",
-   "description": "Plain rip cut, 25mm stock",
-   "unit": "cut",
    "clause_id": "QB-OK/15-07"
   },
   {
    "id": "HF12",
-   "contract_id": "QB-OK",
-   "service_date": "2026-09-17",
-   "description": "Back-panel slot routed, 6mm",
-   "unit": "metre",
    "clause_id": "QB-OK/A2.5"
   },
   {
    "id": "HF13",
-   "contract_id": "QB-OK",
-   "service_date": "2026-05-19",
-   "description": "Lightweight poplar sheet, 9mm",
-   "unit": "sheet",
    "clause_id": "QB-OK/A1.5"
   },
   {
    "id": "HF14",
-   "contract_id": "QB-OK",
-   "service_date": "2026-06-23",
-   "description": "FR fibreboard 25mm, red centre",
-   "unit": "sheet",
    "clause_id": "QB-OK/10-23"
   },
   {
    "id": "HF15",
-   "contract_id": "QB-OK",
-   "service_date": "2026-01-27",
-   "description": "P5 raw chip sheet 22mm",
-   "unit": "sheet",
    "clause_id": "QB-OK/10-38"
   },
   {
    "id": "HF16",
-   "contract_id": "QB-OK",
-   "service_date": "2026-08-05",
-   "description": "Engineered stone island top 3m x 900",
-   "unit": "worktop",
    "clause_id": "QB-OK/13-44"
   },
   {
    "id": "HF17",
-   "contract_id": "QB-OK",
-   "service_date": "2026-03-05",
-   "description": "8mm peg holes in 18mm parts",
-   "unit": "hole",
    "clause_id": "QB-OK/17-21"
   },
   {
    "id": "HF18",
-   "contract_id": "QB-OK",
-   "service_date": "2026-11-24",
-   "description": "Finger-pull rout, 22mm drawer fronts",
-   "unit": "metre",
    "clause_id": "QB-OK/18-22"
   },
   {
    "id": "HF19",
-   "contract_id": "QB-OK",
-   "service_date": "2026-06-09",
-   "description": "Quartz slab 600 deep, 3.6m run",
-   "unit": "worktop",
    "clause_id": null,
    "closest_clause_id": "QB-OK/13-38",
    "why_not": "Worktops are priced at 2, 3 and 4.1 m long, not 3.6 m."
   },
   {
    "id": "HF20",
-   "contract_id": "QB-OK",
-   "service_date": "2026-10-08",
-   "description": "PVC lipping 38 x 2mm",
-   "unit": "metre",
    "clause_id": null,
    "closest_clause_id": "QB-OK/14-24",
    "why_not": "No 38 mm edging is priced: widths are 22, 28, 33, 45 and 54."
   },
   {
    "id": "HF21",
-   "contract_id": "TF-OK",
-   "service_date": "2026-02-16",
-   "description": "C/sunk chipboard screws 3 x 20",
-   "unit": "screw",
    "clause_id": "TF-OK/6.1.3"
   },
   {
    "id": "HF22",
-   "contract_id": "TF-OK",
-   "service_date": "2026-07-21",
-   "description": "Sprung no-damper 110° hinge, full cover",
-   "unit": "hinge",
    "clause_id": "TF-OK/A2.3"
   },
   {
    "id": "HF23",
-   "contract_id": "TF-OK",
-   "service_date": "2026-11-10",
-   "description": "Brushed stainless lip pull, 128 ctrs",
-   "unit": "handle",
    "clause_id": "TF-OK/A3.2"
   },
   {
    "id": "HF24",
-   "contract_id": "TF-OK",
-   "service_date": "2026-05-05",
-   "description": "Panhead 3mm dia, 60 long",
-   "unit": "screw",
    "clause_id": "TF-OK/6.2.8"
   },
   {
    "id": "HF25",
-   "contract_id": "TF-OK",
-   "service_date": "2026-01-20",
-   "description": "Short 270 slides, full-travel, 45kg pair",
-   "unit": "pair",
    "clause_id": "TF-OK/4.1.9"
   },
   {
    "id": "HF26",
-   "contract_id": "TF-OK",
-   "service_date": "2026-08-27",
-   "description": "Wide-angle 170 inset hinge, damped",
-   "unit": "hinge",
    "clause_id": "TF-OK/2.5.5"
   },
   {
    "id": "HF27",
-   "contract_id": "TF-OK",
-   "service_date": "2026-04-30",
-   "description": "Pre-dowelled mounting base, 6mm lift",
-   "unit": "plate",
    "clause_id": "TF-OK/3.2.4"
   },
   {
    "id": "HF28",
-   "contract_id": "TF-OK",
-   "service_date": "2026-09-23",
-   "description": "Reinforced worktop support foot 125",
-   "unit": "leg",
    "clause_id": "TF-OK/7.3.2"
   },
   {
    "id": "HF29",
-   "contract_id": "TF-OK",
-   "service_date": "2026-06-03",
-   "description": "D handle, 256 centres, chrome",
-   "unit": "handle",
    "clause_id": null,
    "closest_clause_id": "TF-OK/5.2.27",
    "why_not": "No 256 mm centres are priced: they are 96, 128, 160, 192, 224 and 320."
   },
   {
    "id": "HF30",
-   "contract_id": "TF-OK",
-   "service_date": "2026-03-26",
-   "description": "Countersunk screws 6.0 x 40",
-   "unit": "screw",
    "clause_id": null,
    "closest_clause_id": "TF-OK/6.1.30",
    "why_not": "Screws stop at 5.0 mm in diameter."
   },
   {
    "id": "HF31",
-   "contract_id": "RW-OK",
-   "service_date": "2026-03-30",
-   "description": "MDF offcuts wheelie 140, 2-weekly",
-   "unit": "lift",
    "clause_id": "RW-OK/K8"
   },
   {
    "id": "HF32",
-   "contract_id": "RW-OK",
-   "service_date": "2026-08-24",
-   "description": "Polythene wrap, 240 bin, alt weeks",
-   "unit": "lift",
    "clause_id": "RW-OK/A2.3"
   },
   {
    "id": "HF33",
-   "contract_id": "RW-OK",
-   "service_date": "2026-06-16",
-   "description": "3-yarder kept extra week, 25mi site",
-   "unit": "container week",
    "clause_id": "RW-OK/N4"
   },
   {
    "id": "HF34",
-   "contract_id": "RW-OK",
-   "service_date": "2026-05-25",
-   "description": "Solo operative, cage tipper, bank hol",
-   "unit": "hour",
    "clause_id": "RW-OK/A1.5"
   },
   {
    "id": "HF35",
-   "contract_id": "RW-OK",
-   "service_date": "2026-04-08",
-   "description": "4yd hardcore skip, 8 miles out",
-   "unit": "skip",
    "clause_id": "RW-OK/J75"
   },
   {
    "id": "HF36",
-   "contract_id": "RW-OK",
-   "service_date": "2026-09-07",
-   "description": "General waste 660 wheelie, every week",
-   "unit": "lift",
    "clause_id": "RW-OK/K73"
   },
   {
    "id": "HF37",
-   "contract_id": "RW-OK",
-   "service_date": "2026-07-07",
-   "description": "Cardboard sort, uncontaminated",
-   "unit": "tonne",
    "clause_id": "RW-OK/L10"
   },
   {
    "id": "HF38",
-   "contract_id": "RW-OK",
-   "service_date": "2026-10-28",
-   "description": "4-man gang with 7.5t box, midweek",
-   "unit": "hour",
    "clause_id": "RW-OK/M34"
   },
   {
    "id": "HF39",
-   "contract_id": "RW-OK",
-   "service_date": "2026-02-24",
-   "description": "500L cardboard bin, weekly",
-   "unit": "lift",
    "clause_id": null,
    "closest_clause_id": "RW-OK/K58",
    "why_not": "No 500 litre bin is priced: sizes go from 360 to 660."
   },
   {
    "id": "HF40",
-   "contract_id": "RW-OK",
-   "service_date": "2026-11-18",
-   "description": "Five-man clearance, box wagon, weekday",
-   "unit": "hour",
    "clause_id": null,
    "closest_clause_id": "RW-OK/M34",
    "why_not": "Crews are priced for one to four people, not five."

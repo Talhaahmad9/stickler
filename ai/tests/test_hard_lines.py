@@ -12,13 +12,30 @@ from stickler.matching import same_text
 
 
 def load(name: str, key: str) -> list[dict[str, Any]]:
-    path = SAMPLES / "truth" / f"{name}.json"
+    path = SAMPLES / f"{name}.json"
     entries: list[dict[str, Any]] = json.loads(path.read_text(encoding="utf-8"))[key]
     return entries
 
 
-HARD = {name: load(f"hard-{name}", "lines") for name in ("tuning", "final")}
+ASKED = {"id", "contract_id", "service_date", "description", "unit"}
+ANSWERED = {"id", "clause_id", "closest_clause_id", "why_not"}
+
+
+QUESTIONS = {n: load(f"hard-lines/{n}", "lines") for n in ("tuning", "final")}
+ANSWERS = {n: load(f"truth/hard-{n}", "lines") for n in ("tuning", "final")}
+HARD = {
+    name: [q | a for q, a in zip(QUESTIONS[name], ANSWERS[name], strict=True)]
+    for name in QUESTIONS
+}
 LINES = [line for lines in HARD.values() for line in lines]
+
+
+def test_the_questions_hold_no_answers() -> None:
+    for name in ("tuning", "final"):
+        asked, answered = QUESTIONS[name], ANSWERS[name]
+        assert all(set(line) == ASKED for line in asked), name
+        assert all({"id", "clause_id"} <= set(a) <= ANSWERED for a in answered), name
+        assert [x["id"] for x in asked] == [x["id"] for x in answered], name
 
 
 def test_each_file_has_the_agreed_mix() -> None:
@@ -70,7 +87,7 @@ def test_no_description_repeats_an_invoice_or_the_other_file() -> None:
     printed = [
         line["description"]
         for name in ("tuning", "final")
-        for entry in load(name, "invoices")
+        for entry in load(f"truth/{name}", "invoices")
         for line in entry["invoice"]["lines"]
     ]
     printed += [r["billing_name"] for r in PRICES]

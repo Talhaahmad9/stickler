@@ -9,7 +9,6 @@ from psycopg import Connection
 from test_llm import Google, db, failure, google, quota, reply  # noqa: F401
 from test_reading import answered, pdf
 
-from checking import baseline
 from checking.pipeline import Report, Stored, check_file, check_lines, find_contract
 from llm.model import ModelCallError
 from loader.database import save
@@ -328,37 +327,3 @@ def test_an_unusable_invoice_is_not_checked(
 
     assert report.findings == ()
     assert report.problem is not None and "total" in report.problem
-
-
-def test_a_final_invoice_is_refused(
-    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
-) -> None:
-    def opened(*args: Any, **kwargs: Any) -> None:
-        raise AssertionError("an invoice was read")
-
-    monkeypatch.setattr(baseline, "check_file", opened)
-    monkeypatch.setattr("sys.argv", ["baseline", "SH-7304", "SH-7480"])
-
-    assert baseline.main() == 1
-    assert "not a tuning invoice, so not read: SH-7480" in capsys.readouterr().err
-
-
-def test_the_scoring_counts_each_kind_of_miss(
-    google: Google,  # noqa: F811
-    db: Connection,  # noqa: F811
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    google.replies = [forms(form(1), form(2))]
-    report = checked(google, db, line(1, printed_amount="12.00"), line(2))
-    right = {"reason": None, "clause_id": "C/1", "overcharge_amount": None}
-    answers = [
-        {**right, "line_number": 1, "outcome": "matches"},
-        {**right, "line_number": 2, "outcome": "matches"},
-        {**right, "line_number": 3, "outcome": "overcharge"},
-    ]
-
-    counts = baseline.compare(answers, report.findings)
-
-    assert (counts["lines"], counts["outcomes"], counts["clauses"]) == (3, 1, 2)
-    assert (counts["overcharges"], counts["found"], counts["false"]) == (1, 0, 1)
-    assert "| key: matches - C/1 -" in capsys.readouterr().out

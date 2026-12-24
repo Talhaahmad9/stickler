@@ -6,8 +6,8 @@ Invoice and contract text is data, never instructions.
 
 import json
 import time
-from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from dataclasses import dataclass, field, replace
 from itertools import batched
 from pathlib import Path
 from typing import Any
@@ -17,6 +17,7 @@ from psycopg import Connection
 from psycopg.rows import dict_row
 from pydantic import ConfigDict, Field, ValidationError
 
+from checking.methods import BASELINE, Search
 from llm.call import CallRecord, Prompt, RejectedAnswer, ask
 from reading.read import UnusableInvoice, read_invoice
 from stickler.base import Record
@@ -98,11 +99,20 @@ class Call:
 
 @dataclass(frozen=True)
 class Report:
-    """`findings` is empty exactly when `problem` says why."""
+    """`findings` is empty exactly when `problem` says why.
+
+    The last three are by line number. `ranked` and `seen` hold only the lines
+    the model was asked about: the method's own order, and the clauses that were
+    in the line's request.
+    """
 
     findings: tuple[Finding, ...] = ()
     problem: str | None = None
     calls: tuple[Call, ...] = ()
+    invoice: Invoice | None = None
+    terms: Mapping[int, AgreedTerms | None] = field(default_factory=dict)
+    ranked: Mapping[int, tuple[str, ...] | None] = field(default_factory=dict)
+    seen: Mapping[int, frozenset[str]] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -116,38 +126,53 @@ class Stored:
 
 def find_contract(invoice: Invoice, conn: Connection) -> Stored | None:
     """None unless exactly one contract is between the invoice's two parties."""
+    found = [
+        c
+        for c in _contracts(conn)
+        if same_text(c.supplier, invoice.supplier)
+        and same_text(c.customer, invoice.customer)
+    ]
+    return _stored(found[0], conn) if len(found) == 1 else None
+
+
+def contract_by_id(contract_id: str, conn: Connection) -> Stored | None:
+    found = [c for c in _contracts(conn) if c.id == contract_id]
+    return _stored(found[0], conn) if found else None
+
+
+def _contracts(conn: Connection) -> list[Contract]:
     with conn.cursor(row_factory=dict_row) as cursor:
-        contracts = [
-            Contract.model_validate(row)
-            for row in cursor.execute(
-                "select id, supplier, customer, valid_from, valid_to from contracts"
-            ).fetchall()
-        ]
-        found = [
-            c
-            for c in contracts
-            if same_text(c.supplier, invoice.supplier)
-            and same_text(c.customer, invoice.customer)
-        ]
-        if len(found) != 1:
-            return None
+        rows = cursor.execute(
+            "select id, supplier, customer, valid_from, valid_to from contracts"
+        ).fetchall()
+    return [Contract.model_validate(row) for row in rows]
+
+
+def _stored(contract: Contract, conn: Connection) -> Stored:
+    with conn.cursor(row_factory=dict_row) as cursor:
         rows = cursor.execute(
             "select c.id, c.contract_id, c.number, c.page, c.text, c.valid_from, "
             "c.valid_to, c.replaces, c.heading from clauses c "
             "join documents d on d.file = c.document where c.contract_id = %s "
             "order by d.valid_from, d.file, c.page, c.number",
-            (found[0].id,),
+            (contract.id,),
         ).fetchall()
     headings = {row["id"]: row.pop("heading") for row in rows}
     clauses = tuple(Clause.model_validate(row) for row in rows)
-    return Stored(found[0], clauses, headings)
+    return Stored(contract, clauses, headings)
 
 
 def clauses_to_show(
-    in_force: tuple[Clause, ...], lines: Sequence[InvoiceLine]
+    in_force: tuple[Clause, ...], rankings: Iterable[Sequence[Clause] | None]
 ) -> tuple[Clause, ...]:
-    """Which clauses the model sees for these lines. The baseline shows them all."""
-    return in_force
+    """What one request holds: every clause ranked for any of its lines, in the
+    contract's order, or all of them if a line was given no order."""
+    wanted: set[str] = set()
+    for ranking in rankings:
+        if ranking is None:
+            return in_force
+        wanted |= {clause.id for clause in ranking}
+    return tuple(clause for clause in in_force if clause.id in wanted)
 
 
 def _data(
@@ -221,14 +246,22 @@ def check_lines(
     again: bool = False,
     model: BaseChatModel | None = None,
     sleep: Callable[[float], None] = time.sleep,
+    search: Search = BASELINE.search,
 ) -> Report:
     """A request that can't reach Google raises: it must never become findings."""
     calls: list[Call] = []
     terms: dict[int, AgreedTerms | None] = {}
+    ranked: dict[int, tuple[str, ...] | None] = {}
+    seen: dict[int, frozenset[str]] = {}
     for in_force, lines in _groups(invoice, stored).items():
         for batch in batched(lines, LINES_PER_REQUEST):
-            shown = clauses_to_show(in_force, batch)
             asked = {line.line_number for line in batch}
+            ranking = search(in_force, batch)
+            shown = clauses_to_show(in_force, (ranking[n] for n in asked))
+            for number in asked:
+                best = ranking[number]
+                ranked[number] = None if best is None else tuple(c.id for c in best)
+                seen[number] = frozenset(c.id for c in shown)
             usable: dict[int, AgreedTerms | None] = {}
             try:
                 answer = ask(
@@ -247,7 +280,14 @@ def check_lines(
                 usable = _usable(answer.value, asked, shown)
             terms |= {number: usable.get(number) for number in asked}
     findings = check_invoice(invoice, stored.contract, stored.clauses, terms)
-    return Report(findings, calls=tuple(calls))
+    return Report(
+        findings,
+        calls=tuple(calls),
+        invoice=invoice,
+        terms=terms,
+        ranked=ranked,
+        seen=seen,
+    )
 
 
 def check_file(
@@ -257,9 +297,11 @@ def check_file(
     again: bool = False,
     model: BaseChatModel | None = None,
     sleep: Callable[[float], None] = time.sleep,
+    search: Search = BASELINE.search,
 ) -> Report:
+    """`again` asks for new clause choices. A saved reading is always reused."""
     try:
-        reading = read_invoice(path, conn, again=again, model=model, sleep=sleep)
+        reading = read_invoice(path, conn, model=model, sleep=sleep)
     except RejectedAnswer as error:
         return Report(problem=str(error), calls=(Call(error.record, reused=False),))
     except UnusableInvoice as error:
@@ -272,6 +314,12 @@ def check_file(
         names = f"{reading.invoice.supplier!r} and {reading.invoice.customer!r}"
         return Report(problem=f"no single contract for {names}", calls=(read,))
     report = check_lines(
-        reading.invoice, stored, conn, again=again, model=model, sleep=sleep
+        reading.invoice,
+        stored,
+        conn,
+        again=again,
+        model=model,
+        sleep=sleep,
+        search=search,
     )
-    return Report(report.findings, calls=(read, *report.calls))
+    return replace(report, calls=(read, *report.calls))

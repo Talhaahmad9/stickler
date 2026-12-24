@@ -59,6 +59,7 @@ class TokenBudget:
     def __init__(self) -> None:
         self.sent: deque[tuple[float, int]] = deque()
         self.requests = 0  # every request sent, whether or not it got a reply
+        self.waited = 0.0  # seconds spent waiting for the free limits
 
     def spend(self, tokens: int, sleep: Callable[[float], None]) -> None:
         """Waits until the request fits under the limit, then counts it."""
@@ -76,6 +77,7 @@ class TokenBudget:
             wait = stamp + 60 - now
         if wait:
             sleep(wait)
+            self.waited += wait
         self.sent.append((time.monotonic(), tokens))
         self.requests += 1
 
@@ -97,12 +99,15 @@ def send(
     attempt = 0
     while True:
         attempt += 1
+        queued = time.monotonic()
         LIMITER.acquire()
+        BUDGET.waited += time.monotonic() - queued
         BUDGET.spend(tokens, sleep)
         started = time.monotonic()
         try:
             reply = request()
         except Exception as error:  # noqa: BLE001 - classified, never swallowed
+            limited = isinstance(error, GoogleRateLimitError)
             if isinstance(error, GoogleRateLimitError):
                 asked = _wait_for_rate_limit(error)
                 wait, rate_limited = None if rate_limited else asked, True
@@ -112,7 +117,10 @@ def send(
             if wait is None or attempt >= tries:
                 times = "once" if attempt == 1 else f"{attempt} times"
                 raise ModelCallError(f"failed {times}: {_describe(error)}") from None
+            print(f"sending again in {wait:.0f} s: {_describe(error)}", flush=True)
             sleep(wait)
+            if limited:
+                BUDGET.waited += wait
         else:
             return reply, round((time.monotonic() - started) * 1000)
 

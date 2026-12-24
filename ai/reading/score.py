@@ -157,14 +157,23 @@ def score(conn: psycopg.Connection, numbers: Sequence[str], again: bool) -> None
 
 
 def run(work: Callable[[psycopg.Connection, list[str], bool], None]) -> int:
-    """A scoring command: invoice numbers and --again, with no secret in errors."""
-    url = os.environ.get(SETTING, "")
+    """A scoring command: invoice numbers and --again."""
     numbers = [arg for arg in sys.argv[1:] if arg != "--again"]
     try:
         tuning(numbers)  # refuse before connecting
+    except LoadError as error:
+        print(error, file=sys.stderr)
+        return 1
+    return connected(lambda conn: work(conn, numbers, "--again" in sys.argv))
+
+
+def connected(work: Callable[[psycopg.Connection], None]) -> int:
+    """Runs a scoring command's work on the database, with no secret in errors."""
+    url = os.environ.get(SETTING, "")
+    try:
         check_url(url)
         with psycopg.connect(url, autocommit=True, connect_timeout=15) as conn:
-            work(conn, numbers, "--again" in sys.argv)
+            work(conn)
     except (LoadError, ModelCallError) as error:
         print(error, file=sys.stderr)
         return 1

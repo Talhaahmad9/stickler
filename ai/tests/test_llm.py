@@ -434,3 +434,16 @@ def test_a_missing_key_is_named(
     monkeypatch.setenv("GOOGLE_API_KEY", KEY)
     with pytest.raises(ModelCallError, match="STICKLER_GEMINI_API_KEY is not set"):
         ask(PROMPT, "data", Colour, db)
+
+
+def test_sending_again_says_why_and_hides_the_key(
+    google: Google, db: Connection, capsys: pytest.CaptureFixture[str]
+) -> None:
+    echo = {"error": {"code": 503, "message": f"busy {KEY}"}}
+    google.replies = [httpx.Response(503, json=echo)]
+
+    google.ask(db)
+
+    printed = capsys.readouterr().out
+    assert "sending again in 5 s:" in printed and "busy [hidden]" in printed
+    assert KEY not in printed

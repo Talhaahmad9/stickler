@@ -150,7 +150,7 @@ def test_the_committed_files_match_two_fresh_builds(tmp_path: Path) -> None:
 
 
 def test_the_checking_code_never_sees_the_answers() -> None:
-    scorers = {AI / "reading" / "score.py", AI / "checking" / "baseline.py"}
+    scorers = {AI / "reading" / "score.py", AI / "checking" / "score.py"}
     sources = [AI / "main.py"]
     for folder in ("stickler", "llm", "reading", "checking", "loader"):
         sources += set((AI / folder).rglob("*.py")) - scorers
