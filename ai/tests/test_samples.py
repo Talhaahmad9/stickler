@@ -138,7 +138,11 @@ def test_the_committed_files_match_two_fresh_builds(tmp_path: Path) -> None:
         build(out)
 
     for folder in ("contracts", "invoices", "truth"):
-        committed = {f.name: f.read_bytes() for f in (SAMPLES / folder).iterdir()}
+        committed = {
+            f.name: f.read_bytes()
+            for f in (SAMPLES / folder).iterdir()
+            if not f.name.startswith("hard-")  # written by hand, not built
+        }
         for out in builds:
             fresh = {f.name: f.read_bytes() for f in (out / folder).iterdir()}
             assert sorted(fresh) == sorted(committed)
@@ -146,7 +150,13 @@ def test_the_committed_files_match_two_fresh_builds(tmp_path: Path) -> None:
 
 
 def test_the_checking_code_never_sees_the_answers() -> None:
-    sources = [AI / "main.py", *(AI / "stickler").rglob("*.py")]
+    scorers = {AI / "reading" / "score.py", AI / "checking" / "baseline.py"}
+    sources = [AI / "main.py"]
+    for folder in ("stickler", "llm", "reading", "checking", "loader"):
+        sources += set((AI / folder).rglob("*.py")) - scorers
     for source in sources:
         text = source.read_text(encoding="utf-8")
-        assert not re.search(r"\b(samples|truth)\b", text), source
+        answers = r"\b(samples|truth)\b|hard-(tuning|final)"
+        if source.parent.name == "loader":  # it loads the contracts from samples/
+            answers = r"\btruth\b|hard-(tuning|final)"
+        assert not re.search(answers, text), source
