@@ -8,6 +8,7 @@ import json
 import time
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
+from datetime import datetime
 from itertools import batched
 from pathlib import Path
 from typing import Any
@@ -19,14 +20,16 @@ from pydantic import ConfigDict, Field, ValidationError
 
 from checking.methods import BASELINE, Search
 from llm.call import CallRecord, Prompt, RejectedAnswer, ask
+from llm.model import TRIES
 from reading.read import UnusableInvoice, read_invoice
 from stickler.base import Record
 from stickler.check import check_invoice, repeated_lines
-from stickler.contracts import AgreedTerms, Clause, Contract
+from stickler.contracts import REPLACES, AgreedTerms, Clause, Contract
 from stickler.findings import Finding
 from stickler.in_force import clauses_in_force, in_period
 from stickler.invoices import Invoice, InvoiceLine
 from stickler.matching import same_text
+from stickler.proof import stating_sentence
 
 LINES_PER_REQUEST = 10
 
@@ -185,7 +188,13 @@ def _data(
     return json.dumps(
         {
             "clauses": [
-                {"id": c.id, "heading": headings[c.id], "text": c.text} for c in clauses
+                {
+                    "id": c.id,
+                    "heading": headings[c.id],
+                    # As the contract stands: the clause's words, not the change.
+                    "text": REPLACES.sub("", c.text),
+                }
+                for c in clauses
             ],
             "lines": [line.model_dump(include=sent) for line in lines],
         },
@@ -195,22 +204,28 @@ def _data(
 
 
 def _terms(form: LineForm, shown: Sequence[Clause]) -> AgreedTerms | None:
-    """None if the form is incomplete or names a clause the model wasn't shown."""
+    """None if the form is incomplete or names a clause the model wasn't shown.
+    The model's quote is ignored: code takes it from the clause."""
     values = {
         name: (value or "").strip() or None
         for name, value in form.model_dump(
-            exclude={"line_number", "conversion"}
+            exclude={"line_number", "quote", "conversion"}
         ).items()
     }
-    if values["clause_id"] not in (None, *(c.id for c in shown)):
+    clause = next((c for c in shown if c.id == values["clause_id"]), None)
+    if values["clause_id"] and clause is None:
         return None
     conversion = form.conversion.model_dump() if form.conversion else {}
     try:
-        return AgreedTerms.model_validate(
+        terms = AgreedTerms.model_validate(
             {**values, "conversion": conversion if any(conversion.values()) else None}
         )
     except ValidationError:
         return None
+    if clause is None or terms.unit is None or terms.unit_price is None:
+        return terms
+    quote = stating_sentence(clause.text, terms.unit, terms.unit_price)
+    return terms.model_copy(update={"quote": quote})
 
 
 def _usable(
@@ -223,6 +238,21 @@ def _usable(
     return {form.line_number: _terms(form, shown) for form in answer.lines}
 
 
+def _as_amended(
+    clauses: Sequence[Clause], in_force: Sequence[Clause]
+) -> tuple[Clause, ...]:
+    """A replacing clause stands where the first one it replaced stood."""
+    by_id = {c.id: c for c in clauses}
+    place = {c.id: n for n, c in enumerate(clauses)}
+
+    def original_place(clause: Clause) -> int:
+        while clause.replaces:
+            clause = by_id[clause.replaces]
+        return place[clause.id]
+
+    return tuple(sorted(in_force, key=original_place))
+
+
 def _groups(
     invoice: Invoice, stored: Stored
 ) -> dict[tuple[Clause, ...], list[InvoiceLine]]:
@@ -233,7 +263,8 @@ def _groups(
     for line in sorted(invoice.lines, key=lambda line: line.line_number):
         day = line.service_date or invoice.invoice_date
         if line.line_number not in repeats and in_period(stored.contract, day):
-            in_force = clauses_in_force(stored.clauses, day)
+            current = clauses_in_force(stored.clauses, day)
+            in_force = _as_amended(stored.clauses, current)
             groups.setdefault(in_force, []).append(line)
     return groups
 
@@ -243,7 +274,8 @@ def check_lines(
     stored: Stored,
     conn: Connection,
     *,
-    again: bool = False,
+    since: datetime | None = None,
+    tries: int = TRIES,
     model: BaseChatModel | None = None,
     sleep: Callable[[float], None] = time.sleep,
     search: Search = BASELINE.search,
@@ -269,12 +301,14 @@ def check_lines(
                     _data(shown, stored.headings, batch),
                     ClausesAnswer,
                     conn,
-                    again=again,
+                    again=since is not None,
+                    since=since,
+                    tries=tries,
                     model=model,
                     sleep=sleep,
                 )
             except RejectedAnswer as error:
-                calls.append(Call(error.record, reused=False))
+                calls.append(Call(error.record, error.reused))
             else:
                 calls.append(Call(answer.record, answer.reused))
                 usable = _usable(answer.value, asked, shown)
@@ -294,16 +328,20 @@ def check_file(
     path: Path,
     conn: Connection,
     *,
-    again: bool = False,
+    since: datetime | None = None,
+    tries: int = TRIES,
     model: BaseChatModel | None = None,
     sleep: Callable[[float], None] = time.sleep,
     search: Search = BASELINE.search,
 ) -> Report:
-    """`again` asks for new clause choices. A saved reading is always reused."""
+    """`since` is when a run that wants new clause choices started. A saved reading
+    is always reused."""
     try:
-        reading = read_invoice(path, conn, model=model, sleep=sleep)
+        reading = read_invoice(
+            path, conn, since=since, tries=tries, model=model, sleep=sleep
+        )
     except RejectedAnswer as error:
-        return Report(problem=str(error), calls=(Call(error.record, reused=False),))
+        return Report(problem=str(error), calls=(Call(error.record, error.reused),))
     except UnusableInvoice as error:
         return Report(problem=str(error))
     read = Call(reading.answer.record, reading.answer.reused)
@@ -317,7 +355,8 @@ def check_file(
         reading.invoice,
         stored,
         conn,
-        again=again,
+        since=since,
+        tries=tries,
         model=model,
         sleep=sleep,
         search=search,

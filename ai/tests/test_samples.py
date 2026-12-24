@@ -14,7 +14,7 @@ from pypdf import PdfReader
 from samples.build import build
 from stickler.contracts import AgreedTerms, Clause
 from stickler.in_force import clauses_in_force
-from stickler.proof import proof_holds
+from stickler.proof import proof_holds, stating_sentence
 
 AI = Path(__file__).parent.parent
 SAMPLES = AI / "samples"
@@ -52,6 +52,41 @@ def first_version(record: dict[str, Any]) -> str:
 def test_every_price_clause_proves_its_own_terms() -> None:
     assert PRICES
     assert [r["id"] for r in PRICES if not proof_holds(terms(r), clause(r))] == []
+
+
+def picked(record: dict[str, Any], agreed: AgreedTerms) -> bool:
+    """Whether the proof holds with the quote code picks for these terms."""
+    assert agreed.unit is not None and agreed.unit_price is not None
+    quote = stating_sentence(record["text"], agreed.unit, agreed.unit_price)
+    return proof_holds(agreed.model_copy(update={"quote": quote}), clause(record))
+
+
+def wrong_terms(right: AgreedTerms) -> list[AgreedTerms]:
+    assert right.unit_price is not None
+    changes: list[dict[str, Any]] = [
+        {"unit_price": right.unit_price + 1},
+        {"unit_price": right.unit_price - Decimal("0.01")},
+        {"unit": "crate"},
+    ]
+    if right.volume_threshold is not None and right.volume_price is not None:
+        changes += [
+            {"volume_threshold": right.volume_threshold + 1},
+            {"volume_price": right.volume_price - Decimal("0.01")},
+            {"unit_price": right.volume_price, "volume_price": right.unit_price},
+            {"volume_threshold": None, "volume_price": None},
+        ]
+    if conversion := right.conversion:
+        factor = conversion.factor + 1
+        changes.append({"conversion": conversion.model_copy(update={"factor": factor})})
+    return [right.model_copy(update=change) for change in changes]
+
+
+def test_a_picked_quote_proves_the_right_terms_and_no_wrong_ones() -> None:
+    wrong = [(r, bad) for r in PRICES for bad in wrong_terms(terms(r))]
+
+    assert [r["id"] for r in PRICES if not picked(r, terms(r))] == []
+    assert [(r["id"], bad) for r, bad in wrong if picked(r, bad)] == []
+    assert (len(PRICES), len(wrong)) == (1418, 5711)
 
 
 def test_every_clause_reads_back_from_its_page() -> None:

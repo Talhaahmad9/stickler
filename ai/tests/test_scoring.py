@@ -10,13 +10,14 @@ import httpx
 import pytest
 from psycopg import Connection, errors
 from test_checking import STORED, form, forms, invoice, line
-from test_llm import Google, db, google, reply  # noqa: F401
+from test_llm import Google, db, failure, google, reply  # noqa: F401
 from test_reading import answered, pdf
 
 from checking import score
 from checking.methods import METHODS, Ranking
 from checking.pipeline import Call, check_file, check_lines
 from llm.call import CallRecord, Result
+from llm.model import ModelCallError
 from loader.__main__ import CONTRACTS
 from loader.database import MIGRATIONS, migrate, save
 from loader.read import LoadError, read
@@ -87,6 +88,7 @@ def test_a_miss_ends_safely_or_not(
     )
 
     assert score.misses([one]) == expected
+    assert score.confidently_wrong(one) == (expected[2] == 1)
     assert b"A widget is" not in google.requests[0].content  # really not shown
 
 
@@ -234,8 +236,9 @@ def test_again_reuses_the_saved_reading(
 ) -> None:
     google.replies = [reply(json.dumps(answered("TF108233")))]
     check_file(pdf("TF108233"), db, model=google.model)
+    since = score.run_start(db, "baseline", again=True, resume=False)
 
-    report = check_file(pdf("TF108233"), db, again=True, model=google.model)
+    report = check_file(pdf("TF108233"), db, since=since, model=google.model)
 
     assert len(google.requests) == 1
     assert [c.reused for c in report.calls] == [True]
@@ -303,3 +306,89 @@ def test_the_invoice_answers_count_each_kind_of_miss() -> None:
         "1",
         "1",
     ]
+
+
+def test_confident_and_held_back_lines_are_counted() -> None:
+    matches = Finding(line_number=1, outcome=Outcome.MATCHES, clause_id="C/1")
+    failed = Finding(
+        line_number=1,
+        outcome=Outcome.NEEDS_REVIEW,
+        reason=ReviewReason.PROOF_FAILED,
+        clause_id="C/1",
+    )
+    where_none_is_right = score.Row("hard", "X", "C", 1, None, matches)
+    held = score.Row("hard", "Y", "C", 1, "C/1", failed, chosen="C/1", usable=True)
+
+    assert score.confidently_wrong(where_none_is_right)
+    assert not score.confidently_wrong(held)
+    assert score.held_back([where_none_is_right, held]) == [held]
+
+
+def findings_of_last_run(conn: Connection) -> list[tuple[Any, ...]]:
+    return conn.execute(
+        "select source, ref, line_number, outcome, reason, clause_id, quote, "
+        "agreed_amount, overcharge from findings "
+        "where run_id = (select max(id) from runs) order by 1, 2, 3"
+    ).fetchall()
+
+
+def totals_of_last_run(conn: Connection) -> list[list[str]]:
+    row = conn.execute("select totals from runs order by id desc limit 1").fetchone()
+    assert row is not None
+    return [x for x in row[0] if "request time" not in x[0]]  # the clock's, not ours
+
+
+def test_a_stopped_run_resumes_with_the_same_scores(
+    google: Google,  # noqa: F811
+    db: Connection,  # noqa: F811
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    save(db, LOADED)
+    [entry] = tuning(["TF108233"])
+    monkeypatch.setattr(score, "tuning", lambda numbers: [entry])
+    none = dict.fromkeys(("clause_id", "quote", "unit", "unit_price"))
+    # Every other answer is accepted; the rest don't fit and are rejected.
+    answers = [forms(form(1, **none)), reply("no")] * 50
+
+    def run(*replies: httpx.Response, again: bool, resume: bool = False) -> int:
+        before = len(google.requests)
+        google.replies = list(replies)
+        score.score(
+            db,
+            METHODS["baseline"],
+            again,
+            resume=resume,
+            model=google.model,
+            sleep=google.waits.append,
+        )
+        return len(google.requests) - before
+
+    read_first = reply(json.dumps(answered("TF108233")))
+    every = run(read_first, *answers, again=True) - 1
+    unbroken = findings_of_last_run(db), totals_of_last_run(db)
+    half = every // 2
+    assert half > 1  # so both an accepted and a rejected answer come before the stop
+
+    with pytest.raises(ModelCallError):
+        run(*answers[:half], failure(400), again=True)
+
+    assert db.execute("select count(*) from runs").fetchone() == (1,)
+    assert "checking.score baseline --resume" in capsys.readouterr().err
+    assert run(*answers[half:], again=False, resume=True) == every - half
+    assert (findings_of_last_run(db), totals_of_last_run(db)) == unbroken
+    assert db.execute("select count(*) from unfinished_runs").fetchone() == (0,)
+
+    sent_so_far = len(google.requests)
+    with pytest.raises(LoadError, match="nothing sent"):
+        run(again=False, resume=True)
+    assert len(google.requests) == sent_so_far
+
+
+def test_a_run_cannot_be_both_new_and_resumed(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr("sys.argv", ["score", "baseline", "--again", "--resume"])
+
+    assert score.main() == 1
+    assert "--resume" in capsys.readouterr().err

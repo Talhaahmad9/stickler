@@ -44,8 +44,14 @@ incomplete, or the whole answer is rejected), the line is needs_review,
 `proof_failed`.
 
 The proof catches a number the AI made up, swapped or left out. Only the
-wordings listed here are accepted. Anything else goes to a person. The proof
-holds only if all of these are true:
+wordings listed here are accepted. Anything else goes to a person.
+
+**Code picks the quote**, and the AI's own quote is ignored. It is the first
+sentence of the named clause that states the unit price with its unit (see
+"Prices"). If that sentence starts with "Clause ... is replaced by:", that part
+is left out. If no sentence states the price, the proof fails.
+
+The proof holds only if all of these are true:
 
 - The AI names a clause it was shown.
 - The clause has no "%" in it: a discount or surcharge could change the amount.

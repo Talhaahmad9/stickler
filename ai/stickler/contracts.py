@@ -1,3 +1,4 @@
+import re
 from datetime import date
 from typing import Self
 
@@ -8,6 +9,9 @@ from stickler.money import Price, Quantity
 
 # Every string here comes from a contract or from the AI reading one. It is
 # data, never instructions.
+
+# How an amendment's clause opens.
+REPLACES = re.compile(r"Clause (\S+) is replaced by: ?")
 
 
 class Period(Record):
@@ -62,8 +66,9 @@ class AgreedTerms(Record):
             if any(value is not None for _, value in self):
                 raise ValueError("without a clause, every field must be empty")
             return self
-        if any(value is None for value in (self.quote, self.unit, self.unit_price)):
-            raise ValueError("a clause needs a quote, unit and price")
+        # Code picks the quote and may find none: the proof then fails.
+        if self.unit is None or self.unit_price is None:
+            raise ValueError("a clause needs a unit and price")
         if (self.volume_threshold is None) != (self.volume_price is None):
             raise ValueError("a volume threshold and its price go together")
         return self

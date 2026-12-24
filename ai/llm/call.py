@@ -7,7 +7,8 @@ import hashlib
 import json
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from datetime import datetime
 from enum import StrEnum
 from typing import Any, cast
 
@@ -41,10 +42,11 @@ _REJECTIONS = {
 
 
 class RejectedAnswer(ModelCallError):
-    def __init__(self, record: CallRecord) -> None:
+    def __init__(self, record: CallRecord, *, reused: bool = False) -> None:
         super().__init__(_REJECTIONS[record.result])
         self.result = record.result
         self.record = record
+        self.reused = reused
 
 
 @dataclass(frozen=True)
@@ -79,11 +81,15 @@ def ask[T: BaseModel](
     conn: Connection,
     *,
     again: bool = False,
+    since: datetime | None = None,
     tries: int = TRIES,
     model: BaseChatModel | None = None,
     sleep: Callable[[float], None] = time.sleep,
 ) -> Answer[T]:
-    """Only an accepted answer is returned. `again` skips the saved one."""
+    """Only an accepted answer is returned. `again` skips the saved one.
+
+    `since` is when a scoring run started: an answer saved from then on is that
+    run's answer, so it isn't asked for again, even if it was rejected."""
     if not conn.autocommit:
         # Otherwise the record of a rejected answer could be rolled back.
         raise ValueError("ask needs an autocommit connection")
@@ -97,6 +103,8 @@ def ask[T: BaseModel](
     # Not sort_keys: the order of the schema's fields can change an answer.
     key = _sha256(json.dumps([MODEL, SETTINGS, system, user, json_schema]))
 
+    if since and (saved := _saved(conn, key, schema, since)):
+        return saved
     if not again and (saved := _saved(conn, key, schema)):
         return saved
 
@@ -198,19 +206,24 @@ def _check[T: BaseModel](
 
 
 def _saved[T: BaseModel](
-    conn: Connection, key: str, schema: type[T]
+    conn: Connection, key: str, schema: type[T], since: datetime | None = None
 ) -> Answer[T] | None:
-    """The newest accepted answer, if it still fits the schema."""
+    """The newest accepted answer, or with `since` the newest of any kind from
+    then on. None if there is none, or it no longer fits the schema."""
+    wanted = "result = 'accepted'" if since is None else "created_at >= %s"
     row = conn.execute(
         "select key, prompt_name, instructions_sha256, model_requested, "
         "model_replied, settings, input_tokens, output_tokens, thinking_tokens, "
         "time_ms, result, raw_answer from model_calls "
-        "where key = %s and result = 'accepted' order by id desc limit 1",
-        (key,),
+        "where key = %s and " + wanted + " order by id desc limit 1",
+        (key,) if since is None else (key, since),
     ).fetchone()
     if row is None:
         return None
-    record = CallRecord(*row)
+    saved = CallRecord(*row)
+    record = replace(saved, result=Result(saved.result))
+    if record.result is not Result.ACCEPTED:
+        raise RejectedAnswer(record, reused=True)
     try:
         value = schema.model_validate_json(record.raw_answer)
     except ValidationError:

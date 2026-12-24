@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass
 from decimal import Decimal
 
-from stickler.contracts import AgreedTerms, Clause
+from stickler.contracts import REPLACES, AgreedTerms, Clause
 from stickler.matching import same_unit
 
 # A full stop, ! or ? before a space or the end. The stop in "32.00" is neither.
@@ -61,6 +61,16 @@ def proof_holds(terms: AgreedTerms, clause: Clause) -> bool:
         and _no_other_dollars(numbers, terms)
         and _no_other_currency(text, numbers)
     )
+
+
+def stating_sentence(text: str, unit: str, price: Decimal) -> str | None:
+    """The first sentence that states this price with this unit, to quote."""
+    for sentence in re.split(r"(?<=[.!?]) ", _one_spaced(text)):
+        if opening := REPLACES.match(sentence):
+            sentence = sentence[opening.end() :]
+        if any(_is_price(number, unit, price) for number in _numbers(sentence)):
+            return sentence
+    return None
 
 
 def _one_spaced(text: str) -> str:

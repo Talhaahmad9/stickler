@@ -130,7 +130,7 @@ def test_a_line_with_a_clause_and_a_line_without(
     [
         {"clause_id": "C/3", "quote": "A widget is USD 6.00 per box."},  # from July
         {"clause_id": "C/9"},
-        {"quote": "A widget costs USD 5.00 per box."},
+        {"unit_price": "7.00"},  # no sentence states it
         {"unit_price": None},
         {"unit_price": "1,5"},
         {"unit": " "},
@@ -154,7 +154,7 @@ def test_a_field_left_out_and_empty_text_for_nothing(
     db: Connection,  # noqa: F811
 ) -> None:
     short = form(1)
-    del short["quote"]
+    del short["unit_price"]
     blank = form(2, volume_threshold="", volume_price="")
     blank["conversion"] = {"other_unit": "", "factor": None}
     google.replies = [forms(short, blank)]
@@ -221,7 +221,7 @@ def test_each_side_of_an_amendment_sees_only_its_own_price(
     assert results(report) == [MATCH, MATCH, MATCH]
     before, later = sent(google)
     assert [c["id"] for c in before["clauses"]] == ["C/1", "C/2"]
-    assert [c["id"] for c in later["clauses"]] == ["C/2", "C/3"]
+    assert [c["id"] for c in later["clauses"]] == ["C/3", "C/2"]
     assert [x["line_number"] for x in later["lines"]] == [2, 3]
 
 
@@ -327,3 +327,48 @@ def test_an_unusable_invoice_is_not_checked(
 
     assert report.findings == ()
     assert report.problem is not None and "total" in report.problem
+
+
+def test_code_picks_the_quote_and_ignores_the_models(
+    google: Google,  # noqa: F811
+    db: Connection,  # noqa: F811
+) -> None:
+    google.replies = [
+        forms(form(1, quote="W-1"), form(2, quote=None), form(3, unit_price="7.00"))
+    ]
+
+    report = checked(google, db, line(1), line(2), line(3))
+
+    assert [(f.clause_id, f.quote) for f in report.findings] == [
+        ("C/1", CLAUSES[0].text),
+        ("C/1", CLAUSES[0].text),
+        ("C/1", None),
+    ]
+
+
+def test_the_model_sees_the_contract_as_it_stands(
+    google: Google,  # noqa: F811
+    db: Connection,  # noqa: F811
+) -> None:
+    said = "A widget is USD 7.00 per box."
+    twice = clause("4", f"Clause 3 is replaced by: {said}", 8, replaces="C/3")
+    once = CLAUSES[2].model_copy(update={"text": f"Clause 1 is replaced by: {said}"})
+    stored = Stored(
+        CONTRACT,
+        (*CLAUSES[:2], once, twice),
+        {f"C/{n}": "Heading" for n in (1, 2, 3, 4)},
+    )
+    new = form(1, clause_id="C/4", unit_price="7.00")
+    google.replies = [forms(new)]
+
+    report = check_lines(
+        invoice(line(1, service_date="2026-09-01")), stored, db, model=google.model
+    )
+
+    [data] = sent(google)
+    assert [(c["id"], c["text"]) for c in data["clauses"]] == [
+        ("C/4", said),  # where C/1 stood
+        ("C/2", CLAUSES[1].text),
+    ]
+    assert report.findings[0].quote == said
+    assert stored.clauses[3].text.startswith("Clause 3 is replaced by:")

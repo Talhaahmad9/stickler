@@ -1,9 +1,10 @@
 from datetime import date
+from decimal import Decimal
 
 import pytest
 
 from stickler.contracts import AgreedTerms, Clause
-from stickler.proof import proof_holds
+from stickler.proof import proof_holds, stating_sentence
 
 PRICE = "USD 32.00 per pallet"
 VOLUME = (
@@ -391,3 +392,20 @@ def test_a_currency_written_once_counts_once(written: str) -> None:
 
 def test_a_code_inside_a_word_is_not_a_code() -> None:
     assert holds(f"{PRICE}. Arranged by the EUROPEAN CADET office.")
+
+
+# Code picks the quote
+
+
+@pytest.mark.parametrize(
+    ("text", "quote"),
+    [
+        (f"Item 4.1. Charged at {PRICE}. Later {PRICE}.", f"Charged at {PRICE}."),
+        (f"Clause 4.2.12 is replaced by: Charged at {PRICE}.", f"Charged at {PRICE}."),
+        (f"Charged at\n{PRICE}", f"Charged at {PRICE}"),
+        ("Charged at USD 32.00 per box.", None),
+        ("Charged at USD 31.00 per pallet.", None),
+    ],
+)
+def test_the_first_sentence_that_states_the_price(text: str, quote: str | None) -> None:
+    assert stating_sentence(text, "pallet", Decimal("32.00")) == quote

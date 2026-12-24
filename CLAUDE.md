@@ -41,8 +41,11 @@ In `ai/`:
 - `uv run --env-file .env.local python -m checking.score baseline` checks the 12
   tuning invoices and picks clauses for the 40 hard tuning lines, saves the run,
   and prints its scores beside the last run of every other method. `--again`
-  asks for new clause choices but reuses the saved invoice readings. A method
-  is a name and a search function in `checking/methods.py`. Run the loader first
+  asks for new clause choices but reuses the saved invoice readings. `--resume`
+  continues an `--again` run that stopped, sending only what is missing. A method
+  is a name and a search function in `checking/methods.py`. Run the loader first.
+  The baseline is fixed: don't change it, the prompt or the proof between
+  methods
 
 Both together, from the root: `npx vercel@69.7.0 dev -L`
 

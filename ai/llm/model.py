@@ -23,8 +23,9 @@ SETTINGS: dict[str, str | int] = {"thinking_level": "low", "max_output_tokens": 
 TIMEOUT_SECONDS = 60
 MAX_WAIT_SECONDS = 60.0
 # The waits after a timeout or a server error, so there is one more try than waits.
-BUSY_WAITS = (5.0, 20.0, 60.0)
-TRIES = len(BUSY_WAITS) + 1
+BUSY_WAITS = (5.0, 20.0, 60.0, 120.0, 300.0)
+TRIES = 4  # the usual limit: someone may be waiting for the answer
+PATIENT_TRIES = len(BUSY_WAITS) + 1  # for runs nobody is watching
 # shortcut: a guess under the free tier's limit, counted per process only. Set it
 # from the AI Studio rate limit page, and share it if two processes ever run.
 REQUESTS_PER_MINUTE = 10

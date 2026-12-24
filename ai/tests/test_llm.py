@@ -262,7 +262,10 @@ def test_a_failure_that_passes_is_sent_again(
 
 
 @pytest.mark.parametrize("busy", [httpx.ReadTimeout("slow"), failure(503)])
-@pytest.mark.parametrize(("tries", "waits"), [(4, [5, 20, 60]), (2, [5]), (1, [])])
+@pytest.mark.parametrize(
+    ("tries", "waits"),
+    [(6, [5, 20, 60, 120, 300]), (4, [5, 20, 60]), (2, [5]), (1, [])],
+)
 def test_a_busy_google_is_tried_as_often_as_the_caller_allows(
     google: Google,
     db: Connection,
@@ -270,7 +273,7 @@ def test_a_busy_google_is_tried_as_often_as_the_caller_allows(
     tries: int,
     waits: list[float],
 ) -> None:
-    google.replies = [busy] * 5
+    google.replies = [busy] * 6
 
     with pytest.raises(ModelCallError, match="failed"):
         google.ask(db, tries=tries)

@@ -9,6 +9,7 @@ import re
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 
@@ -162,6 +163,7 @@ def read_invoice(
     conn: Connection,
     *,
     again: bool = False,
+    since: datetime | None = None,
     tries: int = TRIES,
     model: BaseChatModel | None = None,
     sleep: Callable[[float], None] = time.sleep,
@@ -173,6 +175,7 @@ def read_invoice(
         InvoiceAnswer,
         conn,
         again=again,
+        since=since,
         tries=tries,
         model=model,
         sleep=sleep,

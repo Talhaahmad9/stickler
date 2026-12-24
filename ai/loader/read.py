@@ -15,7 +15,7 @@ from typing import Any
 from pypdf import PdfReader
 
 from loader.sources import Source
-from stickler.contracts import Clause, Contract
+from stickler.contracts import REPLACES, Clause, Contract
 
 # Where things sit on the page, in points from the bottom left.
 HEADER_ABOVE, FOOTER_BELOW = 770, 45  # running headers and footers
@@ -25,7 +25,6 @@ _DATE = re.compile(
     r"\b\d{1,2} (?:January|February|March|April|May|June|July|August|September"
     r"|October|November|December) \d{4}\b"
 )
-_REPLACES = re.compile(r"Clause (\S+) is replaced by:")
 
 
 class LoadError(Exception):
@@ -204,7 +203,7 @@ def _read_contract(folder: Path, source: Source) -> Loaded:
             numbers.add(printed.number)
             root, replaces = printed.number, None
             if kind == "amendment":
-                named = _REPLACES.match(printed.text)
+                named = REPLACES.match(printed.text)
                 if not named or named[1] not in original:
                     raise LoadError(f"{where}: does not replace a known clause")
                 root = original[named[1]]

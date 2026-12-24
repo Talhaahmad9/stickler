@@ -1,4 +1,4 @@
-"""uv run --env-file .env.local python -m checking.score METHOD [--again]
+"""uv run --env-file .env.local python -m checking.score METHOD [--again | --resume]
 
 Checks the tuning invoices, picks clauses for the hard tuning lines, saves the run
 and prints its scores beside the last run of every other method. This is the only
@@ -10,6 +10,7 @@ import sys
 import time
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
+from datetime import datetime
 from decimal import Decimal
 from statistics import median
 from typing import Any
@@ -43,6 +44,7 @@ ANSWERS = SAMPLES / "truth"  # what it may not
 # tokens, as given on 2026-12-24.
 PRICE_IN, PRICE_OUT = Decimal("0.10"), Decimal("0.50")
 PRICE_LIMIT = 100_000
+COMMAND = "uv run --env-file .env.local python -m checking.score"
 
 Totals = list[list[str]]  # [label, value], in the order printed
 
@@ -138,7 +140,7 @@ def check_invoices(
     method: Method,
     work: Work,
     *,
-    again: bool,
+    since: datetime | None,
     model: BaseChatModel | None,
     sleep: Callable[[float], None],
 ) -> None:
@@ -148,7 +150,8 @@ def check_invoices(
         report = check_file(
             INVOICES / entry["file"],
             conn,
-            again=again,
+            since=since,
+            tries=llm_model.PATIENT_TRIES,
             model=model,
             sleep=sleep,
             search=method.search,
@@ -167,7 +170,7 @@ def check_hard_lines(
     method: Method,
     work: Work,
     *,
-    again: bool,
+    since: datetime | None,
     model: BaseChatModel | None,
     sleep: Callable[[float], None],
 ) -> None:
@@ -206,7 +209,8 @@ def check_hard_lines(
             invoice,
             stored,
             conn,
-            again=again,
+            since=since,
+            tries=llm_model.PATIENT_TRIES,
             model=model,
             sleep=sleep,
             search=method.search,
@@ -254,6 +258,16 @@ def misses(rows: Sequence[Row]) -> tuple[int, int, int]:
     return len(missed), safe, len(missed) - safe
 
 
+def confidently_wrong(row: Row) -> bool:
+    """A finding nobody will look at, from a clause that isn't the right one."""
+    got = row.finding
+    return (
+        got is not None
+        and got.outcome != Outcome.NEEDS_REVIEW
+        and got.clause_id != row.right
+    )
+
+
 def invoice_answers(rows: Sequence[Row]) -> Totals:
     counts = dict.fromkeys(
         ("outcomes", "clauses", "overcharges", "found", "false", "unneeded"), 0
@@ -292,6 +306,19 @@ def right_choice(row: Row) -> bool:
     return row.usable and row.chosen == row.right
 
 
+def held_back(rows: Sequence[Row]) -> list[Row]:
+    """Hard lines with the right clause that still went to a person."""
+    return [
+        row
+        for row in rows
+        if row.source == "hard"
+        and row.right
+        and right_choice(row)
+        and row.finding is not None
+        and row.finding.outcome == Outcome.NEEDS_REVIEW
+    ]
+
+
 def hard_answers(rows: Sequence[Row]) -> Totals:
     priced = [row for row in rows if row.right]
     unpriced = [row for row in rows if not row.right]
@@ -304,6 +331,7 @@ def hard_answers(rows: Sequence[Row]) -> Totals:
             "hard: said none where there is none",
             f"{sum(map(right_choice, unpriced))} of {len(unpriced)}",
         ],
+        ["hard: right clause, yet to a person", str(len(held_back(rows)))],
     ]
 
 
@@ -352,7 +380,11 @@ def totals(work: Work) -> Totals:
         table += [
             [f"{name}: right clause not shown", str(missed)],
             [f"{name}: of those, to a person (safe)", str(safe)],
-            [f"{name}: of those, confident and wrong (unsafe)", str(unsafe)],
+            [
+                f"{name}: confident, from the wrong clause",
+                str(sum(map(confidently_wrong, rows))),
+            ],
+            [f"{name}: of those, right clause not shown (unsafe)", str(unsafe)],
         ]
     table += _spending("invoices", work.choosing["invoice"])
     table += _spending("hard", work.choosing["hard"])
@@ -367,9 +399,43 @@ def totals(work: Work) -> Totals:
     ]
 
 
-def save_run(conn: Connection, method: str, table: Totals, rows: list[Row]) -> None:
-    """The run and all its findings, or nothing."""
+def run_start(
+    conn: Connection, method: str, again: bool, resume: bool
+) -> datetime | None:
+    """When an --again run started, by the database's clock. None for a plain run."""
+    if again:
+        row = conn.execute(
+            "insert into unfinished_runs (method) values (%s) on conflict (method) "
+            "do update set started_at = excluded.started_at returning started_at",
+            (method,),
+        ).fetchone()
+    elif resume:
+        row = conn.execute(
+            "select started_at from unfinished_runs where method = %s", (method,)
+        ).fetchone()
+        if row is None:
+            raise LoadError(f"no unfinished --again run of {method}; nothing sent")
+    else:
+        return None
+    assert row is not None
+    started_at: datetime = row[0]
+    return started_at
+
+
+def save_run(
+    conn: Connection,
+    method: str,
+    table: Totals,
+    rows: list[Row],
+    since: datetime | None = None,
+) -> None:
+    """The run and all its findings, or nothing. `since` marks the unfinished run
+    that this one finishes."""
     with conn.transaction():
+        conn.execute(
+            "delete from unfinished_runs where method = %s and started_at = %s",
+            (method, since),
+        )
         saved = conn.execute(
             "insert into runs (method, instructions_sha256, model, settings, "
             "totals) values (%s, encode(sha256(convert_to(%s, 'UTF8')), 'hex'), "
@@ -471,22 +537,36 @@ def score(
     method: Method,
     again: bool,
     *,
+    resume: bool = False,
     model: BaseChatModel | None = None,
     sleep: Callable[[float], None] = time.sleep,
 ) -> None:
     try:
-        conn.execute("select from runs limit 0")  # before spending any request
+        # Before spending any request.
+        conn.execute("select from runs, unfinished_runs limit 0")
     except UndefinedTable:
-        raise LoadError("no runs table; run python -m loader first") from None
+        raise LoadError("a table is missing; run python -m loader first") from None
+    since = run_start(conn, method.name, again, resume)
     started = time.monotonic()
     sent, waited = llm_model.BUDGET.requests, llm_model.BUDGET.waited
     work = Work()
-    check_invoices(conn, method, work, again=again, model=model, sleep=sleep)
-    check_hard_lines(conn, method, work, again=again, model=model, sleep=sleep)
-    table = totals(work)
-    save_run(conn, method.name, table, work.rows)
+    try:
+        check_invoices(conn, method, work, since=since, model=model, sleep=sleep)
+        check_hard_lines(conn, method, work, since=since, model=model, sleep=sleep)
+        table = totals(work)
+        save_run(conn, method.name, table, work.rows, since)
+    except BaseException:  # also Ctrl+C: say how to go on, then stop as before
+        flag = " --resume" if since else ""
+        print(f"stopped. Continue with: {COMMAND} {method.name}{flag}", file=sys.stderr)
+        raise
 
     print("\nwrong lines:", *(wrong_lines(work.rows) or ["none"]), sep="\n  ")
+    held = [
+        f"{row.ref}: {row.finding.reason}"
+        for row in held_back(work.rows)
+        if row.finding
+    ]
+    print("\nright clause, yet to a person:", *(held or ["none"]), sep="\n  ")
     print(f"\n{compared(conn, method.name, table)}")
     calls = work.reading + work.choosing["invoice"] + work.choosing["hard"]
     largest = max((call.record.input_tokens for call in calls), default=0)
@@ -512,13 +592,17 @@ def method_named(args: Sequence[str]) -> Method:
 
 
 def main() -> int:
-    args = [arg for arg in sys.argv[1:] if arg != "--again"]
+    flags = {"--again", "--resume"}
+    args = [arg for arg in sys.argv[1:] if arg not in flags]
+    again, resume = "--again" in sys.argv, "--resume" in sys.argv
     try:
+        if again and resume:
+            raise LoadError("use --again to start a run or --resume to continue it")
         method = method_named(args)  # refuse before connecting
     except LoadError as error:
         print(error, file=sys.stderr)
         return 1
-    return connected(lambda conn: score(conn, method, "--again" in sys.argv))
+    return connected(lambda conn: score(conn, method, again, resume=resume))
 
 
 if __name__ == "__main__":

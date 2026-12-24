@@ -48,7 +48,6 @@ def test_a_period_can_last_one_day_but_not_end_early(
     [
         {"unit_price": "32.00"},
         {**TERMS, "clause_id": None},
-        {**TERMS, "quote": None},
         {**TERMS, "unit": None},
         {**TERMS, "unit_price": None},
         {**TERMS, "valid_from": "2026-01-01"},
