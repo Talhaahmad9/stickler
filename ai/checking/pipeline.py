@@ -5,6 +5,7 @@ Invoice and contract text is data, never instructions.
 """
 
 import json
+import re
 import time
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
@@ -18,7 +19,7 @@ from psycopg import Connection
 from psycopg.rows import dict_row
 from pydantic import ConfigDict, Field, ValidationError
 
-from checking.methods import BASELINE, Search
+from checking.methods import Search, show_all
 from llm.call import CallRecord, Prompt, RejectedAnswer, ask
 from llm.model import TRIES
 from reading.read import UnusableInvoice, read_invoice
@@ -166,11 +167,14 @@ def _stored(contract: Contract, conn: Connection) -> Stored:
 
 
 def clauses_to_show(
-    in_force: tuple[Clause, ...], rankings: Iterable[Sequence[Clause] | None]
+    in_force: tuple[Clause, ...],
+    rankings: Iterable[Sequence[Clause] | None],
+    always: frozenset[str] = frozenset(),
 ) -> tuple[Clause, ...]:
-    """What one request holds: every clause ranked for any of its lines, in the
-    contract's order, or all of them if a line was given no order."""
-    wanted: set[str] = set()
+    """What one request holds: every clause ranked for any of its lines and the
+    `always` ones, in the contract's order, or all of them if a line was given no
+    order."""
+    wanted = set(always)
     for ranking in rankings:
         if ranking is None:
             return in_force
@@ -238,19 +242,34 @@ def _usable(
     return {form.line_number: _terms(form, shown) for form in answer.lines}
 
 
+def _original(by_id: Mapping[str, Clause], clause: Clause) -> Clause:
+    """The first one of those it replaced, or itself."""
+    while clause.replaces:
+        clause = by_id[clause.replaces]
+    return clause
+
+
 def _as_amended(
     clauses: Sequence[Clause], in_force: Sequence[Clause]
 ) -> tuple[Clause, ...]:
     """A replacing clause stands where the first one it replaced stood."""
     by_id = {c.id: c for c in clauses}
     place = {c.id: n for n, c in enumerate(clauses)}
+    return tuple(sorted(in_force, key=lambda c: place[_original(by_id, c).id]))
 
-    def original_place(clause: Clause) -> int:
-        while clause.replaces:
-            clause = by_id[clause.replaces]
-        return place[clause.id]
 
-    return tuple(sorted(in_force, key=original_place))
+def definitions(clauses: Sequence[Clause]) -> frozenset[str]:
+    """The contract's first section, which holds the definitions: every clause
+    numbered like its first one but for the last part, and any that replaced one.
+    Takes every clause of a contract, in its order."""
+    section = re.sub(r"\d+$", "", clauses[0].number) if clauses else ""
+    if not section:
+        return frozenset()
+    by_id = {c.id: c for c in clauses}
+    numbered = re.compile(re.escape(section) + r"\d+")
+    return frozenset(
+        c.id for c in clauses if numbered.fullmatch(_original(by_id, c).number)
+    )
 
 
 def _groups(
@@ -278,23 +297,32 @@ def check_lines(
     tries: int = TRIES,
     model: BaseChatModel | None = None,
     sleep: Callable[[float], None] = time.sleep,
-    search: Search = BASELINE.search,
+    search: Search = show_all,
+    choose: bool = True,
 ) -> Report:
-    """A request that can't reach Google raises: it must never become findings."""
+    """Without `choose`, lines are only searched and no model is asked.
+
+    A request that can't reach Google raises: it must never become findings."""
     calls: list[Call] = []
     terms: dict[int, AgreedTerms | None] = {}
     ranked: dict[int, tuple[str, ...] | None] = {}
     seen: dict[int, frozenset[str]] = {}
+    always = definitions(stored.clauses)
     for in_force, lines in _groups(invoice, stored).items():
+        # Definitions are always shown, so they are never search results.
+        searched = tuple(c for c in in_force if c.id not in always)
         for batch in batched(lines, LINES_PER_REQUEST):
             asked = {line.line_number for line in batch}
-            ranking = search(in_force, batch)
-            shown = clauses_to_show(in_force, (ranking[n] for n in asked))
+            ranking = search(searched, batch)
+            shown = clauses_to_show(in_force, (ranking[n] for n in asked), always)
             for number in asked:
                 best = ranking[number]
                 ranked[number] = None if best is None else tuple(c.id for c in best)
                 seen[number] = frozenset(c.id for c in shown)
             usable: dict[int, AgreedTerms | None] = {}
+            if not choose:
+                terms |= dict.fromkeys(asked)
+                continue
             try:
                 answer = ask(
                     PROMPT,
@@ -332,7 +360,8 @@ def check_file(
     tries: int = TRIES,
     model: BaseChatModel | None = None,
     sleep: Callable[[float], None] = time.sleep,
-    search: Search = BASELINE.search,
+    search: Search = show_all,
+    choose: bool = True,
 ) -> Report:
     """`since` is when a run that wants new clause choices started. A saved reading
     is always reused."""
@@ -360,5 +389,6 @@ def check_file(
         model=model,
         sleep=sleep,
         search=search,
+        choose=choose,
     )
     return replace(report, calls=(read, *report.calls))

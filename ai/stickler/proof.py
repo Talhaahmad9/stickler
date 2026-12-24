@@ -65,12 +65,25 @@ def proof_holds(terms: AgreedTerms, clause: Clause) -> bool:
 
 def stating_sentence(text: str, unit: str, price: Decimal) -> str | None:
     """The first sentence that states this price with this unit, to quote."""
-    for sentence in re.split(r"(?<=[.!?]) ", _one_spaced(text)):
+    for sentence in _sentences(text):
         if opening := REPLACES.match(sentence):
             sentence = sentence[opening.end() :]
         if any(_is_price(number, unit, price) for number in _numbers(sentence)):
             return sentence
     return None
+
+
+def dollar_sentence(text: str) -> str | None:
+    """The first sentence with a dollar amount. A clause without one sets no price."""
+    for sentence in _sentences(text):
+        if any(number.is_dollars for number in _numbers(sentence)):
+            return sentence
+    return None
+
+
+def _sentences(text: str) -> list[str]:
+    """Each with its full stop."""
+    return re.split(r"(?<=[.!?]) ", _one_spaced(text))
 
 
 def _one_spaced(text: str) -> str:

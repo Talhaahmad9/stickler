@@ -38,13 +38,21 @@ class ModelCallError(Exception):
     """No usable answer. The message never holds the API key."""
 
 
-def gemini(**extra: Any) -> ChatGoogleGenerativeAI:
+class DailyLimitReached(ModelCallError):
+    """Google's limit for the day is used up: nothing more is sent today."""
+
+
+def api_key() -> str:
     key = os.environ.get(KEY_SETTING, "")
     if not key:
         raise ModelCallError(f"{KEY_SETTING} is not set")
+    return key
+
+
+def gemini(**extra: Any) -> ChatGoogleGenerativeAI:
     return ChatGoogleGenerativeAI(
         model=MODEL,
-        api_key=key,
+        api_key=api_key(),
         timeout=TIMEOUT_SECONDS,
         max_retries=1,  # one request, no retry: send() decides
         use_interactions_api=False,
@@ -57,14 +65,16 @@ class TokenBudget:
     """The estimated input tokens sent in the last 60 seconds."""
 
     # shortcut: counted per process only, like LIMITER.
-    def __init__(self) -> None:
+    def __init__(self, limit: int | None = None) -> None:
+        self.limit = limit  # None: TOKENS_PER_MINUTE
         self.sent: deque[tuple[float, int]] = deque()
         self.requests = 0  # every request sent, whether or not it got a reply
         self.waited = 0.0  # seconds spent waiting for the free limits
 
     def spend(self, tokens: int, sleep: Callable[[float], None]) -> None:
         """Waits until the request fits under the limit, then counts it."""
-        if tokens >= TOKENS_PER_MINUTE:
+        limit = self.limit or TOKENS_PER_MINUTE
+        if tokens >= limit:
             raise ModelCallError(f"about {tokens} tokens is too large to send")
         now = time.monotonic()
         while self.sent and self.sent[0][0] <= now - 60:
@@ -72,7 +82,7 @@ class TokenBudget:
         total = tokens + sum(spent for _, spent in self.sent)
         wait = 0.0
         for stamp, spent in self.sent:
-            if total < TOKENS_PER_MINUTE:
+            if total < limit:
                 break
             total -= spent
             wait = stamp + 60 - now
@@ -110,15 +120,15 @@ def send(
         except Exception as error:  # noqa: BLE001 - classified, never swallowed
             limited = isinstance(error, GoogleRateLimitError)
             if isinstance(error, GoogleRateLimitError):
-                asked = _wait_for_rate_limit(error)
+                asked = wait_for_rate_limit(error)
                 wait, rate_limited = None if rate_limited else asked, True
             else:
                 _check_busy(error)
                 wait = next(busy_waits, None)
             if wait is None or attempt >= tries:
                 times = "once" if attempt == 1 else f"{attempt} times"
-                raise ModelCallError(f"failed {times}: {_describe(error)}") from None
-            print(f"sending again in {wait:.0f} s: {_describe(error)}", flush=True)
+                raise ModelCallError(f"failed {times}: {describe(error)}") from None
+            print(f"sending again in {wait:.0f} s: {describe(error)}", flush=True)
             sleep(wait)
             if limited:
                 BUDGET.waited += wait
@@ -131,10 +141,10 @@ def _check_busy(error: Exception) -> None:
     # The library lets httpx's (or httpx2's) own timeout through unwrapped.
     timed_out = any(c.__name__ == "TimeoutException" for c in type(error).__mro__)
     if not (timed_out or isinstance(error, GoogleAPIError | GoogleTimeoutError)):
-        raise ModelCallError(_describe(error)) from None
+        raise ModelCallError(describe(error)) from None
 
 
-def _wait_for_rate_limit(error: GoogleRateLimitError) -> float:
+def wait_for_rate_limit(error: GoogleRateLimitError) -> float:
     body = getattr(error.__cause__, "details", None)
     inner = body.get("error") if isinstance(body, dict) else None
     details = inner.get("details") if isinstance(inner, dict) else None
@@ -146,7 +156,7 @@ def _wait_for_rate_limit(error: GoogleRateLimitError) -> float:
         if isinstance(violation, dict)
     ]
     if any("PerDay" in quota for quota in quotas):
-        raise ModelCallError(
+        raise DailyLimitReached(
             "the daily limit is used up; it resets at midnight Pacific time"
         ) from None
     if not quotas or not all("PerMinute" in quota for quota in quotas):
@@ -160,7 +170,7 @@ def _wait_for_rate_limit(error: GoogleRateLimitError) -> float:
     return MAX_WAIT_SECONDS
 
 
-def _describe(error: Exception) -> str:
+def describe(error: Exception) -> str:
     cause = error.__cause__ or error
     parts = [
         type(error).__name__,

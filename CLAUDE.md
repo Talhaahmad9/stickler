@@ -46,6 +46,19 @@ In `ai/`:
   is a name and a search function in `checking/methods.py`. Run the loader first.
   The baseline is fixed: don't change it, the prompt or the proof between
   methods
+- Methods: `baseline` shows every clause in force, `meaning` the 10 closest by
+  embedding and `meaning-5` the 5 closest. Every method also shows the
+  contract's definitions (its first section), which are never search results
+- `uv run --env-file .env.local python -m checking.score meaning --search-only`
+  prints how high the right clauses came and asks no model to choose;
+  `--contract SH-OK` and `--form whole` or `price` narrow or change it. Don't
+  try other forms of clause text: it fits the search to these lines
+- `uv run --env-file .env.local python -m search.embed` embeds the priced
+  clauses that have no embedding for their present text (`--contract`,
+  `--form`). Run it after the loader. Gemini Embedding 2 is free up to 100 texts
+  and 30,000 tokens a minute and 1,000 texts a day (each text in a batch
+  counts). The code stops at 980 a day; the day ends at midnight Pacific time.
+  The model sees the whole clause, whatever form was searched
 
 Both together, from the root: `npx vercel@69.7.0 dev -L`
 

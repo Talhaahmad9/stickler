@@ -1,10 +1,13 @@
 """uv run --env-file .env.local python -m checking.score METHOD [--again | --resume]
+uv run --env-file .env.local python -m checking.score METHOD --search-only
+    [--contract ID] [--form NAME]
 
 Checks the tuning invoices, picks clauses for the hard tuning lines, saves the run
 and prints its scores beside the last run of every other method. This is the only
 code here that opens the answers, and nothing from them goes to the checking.
 """
 
+import argparse
 import json
 import sys
 import time
@@ -15,12 +18,13 @@ from decimal import Decimal
 from statistics import median
 from typing import Any
 
+from langchain_core.embeddings import Embeddings
 from langchain_core.language_models import BaseChatModel
 from psycopg import Connection
 from psycopg.errors import UndefinedTable
 from psycopg.types.json import Jsonb
 
-from checking.methods import METHODS, Method
+from checking.methods import METHODS, Method, Search
 from checking.pipeline import (
     PROMPT,
     Call,
@@ -32,6 +36,7 @@ from checking.pipeline import (
 from llm import model as llm_model
 from loader.read import LoadError
 from reading.score import INVOICES, SAMPLES, connected, tuning
+from search.embed import FORM, FORMS, Embedder
 from stickler.check import repeated_lines
 from stickler.findings import Finding, Outcome
 from stickler.invoices import Invoice, InvoiceLine
@@ -137,14 +142,16 @@ def invoice_rows(entry: Mapping[str, Any], report: Report) -> list[Row]:
 
 def check_invoices(
     conn: Connection,
-    method: Method,
+    search: Search,
     work: Work,
     *,
     since: datetime | None,
     model: BaseChatModel | None,
     sleep: Callable[[float], None],
+    only: str | None = None,
+    choose: bool = True,
 ) -> None:
-    entries = tuning([])
+    entries = [e for e in tuning([]) if only in (None, e["contract_id"])]
     work.invoices = len(entries)
     for entry in entries:
         report = check_file(
@@ -154,7 +161,8 @@ def check_invoices(
             tries=llm_model.PATIENT_TRIES,
             model=model,
             sleep=sleep,
-            search=method.search,
+            search=search,
+            choose=choose,
         )
         if report.problem:
             number = entry["invoice"]["invoice_number"]
@@ -167,16 +175,18 @@ def check_invoices(
 
 def check_hard_lines(
     conn: Connection,
-    method: Method,
+    search: Search,
     work: Work,
     *,
     since: datetime | None,
     model: BaseChatModel | None,
     sleep: Callable[[float], None],
+    only: str | None = None,
+    choose: bool = True,
 ) -> None:
     """One made-up invoice per supplier. Only a description, a unit, a date and a
     number given here reach the request: never an ID or an item code."""
-    entries = hard_lines()
+    entries = [e for e in hard_lines() if only in (None, e["contract_id"])]
     for contract_id in dict.fromkeys(entry["contract_id"] for entry in entries):
         stored = contract_by_id(contract_id, conn)
         if stored is None:
@@ -213,7 +223,8 @@ def check_hard_lines(
             tries=llm_model.PATIENT_TRIES,
             model=model,
             sleep=sleep,
-            search=method.search,
+            search=search,
+            choose=choose,
         )
         work.choosing["hard"] += report.calls
         for entry, finding in zip(mine, report.findings, strict=True):
@@ -493,6 +504,55 @@ def compared(conn: Connection, method: str, table: Totals) -> str:
     )
 
 
+def search_only(
+    conn: Connection,
+    method: Method,
+    form: str,
+    contract_id: str | None = None,
+    *,
+    model: BaseChatModel | None = None,
+    sleep: Callable[[float], None] = time.sleep,
+    embeddings: Embeddings | None = None,
+) -> None:
+    """How high the right clauses come. No model chooses and no run is saved."""
+    search = method.search(Embedder(conn, model=embeddings, sleep=sleep), form)
+    work = Work()
+    for check in (check_invoices, check_hard_lines):
+        check(
+            conn,
+            search,
+            work,
+            since=None,
+            model=model,
+            sleep=sleep,
+            only=contract_id,
+            choose=False,
+        )
+    print(f"{method.name}, form {form}, {contract_id or 'every contract'}")
+    for name, sources in (
+        ("invoices", ("invoice",)),
+        ("hard", ("hard",)),
+        ("both", ("invoice", "hard")),
+    ):
+        rows = [row for row in work.rows if row.source in sources]
+        print(f"{name}: search 1st / top 5 / top 10: {search_score(rows)}")
+    print(
+        "\nright clause not in the first 10:",
+        *(unfound(work.rows) or ["none"]),
+        sep="\n  ",
+    )
+
+
+def unfound(rows: Sequence[Row]) -> list[str]:
+    return [
+        f"{row.ref} line {row.line_number}: {row.right}"
+        for row in rows
+        if row.right
+        and row.seen is not None
+        and row.right not in (row.ranked or ())[:10]
+    ]
+
+
 def wrong_lines(rows: Sequence[Row]) -> list[str]:
     """Invoice lines that differ from the key, and wrong hard lines."""
     listed = []
@@ -540,6 +600,7 @@ def score(
     resume: bool = False,
     model: BaseChatModel | None = None,
     sleep: Callable[[float], None] = time.sleep,
+    embeddings: Embeddings | None = None,
 ) -> None:
     try:
         # Before spending any request.
@@ -547,12 +608,14 @@ def score(
     except UndefinedTable:
         raise LoadError("a table is missing; run python -m loader first") from None
     since = run_start(conn, method.name, again, resume)
+    embedder = Embedder(conn, model=embeddings, sleep=sleep)
     started = time.monotonic()
     sent, waited = llm_model.BUDGET.requests, llm_model.BUDGET.waited
     work = Work()
     try:
-        check_invoices(conn, method, work, since=since, model=model, sleep=sleep)
-        check_hard_lines(conn, method, work, since=since, model=model, sleep=sleep)
+        search = method.search(embedder, FORM)
+        check_invoices(conn, search, work, since=since, model=model, sleep=sleep)
+        check_hard_lines(conn, search, work, since=since, model=model, sleep=sleep)
         table = totals(work)
         save_run(conn, method.name, table, work.rows, since)
     except BaseException:  # also Ctrl+C: say how to go on, then stop as before
@@ -592,17 +655,30 @@ def method_named(args: Sequence[str]) -> Method:
 
 
 def main() -> int:
-    flags = {"--again", "--resume"}
-    args = [arg for arg in sys.argv[1:] if arg not in flags]
-    again, resume = "--again" in sys.argv, "--resume" in sys.argv
+    parser = argparse.ArgumentParser(prog="python -m checking.score")
+    parser.add_argument("names", nargs="*", metavar="METHOD")
+    parser.add_argument("--again", action="store_true")
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--search-only", action="store_true")
+    parser.add_argument("--contract", help="with --search-only: only this one")
+    parser.add_argument("--form", choices=FORMS, help="with --search-only")
+    args = parser.parse_args()
     try:
-        if again and resume:
+        if args.again and args.resume:
             raise LoadError("use --again to start a run or --resume to continue it")
-        method = method_named(args)  # refuse before connecting
+        if args.search_only and (args.again or args.resume):
+            raise LoadError("--search-only saves no run to repeat or continue")
+        if not args.search_only and (args.contract or args.form):
+            raise LoadError("--contract and --form go with --search-only")
+        method = method_named(args.names)  # refuse before connecting
     except LoadError as error:
         print(error, file=sys.stderr)
         return 1
-    return connected(lambda conn: score(conn, method, again, resume=resume))
+    if args.search_only:
+        return connected(
+            lambda conn: search_only(conn, method, args.form or FORM, args.contract)
+        )
+    return connected(lambda conn: score(conn, method, args.again, resume=args.resume))
 
 
 if __name__ == "__main__":
