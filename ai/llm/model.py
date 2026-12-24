@@ -58,6 +58,7 @@ class TokenBudget:
     # shortcut: counted per process only, like LIMITER.
     def __init__(self) -> None:
         self.sent: deque[tuple[float, int]] = deque()
+        self.requests = 0  # every request sent, whether or not it got a reply
 
     def spend(self, tokens: int, sleep: Callable[[float], None]) -> None:
         """Waits until the request fits under the limit, then counts it."""
@@ -76,6 +77,7 @@ class TokenBudget:
         if wait:
             sleep(wait)
         self.sent.append((time.monotonic(), tokens))
+        self.requests += 1
 
 
 BUDGET = TokenBudget()

@@ -8,7 +8,7 @@ import json
 import os
 import sys
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -156,14 +156,15 @@ def score(conn: psycopg.Connection, numbers: Sequence[str], again: bool) -> None
     )
 
 
-def main() -> int:
+def run(work: Callable[[psycopg.Connection, list[str], bool], None]) -> int:
+    """A scoring command: invoice numbers and --again, with no secret in errors."""
     url = os.environ.get(SETTING, "")
     numbers = [arg for arg in sys.argv[1:] if arg != "--again"]
     try:
         tuning(numbers)  # refuse before connecting
         check_url(url)
         with psycopg.connect(url, autocommit=True, connect_timeout=15) as conn:
-            score(conn, numbers, again="--again" in sys.argv)
+            work(conn, numbers, "--again" in sys.argv)
     except (LoadError, ModelCallError) as error:
         print(error, file=sys.stderr)
         return 1
@@ -174,6 +175,10 @@ def main() -> int:
         print(text, file=sys.stderr)
         return 1
     return 0
+
+
+def main() -> int:
+    return run(score)
 
 
 if __name__ == "__main__":

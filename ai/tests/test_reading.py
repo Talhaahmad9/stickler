@@ -270,9 +270,14 @@ def imports(path: Path) -> Iterator[str]:
             yield from (f"{node.module}.{name.name}" for name in node.names)
 
 
-def test_the_reading_code_cannot_see_the_answer_key() -> None:
-    reading = Path(score.__file__).parent
-    for path in reading.glob("*.py"):
-        if path.name != "score.py":
-            assert not [name for name in imports(path) if "score" in name]
+@pytest.mark.parametrize(
+    ("folder", "scorer"), [("reading", "score.py"), ("checking", "baseline.py")]
+)
+def test_only_the_scoring_code_can_see_the_answer_key(folder: str, scorer: str) -> None:
+    paths = list((Path(score.__file__).parent.parent / folder).glob("*.py"))
+    assert scorer in {path.name for path in paths}
+    for path in paths:
+        if path.name != scorer:
+            seen = [n for n in imports(path) if "score" in n or "baseline" in n]
+            assert not seen, path.name
             assert "truth" not in path.read_text(encoding="utf-8")

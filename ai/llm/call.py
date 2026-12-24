@@ -41,9 +41,10 @@ _REJECTIONS = {
 
 
 class RejectedAnswer(ModelCallError):
-    def __init__(self, result: Result) -> None:
-        super().__init__(_REJECTIONS[result])
-        self.result = result
+    def __init__(self, record: CallRecord) -> None:
+        super().__init__(_REJECTIONS[record.result])
+        self.result = record.result
+        self.record = record
 
 
 @dataclass(frozen=True)
@@ -137,7 +138,7 @@ def ask[T: BaseModel](
     )
     _save(conn, record)
     if value is None:
-        raise RejectedAnswer(result)
+        raise RejectedAnswer(record)
     return Answer(value, record, reused=False)
 
 

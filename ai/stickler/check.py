@@ -18,18 +18,12 @@ def check_invoice(
     invoice: Invoice,
     contract: Contract,
     clauses: Sequence[Clause],
-    terms: Mapping[int, AgreedTerms],
+    terms: Mapping[int, AgreedTerms | None],
 ) -> tuple[Finding, ...]:
+    """Terms of None mean the AI gave no usable answer for that line."""
     _require_same_parties(invoice, contract)
     lines = sorted(invoice.lines, key=lambda line: line.line_number)
-    repeats = {
-        line.line_number
-        for position, line in enumerate(lines)
-        if any(
-            _repeats(line, earlier, invoice.invoice_date)
-            for earlier in lines[:position]
-        )
-    }
+    repeats = repeated_lines(invoice)
     counted = [line for line in lines if line.line_number not in repeats]
     own_clauses = [clause for clause in clauses if clause.contract_id == contract.id]
 
@@ -42,11 +36,26 @@ def check_invoice(
             finding = _review(line, ReviewReason.NO_VALID_PRICE)
         elif line.line_number not in terms:
             raise ValueError(f"no terms for line {line.line_number}")
+        elif (agreed := terms[line.line_number]) is None:
+            finding = _review(line, ReviewReason.PROOF_FAILED)
         else:
             shown = clauses_in_force(own_clauses, day)
-            finding = _check_price(line, terms[line.line_number], shown, counted)
+            finding = _check_price(line, agreed, shown, counted)
         findings.append(finding)
     return tuple(findings)
+
+
+def repeated_lines(invoice: Invoice) -> set[int]:
+    """The numbers of the lines that repeat an earlier one."""
+    lines = sorted(invoice.lines, key=lambda line: line.line_number)
+    return {
+        line.line_number
+        for position, line in enumerate(lines)
+        if any(
+            _repeats(line, earlier, invoice.invoice_date)
+            for earlier in lines[:position]
+        )
+    }
 
 
 def _require_same_parties(invoice: Invoice, contract: Contract) -> None:

@@ -39,6 +39,10 @@ The first one that applies decides.
 
 ## Proof
 
+If the AI gives no usable answer for a line (the line is missing, its form is
+incomplete, or the whole answer is rejected), the line is needs_review,
+`proof_failed`.
+
 The proof catches a number the AI made up, swapped or left out. Only the
 wordings listed here are accepted. Anything else goes to a person. The proof
 holds only if all of these are true:
